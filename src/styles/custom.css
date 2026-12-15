@@ -1444,3 +1444,78 @@ site-search dialog input { background: #fffaf0 !important; border: 0 !important;
 /* 官方风格按钮补充 */
 .wt-app .wt-btn-light { border-image: var(--f-paper) 4 fill / 8px; color: #3b2a1e !important; text-shadow: none; }
 .wt-app .wt-btn-hero-ghost { color: #fff6e2 !important; }
+
+/* 玩法文章与 API 字段 */
+.wt-app .guide-article-card {
+  padding: 1.15rem 1.25rem 1.3rem;
+  background:
+    linear-gradient(180deg, rgba(255, 250, 240, 0.96), rgba(246, 231, 193, 0.9)),
+    var(--wt-paper);
+}
+.wt-app .api-reference-card {
+  padding: 1rem 1.25rem 1.2rem;
+  background: #f3e4bf;
+  border-style: dashed;
+}
+.guide-article-head, .api-reference-head { margin-bottom: 0.65rem; }
+.guide-article-kicker {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem;
+  color: #8a5a26; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.06em;
+}
+.guide-article-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.7rem; height: 1.7rem; color: #fff6dc;
+  background: var(--wt-wood); box-shadow: 0 0 0 2px var(--wt-ink);
+}
+.guide-article-rule {
+  margin-left: 0.25rem; padding: 0.1rem 0.4rem;
+  border: 2px solid var(--wt-line-strong); background: var(--wt-paper);
+  color: var(--wt-ink-2); letter-spacing: 0;
+}
+.guide-article-title {
+  margin: 0.35rem 0 0 !important; padding: 0 !important;
+  border-bottom: 3px double #b08a55 !important;
+  color: var(--wt-ink) !important; font-size: 1.18rem !important; font-weight: 900 !important;
+  line-height: 1.35 !important;
+}
+.api-reference-head .guide-article-title { font-size: 1rem !important; }
+.api-reference-note {
+  margin: 0.45rem 0 0 !important; color: #7a6348; font-size: 0.7rem; line-height: 1.65;
+}
+.wt-app .guide-article-prose { font-size: 0.86rem; line-height: 1.95; }
+.wt-app .guide-article-prose > p:first-child {
+  padding: 0.55rem 0.7rem; margin-top: 0.2rem;
+  background: rgba(236, 217, 168, 0.45);
+  border-left: 4px solid var(--wt-wood);
+  color: var(--wt-ink); font-weight: 600;
+}
+.wt-app .guide-article-prose h2 {
+  margin-top: 1.15rem; padding: 0.1rem 0 0.25rem;
+  color: var(--wt-brand-strong); font-size: 0.96rem; font-weight: 900;
+  border-bottom: 2px dashed var(--wt-line);
+}
+.wt-app .guide-article-prose h3 {
+  margin-top: 0.85rem; color: var(--wt-ink); font-size: 0.86rem; font-weight: 900;
+}
+.wt-app .guide-article-prose h4 { margin-top: 0.7rem; color: var(--wt-ink-2); font-size: 0.8rem; font-weight: 800; }
+.wt-app .guide-article-prose ul, .wt-app .guide-article-prose ol { margin: 0.35rem 0 0.5rem; }
+.wt-app .guide-article-prose li { margin: 0.18rem 0; }
+.wt-app .guide-article-prose blockquote {
+  margin: 0.6rem 0; padding: 0.45rem 0.7rem;
+  border-left: 4px solid #c8922a; background: rgba(255, 250, 240, 0.8);
+  color: #6b4b27;
+}
+.wt-app .guide-article-prose blockquote p { margin: 0; }
+.wt-app .guide-article-prose table { font-size: 0.76rem; }
+.wt-app .guide-article-prose .md-table-wrap { margin: 0.5rem 0; }
+.wt-app .api-reference-prose { font-size: 0.78rem; line-height: 1.8; }
+.wt-app .api-reference-prose h2, .wt-app .api-reference-prose h3 { margin: 0.7rem 0 0.25rem; color: var(--wt-brand-strong); font-size: 0.84rem; font-weight: 900; }
+.wt-app .api-reference-prose h2:first-child, .wt-app .api-reference-prose h3:first-child { margin-top: 0; }
+.wt-app .api-reference-prose table { font-size: 0.72rem; }
+.wt-app .api-reference-prose code { font-size: 0.72rem; word-break: break-word; }
+.wt-app .api-reference-prose p, .wt-app .api-reference-prose ul { margin: 0.3rem 0; }
+@media (max-width: 50rem) {
+  .wt-app .guide-article-card, .wt-app .api-reference-card { padding: 0.9rem 0.8rem 1rem; }
+  .wt-app .guide-article-prose { font-size: 0.82rem; line-height: 1.85; }
+}
+

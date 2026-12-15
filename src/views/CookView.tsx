@@ -6,6 +6,10 @@ import { PageHeader } from '../components/PageHeader';
 import { CookExplorer } from '../components/CookExplorer';
 import { CookDetailModal } from '../components/CookDetailModal';
 import { Icon } from '../components/Icon';
+import { GameplayArticle, ApiReference, splitArticle } from '../components/GameplayArticle';
+import cookArticleRaw from '../content/articles/cook.md?raw';
+
+const cookArticle = splitArticle(cookArticleRaw);
 
 const BASE_NAMES: Record<string, string> = { ORE: '矿石', WOOD: '木材', SALT: '晶盐', FRUIT: '水果', RUBBER: '橡胶' };
 
@@ -44,6 +48,7 @@ export function CookView() {
         ]}
       />
       <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+        <GameplayArticle title="烹饪系统怎么玩：吃饱、增益与出品" content={cookArticle.guide} icon="Utensils" />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="wt-card p-4">
             <div className="flex items-center gap-2 text-xs font-semibold text-ink"><Icon name="Flame" className="h-4 w-4 text-brand" /> 篝火应急口粮</div>
@@ -103,6 +108,7 @@ export function CookView() {
             <Link href="/items" className="font-medium text-brand-strong hover:underline dark:text-brand">查看熟食行情 →</Link>
           </div>
         </div>
+        <ApiReference content={cookArticle.api} title="烹饪 API 字段与接口" />
       </div>
       {selectedDish && <CookDetailModal code={selectedDish} onClose={() => setSelectedDish(null)} />}
     </div>

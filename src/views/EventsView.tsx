@@ -2,6 +2,10 @@ import { getServerNowSec, getSnapshot } from '../lib/data';
 import { formatDateTime } from '../lib/format';
 import { PageHeader } from '../components/PageHeader';
 import { EventFeed } from '../components/EventFeed';
+import { GameplayArticle, ApiReference, splitArticle } from '../components/GameplayArticle';
+import eventsArticleRaw from '../content/articles/events.md?raw';
+
+const eventsArticle = splitArticle(eventsArticleRaw);
 
 export function EventsView() {
   const snapshot = getSnapshot();
@@ -23,10 +27,14 @@ export function EventsView() {
         ]}
       />
       <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
+        <GameplayArticle title="事件时间线怎么用：从原始事件读懂小镇动态" content={eventsArticle.guide} icon="Radio" />
         <EventFeed events={events} now={now} />
         {(meta.allowed_event_types || []).length > 0 && (
           <p className="mt-4 text-[11px] leading-relaxed text-muted">公开事件类型：{(meta.allowed_event_types || []).join('、')}。私聊、实时盘口与首轮私密行商坐标不在观战范围内。</p>
         )}
+        <div className="mt-5">
+          <ApiReference content={eventsArticle.api} title="事件 API 字段与接口" />
+        </div>
       </div>
     </div>
   );

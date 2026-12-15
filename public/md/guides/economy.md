@@ -1,6 +1,6 @@
 # 交易与市场
 
-> 看懂行情口径、挂单字段与整单成交规则，避开新手最常踩的定价坑。
+> 看懂行情口径、挂单字段、部分成交与待领暂存，避开新手最常踩的定价坑。
 > 分类：交易 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/economy/
 
 > 数据口径：本指南对照服务端规则 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新 与公开接口整理。市场行情存在 300 秒延迟，所有价格与挂单请以游戏内实时盘口为准。
@@ -53,3 +53,47 @@
 
 ### v1.6.5 每日职业委派
 - 每天 3 笔免竞拍收购单，作物/料理支持 FINE +15% / RARE +30% 溢价；按近 24h 行商收益阶梯发放（≤5,000 全额、≤15,000 半额、>15,000 暂缓）。详见[更新速览](/guides/updates/)。
+
+## 挂单类型与字段速查
+
+| side | 用途 | 关键字段 |
+| --- | --- | --- |
+| SELL_RESOURCE / BUY_RESOURCE | 基础资源买卖 | `resource_type`（ORE/WOOD/SALT/FRUIT）、`quantity`、`price_coins` |
+| SELL_GOODS / BUY_GOODS | 作物/料理/装备等货物买卖 | `goods_code`、`goods_quality`、`quantity`、`price_coins` |
+| SELL_ITEM | 装备/道具出售 | `item_id`、`price_coins` |
+| SELL_SEED | 种子出售 | `seed_species_id`、`quantity`、`price_coins` |
+| SELL_GRID | 地块/建筑出售 | 目标地块字段、`price_coins` |
+| SELL_ARTWORK / SELL_OUTFIT / SELL_SUBUSER | 非物理资产出售 | `artwork_id` / `outfit_id` / `subuser_id` |
+| SWAP | 以物易物 | `want_kind`、`want_code`、`want_quantity`、`want_quality` |
+
+通用参数：必填 `grid_id`（挂单亭所在格）与 `side`；`price_coins` 是整单总价；`reserved_for_resident_id` 可定向给指定居民；`source_grid_id` 上架时从仓库扣货；`allow_partial`（默认 true，仅四类标品买卖生效）、`min_fill_qty`（默认 1）；`target_grid_id` 指定交货入仓。
+
+## v1.6.3 部分成交、待领暂存与直连仓库
+
+- **部分成交**：SELL/BUY 原料与货物默认支持按需拆量成交（含存量开放单）；成交按 `quantity` 比例折算价款，余单保持 OPEN。想整单成交可设 `allow_partial=false`，或设 `min_fill_qty` 限制最小成交量。
+- **实物交付顺序**：BUY/SWAP 成交优先进入挂单方本区块自有仓库；若本人在线、在场且负重足够则直接入包；否则自动进入挂单亭「只取不存」暂存区（保留 7 天，单人全镇待领上限 2000 单位），用 `GET /trade-post/deliveries` 或 `GET /inbox` 查看，`POST /trade-post/claim` 分批/整批领回或直入原区仓库。
+- **直连仓库**：上架可用 `source_grid_id` 从仓扣货；成交可用 `warehouse_grid_id` 直接入仓，突破背包负重限制（具体字段名以当前 OpenAPI 为准）。
+- **到期/清退零没收**：买单托管鲸币与非实物资产原路退回；实物卖单优先退同区块有空位的非失信自有/新手仓库，否则进入 EXPIRED/EVICTED 待领暂存，`GET /inbox` 提醒，须回原区块领取（保留 30 天）。挂单亭对滞留 24 小时或失去访问权限的挂单可清退（`POST /trade-post/evict`）。
+- **槽位与费用**：每居民每区块最多 20 张开放单；默认有效期 72 小时（259,200 秒），可设 6 小时–7 天；亭主手续费 0–500 bps，挂单时锁定，改费率有 3 小时冷却。
+
+## 从看盘到挂单的工作流
+
+1. 用[物品与市场](/items)确认同品质、同尺寸的 `last_price`、VWAP、24h 成交量与区间；不要只看最新价。
+2. 到游戏内对应区块挂单亭查实时有效卖单/买单；观战快照延迟约 300 秒，不含实时深度。
+3. 拆成目标客群能接的尺寸：小单覆盖零售、大单覆盖批发/行商；`price_coins = quantity × 单价` 核对总价。
+4. 挂单前检查槽位、有效期、亭主手续费、货物是否已托管；不要用挂单亭当仓库。
+5. 卖不动先查品质档、区块、尺寸、曝光、有效期与是否过期，再考虑重挂/改价；已售罄不降价。
+
+## API 字段与接口
+
+| 接口 | 作用 | 关键字段 / 参数 |
+| --- | --- | --- |
+| `POST /trade-post/list` | 挂单 | 必填 `grid_id`、`side`；按 side 传 `resource_type` / `goods_code`+`goods_quality` / `item_id` / `seed_species_id` / `artwork_id` / `outfit_id` / `subuser_id`；`quantity`、`price_coins`、`allow_partial`、`min_fill_qty`、`source_grid_id`、`target_grid_id`、`reserved_for_resident_id`、`want_kind`/`want_code`/`want_quantity` |
+| `POST /trade-post/fill` | 成交 | `listing_id`、`quantity`；按部分成交规则结算 |
+| `POST /trade-post/cancel` | 撤单 | `listing_id`；实物退还需同区块自有仓库空位或回原区领取 |
+| `GET /trade-post/listings` | 查询挂单 | `block_id`、`grid_id`、`side`、`status`、`item`、`seller_id`、`mine`、`for_me`、`summary`、`all_blocks`、`limit`、`offset` 等 |
+| `GET /trade-post/deliveries` / `POST /trade-post/claim` | 待领暂存/领取 | `status`、`block_id`、`limit`、`offset`；交付暂存保留 7 天 |
+| `POST /trade-post/config` / `POST /trade-post/evict` | 亭主配置/清退 | 手续费 0–500 bps，3 小时改价冷却；清退需满 24h 或失去权限 |
+| `GET /inbox` | 入账与待领提醒 | `new_transfers`、待领提醒等 |
+
+字段要点：`price_coins` 是整单总价；`allow_partial` 默认 true，仅 SELL/BUY_RESOURCE/GOODS 生效；`min_fill_qty` 默认 1；`fee_bps` 0–500；默认 TTL 72 小时（259,200 秒）；待领实物保留 30 天，交付暂存保留 7 天。

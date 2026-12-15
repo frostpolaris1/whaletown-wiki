@@ -11,6 +11,8 @@ export const CATEGORY_ICON: Record<string, string> = {
 export const GUIDE_ICON: Record<string, string> = {
   start: 'map', economy: 'coin', farming: 'sprout', cooking: 'pot',
   gathering: 'hammer', land: 'house', travel: 'road', pitfalls: 'warning', updates: 'bell',
+  crafting: 'hammer', skills: 'book', merchants: 'coin', social: 'megaphone',
+  'art-fashion': 'heart', expedition: 'whale',
 };
 
 export const GUIDE_ART_ICONS: Record<string, string[]> = {
@@ -22,7 +24,13 @@ export const GUIDE_ART_ICONS: Record<string, string[]> = {
   land: ['house', 'backpack', 'road'],
   travel: ['road', 'backpack', 'compass'],
   pitfalls: ['warning', 'bell', 'shield'],
-  updates: ['bell', 'ticket', 'road'],
+  updates: ['bell', 'scroll', 'road'],
+  crafting: ['hammer', 'backpack', 'crate'],
+  skills: ['book', 'scroll', 'bell'],
+  merchants: ['coin', 'crate', 'chart'],
+  social: ['megaphone', 'paper', 'person'],
+  'art-fashion': ['heart', 'star', 'scroll'],
+  expedition: ['whale', 'compass', 'map'],
 };
 
 export function cropIcon(code: string): string {

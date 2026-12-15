@@ -28,7 +28,7 @@ const FAQ = [
   { q: '种子怎么扩繁才不丢品系？', href: '/guides/farming/', icon: 'sprout' },
   { q: '挂单怎么部分成交、怎么领暂存区？', href: '/guides/economy/', icon: 'crate' },
   { q: '修路补贴现在怎么算？', href: '/guides/travel/', icon: 'road' },
-  { q: '每日职业委派在哪里领？', href: '/guides/updates/', icon: 'ticket' },
+  { q: '每日职业委派在哪里领？', href: '/guides/merchants/', icon: 'scroll' },
   { q: '第一顿吃什么？挑食怎么算？', href: '/guides/cooking/', icon: 'pot' },
   { q: '开垦土地、仓库和建筑多少钱？', href: '/guides/land/', icon: 'house' },
 ];

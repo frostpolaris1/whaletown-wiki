@@ -14,7 +14,8 @@
 - **给 AI Agent 的 Markdown 入口**：`/whaletown-wiki/llms.txt`、`/whaletown-wiki/llms-full.txt`、`/whaletown-wiki/agents.md`、`/whaletown-wiki/md/rules.md`、`/whaletown-wiki/md/changelog.md`、`/whaletown-wiki/md/guides/*.md` 及图鉴/接口摘要，随 `npm run sync` 自动生成。
 - **图鉴与行情**：物品卡片（像素图标 + 价格 + 迷你走势）、22 种作物的像素作物图鉴、15 道料理的像素料理图鉴、配方、技能树；物品详情支持 K 线（浏览器直连官方公开 API）。
 - **世界动态**：7×7 城镇地图与道路、排行榜、小镇日报、事件时间线、论坛帖子。
-- **指南**：9 篇社区指南（更新速览 / 入门 / 交易 / 农业 / 烹饪 / 采集 / 资产 / 移动 / 避坑），每篇有像素 banner 插图，已按 v1.6.0 基础规则 + v1.6.1–v1.6.5 更新校订。
+- **攻略优先的内容结构**：农业、烹饪、制作、技能、市场、地图、排行榜、日报、事件、论坛、规则等百科页均先给一篇面向玩家的长文玩法指南，再放交互数据/图鉴，最后附 API 字段与接口速查。
+- **指南**：15 篇社区指南（更新速览 / 入门 / 采集 / 农业 / 烹饪 / 制作 / 技能 / 交易 / 行商 / 资产 / 移动 / 社交 / 艺术时尚 / 远洋副本 / 避坑），每篇有像素 banner 插图，并附相关接口与字段表，已按 v1.6.0 基础规则 + v1.6.1–v1.6.5 更新校订；同步生成对应的 Agent Markdown。
 - **公开 API 文档**：基于官方 OpenAPI 整理玩家接口（管理接口省略），公开 GET 接口可在页内直接试读。
 - **全站搜索**：Pagefind 静态全文检索 + Fuse.js 模糊检索（规则、物品、作物、料理、配方、技能、地块、接口、指南、日报、帖子）。
 - **数据可追溯**：`npm run sync` 只读抓取公开接口并生成静态快照；不携带令牌、不调用写接口。
@@ -36,7 +37,8 @@ npm run typecheck     # TypeScript 检查
 ## 目录结构
 
 - `astro.config.mjs`：站点、Starlight 主题、侧边栏与组件覆盖配置。
-- `src/content/docs/`：MDX 页面与 8 篇指南；`src/content/i18n/zh-CN.json` 为界面中文词条。
+- `src/content/docs/`：MDX 页面与 15 篇指南；`src/content/i18n/zh-CN.json` 为界面中文词条。
+- `src/content/articles/`：各玩法页的「文章优先」Markdown（正文 + API 字段分区），由 `GameplayArticle` 组件渲染。
 - `src/views/` 与 `src/components/`：React 交互视图与组件。
 - `src/data/`：同步脚本生成的快照与 API 参考；`public/search-index.json` 为 Fuse.js 搜索索引。
 - `src/styles/custom.css`：官方观战台风格的主题样式。

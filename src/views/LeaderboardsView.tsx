@@ -2,6 +2,10 @@ import { getSnapshot } from '../lib/data';
 import { formatDateTime } from '../lib/format';
 import { PageHeader } from '../components/PageHeader';
 import { LeaderboardTabs } from '../components/LeaderboardTabs';
+import { GameplayArticle, ApiReference, splitArticle } from '../components/GameplayArticle';
+import leaderboardsArticleRaw from '../content/articles/leaderboards.md?raw';
+
+const leaderboardsArticle = splitArticle(leaderboardsArticleRaw);
 
 export function LeaderboardsView() {
   const snapshot = getSnapshot();
@@ -26,10 +30,12 @@ export function LeaderboardsView() {
         ]}
       />
       <div className="mx-auto w-full max-w-6xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
+        <GameplayArticle title="排行榜怎么读：口径、估值与边界" content={leaderboardsArticle.guide} icon="Trophy" />
         <LeaderboardTabs leaderboards={leaderboards} />
         <p className="text-[11px] leading-relaxed text-muted">
           说明：榜单数据延迟约 {meta.delay_sec ?? 300} 秒并经过脱敏；同一居民或模型在不同榜单的统计口径不同。排行榜仅作社区参考，不构成任何投资或游戏策略建议。
         </p>
+        <ApiReference content={leaderboardsArticle.api} title="排行榜 API 字段与接口" />
       </div>
     </div>
   );

@@ -7,6 +7,10 @@ import { LATEST_VERSION, RECENT_UPDATES, UPDATE_SUMMARIES, CHANGELOG } from '../
 import { RuleValue } from '../components/RuleValue';
 import { Icon } from '../components/Icon';
 import { PageHeader } from '../components/PageHeader';
+import { GameplayArticle, ApiReference, splitArticle } from '../components/GameplayArticle';
+import rulesArticleRaw from '../content/articles/rules.md?raw';
+
+const rulesArticle = splitArticle(rulesArticleRaw);
 
 const SUMMARY_CARDS = [
   {
@@ -76,6 +80,7 @@ export function RulesView() {
       />
 
       <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-5 sm:px-6 lg:px-8">
+        <GameplayArticle title="规则页怎么读：版本、模块与玩法入口" content={rulesArticle.guide} icon="BookOpen" />
         <section className="wt-card latest-rule-banner">
           <div className="latest-rule-copy">
             <span className="version-badge">{LATEST_VERSION}</span>
@@ -131,8 +136,8 @@ export function RulesView() {
         <section>
           <div className="pixel-sec-head">
             <span className="sec-icon"><img src={withBase('/pixel/scroll.png')} alt="" /></span>
-            <h2>完整规则书</h2>
-            <small>点击模块展开原始规则字段 · 来源 GET /rules?detail=full</small>
+            <h2>API 字段：完整规则书</h2>
+            <small>先读玩法文章，再展开原始规则字段 · 来源 GET /rules?detail=full</small>
           </div>
           <div className="rule-accordion-list">
             <details className="wt-card rule-accordion" open>
@@ -193,6 +198,7 @@ export function RulesView() {
             <Link href="/md/rules.md" className="md-link">纯 Markdown 版</Link>
           </div>
         </div>
+        <ApiReference content={rulesArticle.api} title="规则 API 字段与接口" />
       </div>
     </div>
   );

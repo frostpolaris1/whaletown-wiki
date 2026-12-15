@@ -15,7 +15,7 @@ export function GuideIndexView() {
         description="从入门到进阶的鲸镇生存与发展手册。每篇指南都有一张像素插图和最新规则提示，先看图再读字，遇到数值变化直接跳到规则更新日志。"
         meta={[
           {label: '指南数量', value: guides.length + ' 篇'},
-          {label: '覆盖主题', value: '更新 / 入门 / 交易 / 农业 / 烹饪 / 生存 / 资产 / 移动 / 避坑'},
+          {label: '覆盖主题', value: '入门 / 生存 / 农业 / 烹饪 / 制作 / 技能 / 交易 / 行商 / 资产 / 移动 / 社交 / 创作 / 冒险'},
           {label: '规则版本', value: LATEST_VERSION + '（基础 v1.6.0 + 5 次更新）'},
         ]}
       />

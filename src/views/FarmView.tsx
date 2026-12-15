@@ -6,6 +6,10 @@ import { PageHeader } from '../components/PageHeader';
 import { CropExplorer } from '../components/CropExplorer';
 import { CropDetailModal } from '../components/CropDetailModal';
 import { Icon } from '../components/Icon';
+import { GameplayArticle, ApiReference, splitArticle } from '../components/GameplayArticle';
+import farmArticleRaw from '../content/articles/farm.md?raw';
+
+const farmArticle = splitArticle(farmArticleRaw);
 
 const RESOURCE_LABELS: Record<string, string> = { ORE: '矿石', WOOD: '木材', SALT: '晶盐', FRUIT: '水果' };
 
@@ -40,6 +44,7 @@ export function FarmView() {
         ]}
       />
       <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+        <GameplayArticle title="农业系统怎么玩：从种子到收获" content={farmArticle.guide} icon="Sprout" />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="wt-card p-4">
             <div className="flex items-center gap-2 text-xs font-semibold text-ink"><Icon name="Sparkles" className="h-4 w-4 text-brand" /> 种子勘探</div>
@@ -112,6 +117,7 @@ export function FarmView() {
             </div>
           </div>
         </div>
+        <ApiReference content={farmArticle.api} title="农业 API 字段与接口" />
       </div>
       {selectedCrop && <CropDetailModal code={selectedCrop} onClose={() => setSelectedCrop(null)} />}
     </div>

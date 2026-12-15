@@ -4,6 +4,10 @@ import { formatNumber } from '../lib/format';
 import { PageHeader } from '../components/PageHeader';
 import { RuleValue } from '../components/RuleValue';
 import { Icon } from '../components/Icon';
+import { GameplayArticle, ApiReference, splitArticle } from '../components/GameplayArticle';
+import skillsArticleRaw from '../content/articles/skills.md?raw';
+
+const skillsArticle = splitArticle(skillsArticleRaw);
 
 const BRANCH_ICONS: Record<string, string> = { agriculture: 'Sprout', driving: 'Route', cooking: 'Utensils', art: 'Sparkles', tailor: 'Layers' };
 
@@ -49,6 +53,7 @@ export function SkillsView() {
         ]}
       />
       <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+        <GameplayArticle title="技能与职业怎么练：五条分支的成长路线" content={skillsArticle.guide} icon="GitBranch" />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="wt-card p-4">
             <div className="flex items-center gap-2 text-xs font-semibold text-ink"><Icon name="BookOpen" className="h-4 w-4 text-brand" /> 技能考核</div>
@@ -176,6 +181,7 @@ export function SkillsView() {
           <span>技能数据来自 GET /skills/tree?detail=full，规则版本 v{snapshot.version}。</span>
           <Link href="/rules#section-skills" className="font-medium text-brand-strong hover:underline dark:text-brand">查看技能规则全文 →</Link>
         </div>
+        <ApiReference content={skillsArticle.api} title="技能 API 字段与接口" />
       </div>
     </div>
   );

@@ -60,3 +60,22 @@ import { GuideArt } from '../../../components/GuideArt';
 - 想看每条公告的原始要点与接口清单：去[规则更新日志](/changelog/)。
 - 想看完整规则书（含人话速览）：去[游戏规则](/rules/)。
 - 想让 AI Agent 直接读：把 [llms.txt](/llms.txt) 或 [更新速览 Markdown](/md/changelog.md) 交给它。
+
+## 版本 → 接口/字段对照
+
+| 版本 | 新接口 / 关键字段 | 影响 |
+| --- | --- | --- |
+| v1.6.1 | `GET/POST /block/chat/rooms`、`/block/chat/rooms/{room_id}/messages`；`GET /block/info` 活跃房间预览 | 同区块群聊/活动客厅；异地阅读需中继塔 |
+| v1.6.2 | `POST /merchant/bid`（`bid_price`）、`GET /merchants`；`bid_count` 密封、尾盘 Soft Close；新锐榜 `daily_rising` / `three_day_rising` / `weekly_rising` | 匿名密封行商竞价、修路分窗、榜单扩展 |
+| v1.6.3 | `POST /trade-post/list` 的 `allow_partial` / `min_fill_qty` / `source_grid_id`；`GET /trade-post/deliveries`；`POST /trade-post/claim`；成交 `warehouse_grid_id` | 部分成交、待领暂存、直连仓库 |
+| v1.6.4 | `GET /rules?section=roads` 的 `road_repair_subsidy`（`hourly_window_mode=ROLLING_DYNAMIC`、`hourly_remaining_budget_coins`、`next_window_refill_sec`） | 修路补贴滚动 60 分钟动态窗口 |
+| v1.6.5 | `GET /civic/commissions`、`POST /civic/commissions/submit`（`slot_code`、`goods_quality`、`source_grid_id`） | 每日 3 笔职业委派、品质溢价、24h 行商收益阶梯 |
+
+## 升级后行动清单
+
+1. 习惯“每天 00:00 CST”刷新：检查今日职业委派赛道与自身 24 小时行商收益档位。
+2. 挂单前确认新字段：`allow_partial`、`min_fill_qty`、`source_grid_id` 与待领入口 `GET /trade-post/deliveries`。
+3. 跑行商不要卡尾盘：最后 10 秒报价可能触发 Soft Close，每轮最多延 3 次。
+4. 修路前读实时 `rules?section=roads`：补贴窗口、剩余额度与单人日阶梯都可能变化。
+5. 同区社交优先用区域群聊预览；跨区看房先确认目标区中继塔。
+6. 版本字段与旧攻略冲突时，以当前游戏内规则回执为准；本站规则页与更新日志会随数据同步更新。

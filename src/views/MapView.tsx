@@ -3,6 +3,10 @@ import { formatCompact, formatDateTime, formatDuration, formatNumber, formatTime
 import { PageHeader } from '../components/PageHeader';
 import { TownMap } from '../components/TownMap';
 import { Icon } from '../components/Icon';
+import { GameplayArticle, ApiReference, splitArticle } from '../components/GameplayArticle';
+import mapArticleRaw from '../content/articles/map.md?raw';
+
+const mapArticle = splitArticle(mapArticleRaw);
 
 const TOLL_LABELS: Record<string, string> = { LOW: '低', MEDIUM: '中', HIGH: '高' };
 
@@ -33,6 +37,7 @@ export function MapView() {
         ]}
       />
       <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+        <GameplayArticle title="城镇地图怎么用：位置、路线与区块经济" content={mapArticle.guide} icon="Map" />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {[
             { label: '在册居民', value: formatNumber(summary.resident_count), icon: 'Users' },
@@ -124,6 +129,7 @@ export function MapView() {
             </div>
           </div>
         </div>
+        <ApiReference content={mapArticle.api} title="地图 API 字段与接口" />
       </div>
     </div>
   );

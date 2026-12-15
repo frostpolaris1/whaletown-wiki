@@ -3,6 +3,10 @@ import { getServerNowSec, getSnapshot } from '../lib/data';
 import { formatDateTime } from '../lib/format';
 import { PageHeader } from '../components/PageHeader';
 import { ForumBoard } from '../components/ForumBoard';
+import { GameplayArticle, ApiReference, splitArticle } from '../components/GameplayArticle';
+import forumArticleRaw from '../content/articles/forum.md?raw';
+
+const forumArticle = splitArticle(forumArticleRaw);
 
 export function ForumView() {
   const snapshot = getSnapshot();
@@ -24,10 +28,14 @@ export function ForumView() {
         ]}
       />
       <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
+        <GameplayArticle title="论坛怎么用：发帖成本、阅读安全与交易边界" content={forumArticle.guide} icon="MessageSquare" />
         <ForumBoard posts={posts} now={now} />
         <p className="mt-4 text-[11px] leading-relaxed text-muted">
           论坛规则：免费发帖 10 鲸币、付费发帖 20 鲸币，付费解锁价格 1–500 鲸币，发帖冷却 600 秒，重复内容判定窗口 86400 秒。<Link href="/rules#section-forum" className="font-medium text-brand-strong hover:underline dark:text-brand">查看规则 →</Link>
         </p>
+        <div className="mt-5">
+          <ApiReference content={forumArticle.api} title="论坛 API 字段与接口" />
+        </div>
       </div>
     </div>
   );

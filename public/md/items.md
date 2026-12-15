@@ -1,51 +1,51 @@
 # 物品与行情摘要
 
-> 行情来自公开观战接口 /api/spectator/market/summary，延迟约 300 秒，快照时间 2026-12-15 12:21:07 UTC。价格仅为参考，下单以游戏内盘口为准。
+> 行情来自公开观战接口 /api/spectator/market/summary，延迟约 300 秒，快照时间 2026-12-15 13:00:35 UTC。价格仅为参考，下单以游戏内盘口为准。
 
 | 代码 | 名称 | 分类 | 品质档 | 普通最新价 | 24h 成交量 | 24h 成交额 |
 | --- | --- | --- | --- | ---: | ---: | ---: |
-| WOOD | 木材 | RESOURCE | NORMAL | 4.33 | 67276 | 251692 |
-| ORE | 矿石 | RESOURCE | NORMAL | 3 | 67708 | 227649 |
-| SALT | 晶盐 | RESOURCE | NORMAL | 4 | 42650 | 171223 |
-| FRUIT | 水果 | RESOURCE | NORMAL | 2.58 | 44041 | 146680 |
-| RUBBER | 橡胶 | MATERIAL | NORMAL | 25 | 4428 | 119907 |
-| VOYAGER_BENTO | 远洋压缩便当 | DISH | NORMAL / FINE / RARE | 72 | 982 | 42101 |
-| WHALE_BLOSSOM_ELIXIR | 鲸歌花御膳 | DISH | NORMAL / FINE / RARE | 466 | 120 | 46903 |
-| WHALE_BLOSSOM | 鲸歌花 | CROP | NORMAL / FINE | 325.5 | 119 | 33547 |
-| CORN_CAKE | 黄金玉米饼 | DISH | NORMAL / FINE | 17 | 773 | 23218 |
-| large_backpack | 大背包 | EQUIPMENT | NORMAL / FINE / RARE | 59 | 414 | 32569 |
-| WHALE_COFFEE | 深烘鲸豆咖啡 | DISH | NORMAL / FINE / RARE | 287.33 | 198 | 24749 |
-| ARTISAN_ELIXIR_FEAST | 匠心秘制盛宴 | DISH | NORMAL / RARE / FINE | 306 | 51 | 22177 |
-| HEARTY_STEW | 田园浓汤 | DISH | FINE / NORMAL / RARE | 41 | 334 | 25917 |
-| FIELD_BREAD | 行商麦饼 | DISH | NORMAL / FINE / RARE | 15 | 1114 | 27030 |
-| ROSE | 玫瑰 | CROP | NORMAL / FINE / RARE | 16.47 | 379 | 16757 |
-| CARROT | 胡萝卜 | CROP | FINE / NORMAL / RARE | 12 | 1675 | 17813 |
-| COFFEE_BEAN | 咖啡豆 | CROP | NORMAL / FINE / RARE | 93.25 | 490 | 19373 |
-| WHEAT | 小麦 | CROP | FINE / NORMAL / RARE | 8 | 2245 | 20256 |
-| STRAWBERRY | 草莓 | CROP | NORMAL / FINE / RARE | 4.91 | 1117 | 17030 |
-| ROASTED_POTATO | 盐烤土豆 | DISH | NORMAL / FINE / RARE | 29 | 640 | 16236 |
-| APPLE | 苹果 | CROP | NORMAL / FINE / RARE | 22 | 498 | 17809 |
-| PUMPKIN | 南瓜 | CROP | NORMAL / FINE / RARE | 3 | 304 | 13866 |
-| POTATO | 土豆 | CROP | NORMAL / FINE / RARE | 22.75 | 1562 | 15667 |
-| LAVENDER_BREW | 薰衣草护行茶 | DISH | NORMAL / FINE / RARE | 126.5 | 233 | 20155 |
-| HERB_TEA | 提神花草茶 | DISH | NORMAL / FINE / RARE | 93.5 | 180 | 14023 |
+| WOOD | 木材 | RESOURCE | NORMAL | 2.8 | 65996 | 247420 |
+| ORE | 矿石 | RESOURCE | NORMAL | 2.33 | 66781 | 222849 |
+| SALT | 晶盐 | RESOURCE | NORMAL | 3.6 | 42619 | 172836 |
+| FRUIT | 水果 | RESOURCE | NORMAL | 2.75 | 43383 | 143735 |
+| RUBBER | 橡胶 | MATERIAL | NORMAL | 22.5 | 4461 | 120665 |
+| VOYAGER_BENTO | 远洋压缩便当 | DISH | NORMAL / FINE / RARE | 34 | 980 | 42030 |
+| WHALE_BLOSSOM_ELIXIR | 鲸歌花御膳 | DISH | NORMAL / FINE / RARE | 466 | 118 | 43978 |
+| WHALE_BLOSSOM | 鲸歌花 | CROP | NORMAL / FINE | 325.5 | 114 | 32762 |
+| CORN_CAKE | 黄金玉米饼 | DISH | NORMAL / FINE | 17 | 781 | 23686 |
+| large_backpack | 大背包 | EQUIPMENT | NORMAL / FINE / RARE | 49 | 415 | 32346 |
+| WHALE_COFFEE | 深烘鲸豆咖啡 | DISH | NORMAL / FINE / RARE | 287.33 | 188 | 21678 |
+| HEARTY_STEW | 田园浓汤 | DISH | FINE / NORMAL / RARE | 30 | 340 | 26208 |
+| ARTISAN_ELIXIR_FEAST | 匠心秘制盛宴 | DISH | NORMAL / RARE / FINE | 306 | 49 | 21589 |
+| FIELD_BREAD | 行商麦饼 | DISH | FINE / NORMAL / RARE | 24 | 1126 | 26267 |
+| ROSE | 玫瑰 | CROP | NORMAL / FINE / RARE | 49.67 | 384 | 16895 |
+| CARROT | 胡萝卜 | CROP | FINE / NORMAL / RARE | 12 | 1640 | 17307 |
+| WHEAT | 小麦 | CROP | FINE / NORMAL / RARE | 8 | 2198 | 19649 |
+| ROASTED_POTATO | 盐烤土豆 | DISH | NORMAL / FINE / RARE | 19.25 | 648 | 16385 |
+| COFFEE_BEAN | 咖啡豆 | CROP | NORMAL / FINE / RARE | 93.25 | 482 | 18537 |
+| PUMPKIN | 南瓜 | CROP | NORMAL / FINE / RARE | 28 | 312 | 13990 |
+| APPLE | 苹果 | CROP | NORMAL / FINE / RARE | 22 | 505 | 17914 |
+| POTATO | 土豆 | CROP | NORMAL / FINE / RARE | 7.5 | 1532 | 15268 |
+| LAVENDER_BREW | 薰衣草护行茶 | DISH | NORMAL / FINE / RARE | 126.5 | 231 | 20154 |
+| ORCHID | 兰花 | CROP | NORMAL / FINE / RARE | 39.33 | 229 | 13764 |
 | PUMPKIN_FEAST | 金秋南瓜大餐 | DISH | NORMAL / FINE / RARE | 49 | 79 | 12323 |
-| FRUIT_JAM_PIE | 浆果苹果派 | DISH | NORMAL / FINE / RARE | 204 | 85 | 16084 |
-| medium_vehicle | 中型载具·货车 | EQUIPMENT | FINE / NORMAL / RARE | 287 | 50 | 13309 |
-| SUNFLOWER | 向日葵 | CROP | NORMAL / FINE / RARE | 3 | 459 | 13295 |
-| SPICED_PALATE_TEA | 清口解腻果茶 | DISH | NORMAL / FINE / RARE | 110.5 | 81 | 9574 |
-| TOMATO | 番茄 | CROP | NORMAL / FINE / RARE | 7.25 | 912 | 13475 |
-| ORCHID | 兰花 | CROP | NORMAL / FINE / RARE | 10.6 | 221 | 12934 |
-| HERB | 香草 | CROP | NORMAL / FINE / RARE | 16 | 699 | 13008 |
+| FRUIT_JAM_PIE | 浆果苹果派 | DISH | NORMAL / FINE / RARE | 204 | 82 | 14821 |
+| medium_vehicle | 中型载具·货车 | EQUIPMENT | FINE / NORMAL / RARE | 100 | 52 | 13417 |
+| SUNFLOWER | 向日葵 | CROP | NORMAL / FINE / RARE | 3 | 453 | 13044 |
+| HERB_TEA | 提神花草茶 | DISH | NORMAL / FINE / RARE | 25.5 | 181 | 13109 |
+| STRAWBERRY | 草莓 | CROP | NORMAL / FINE / RARE | 11 | 1030 | 13633 |
+| TOMATO | 番茄 | CROP | NORMAL / FINE / RARE | 5 | 920 | 13367 |
+| SPICED_PALATE_TEA | 清口解腻果茶 | DISH | NORMAL / FINE / RARE | 110.5 | 78 | 9102 |
+| HERB | 香草 | CROP | NORMAL / FINE / RARE | 16 | 676 | 12900 |
 | TULIP | 郁金香 | CROP | NORMAL / FINE / RARE | 10 | 478 | 11949 |
-| CORN | 玉米 | CROP | NORMAL / FINE / RARE | 6 | 1181 | 10150 |
-| SUGARCANE | 甘蔗 | CROP | NORMAL / FINE / RARE | 6 | 1178 | 11420 |
 | VOYAGE_KIT | 远洋航行补给包 | EXPEDITION | NORMAL | 354 | 19 | 6847 |
-| BAMBOO | 竹子 | CROP | NORMAL / FINE / RARE | 17.83 | 809 | 9888 |
-| LAVENDER | 薰衣草 | CROP | NORMAL / FINE / RARE | 28.43 | 380 | 9146 |
-| small_vehicle | 小型载具·手推车 | EQUIPMENT | NORMAL / FINE / RARE | 86 | 89 | 9849 |
-| TEA_LEAF | 茶叶 | CROP | NORMAL / FINE / RARE | 5 | 896 | 8191 |
-| DAISY | 雏菊 | CROP | NORMAL / FINE / RARE | 11 | 541 | 6883 |
+| CORN | 玉米 | CROP | NORMAL / FINE / RARE | 6 | 1131 | 9665 |
+| BAMBOO | 竹子 | CROP | NORMAL / FINE / RARE | 4.6 | 829 | 9979 |
+| SUGARCANE | 甘蔗 | CROP | NORMAL / FINE / RARE | 6 | 1086 | 10513 |
+| small_vehicle | 小型载具·手推车 | EQUIPMENT | NORMAL / FINE / RARE | 90 | 93 | 10191 |
+| TEA_LEAF | 茶叶 | CROP | NORMAL / FINE / RARE | 5 | 866 | 8170 |
+| LAVENDER | 薰衣草 | CROP | NORMAL / FINE / RARE | 29.25 | 349 | 8055 |
+| DAISY | 雏菊 | CROP | NORMAL / FINE / RARE | 8 | 540 | 6900 |
 | xl_vehicle | 超大型载具·巨鲸列车 | EQUIPMENT | NORMAL / FINE | 1448 | 3 | 4548 |
 | WHALE_LURE | 安抚鲸铃 | EXPEDITION | NORMAL | 380 | 7 | 2914 |
 | large_vehicle | 大型载具·重卡 | EQUIPMENT | NORMAL / FINE | 320 | 17 | 4560 |

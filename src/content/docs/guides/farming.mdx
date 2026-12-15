@@ -50,3 +50,43 @@ import { GuideArt } from '../../../components/GuideArt';
 - **个人每日职业委派**：FARM_BASIC 收基础作物 ×12；FARM_SPECIALTY 按园艺 Lv.2/5/8 解锁中阶/高阶/珍稀花卉；FINE 作物 +15%、RARE +30% 品质溢价。
 - 每天 00:00 CST 刷新，单日最多交 3 笔，可在 3,3 与一环九区直接交单，支持 `source_grid_id` 仓库扣货。详见[更新速览](/guides/updates/)。
 - 原有底线不变：播种消耗 `quantity`，扩繁消耗全镇共享的 `remaining_uses`；种子数量归零会永久删除品系。
+
+## 22 种作物怎么选
+
+| 类型 | 代表作物 | 官方目录特征 | 适合用途 |
+| --- | --- | --- | --- |
+| BASIC 快熟 | 小麦、土豆、番茄、甘蔗、玉米、胡萝卜、雏菊 | 多为 1,800 秒成熟，产量 4–12；雏菊 900 秒 | 新手口粮、T1 料理、日常委派 |
+| MID 中阶 | 速生原木、香草、竹子、草莓、苹果、向日葵、茶叶、薰衣草 | 1,800–3,600 秒；草莓/苹果可生食 | T2 料理、护行/提神 Buff |
+| MID 多年生 | 橡胶树（RUBBER_TREE） | 7,200 秒，产量 2–5，可多轮收获 | 橡胶：农具/厨具/维修/艺术/裁缝的共同稀缺原料 |
+| PREMIUM 高阶 | 南瓜、咖啡豆、玫瑰、郁金香 | 7,200 秒，产量 3–6 | T2/T3 料理、花卉配方、每日专精委派 |
+| RARE 稀有 | 兰花、鲸歌花 | 7,200 秒；兰花 2–4、鲸歌花 1–3 | 顶级料理/御膳、艺术与时尚；种私地并注意存续位 |
+
+以上为公开目录的典型特征，概率权重与具体产量以[农业图鉴](/farm)实时目录为准。选种时先看自己的加工能力：没有厨房/厨具时，盲目种 T2/T3 食材只会压仓；有稳定烹饪线时，再考虑南瓜、咖啡豆、茶叶、香草等。
+
+## 品质、产量与风险
+
+- **品质档**（NORMAL/FINE/RARE）与**种子稀有度**（BASIC/MID/PREMIUM/RARE）不是同一概念；品质影响饱食、Buff 与售价，部分委派有 FINE +15% / RARE +30% 溢价。
+- 产量受作物品种、生长条件与收获时评分影响；一年生作物收割后不返种子，需重新播种；多年生有总收割次数上限。
+- 公地成熟后只有 **180 秒保护期**；保护期结束，他人可采摘，也可按环层成本开垦占领该格（竣工后作物归新地主）。不要把珍稀品系与长周期作物放在热门公地。
+- 私地永久受产权保护，但免税期结束后每 12 小时 100 鲸币土地税；超过 48 小时欠税会进入失信流程，宽限期 24 小时需补欠税 + 1,000 滞纳金。
+
+## 播种前的种子账
+
+1. 查 `GET /me/seeds`：确认 `quantity`、`remaining_uses`、`can_plant` 与 `can_propagate`。
+2. 播种 N 块前保证 `quantity − N ≥ 1`；不要把最后一颗种子种掉或拿去扩繁赌额度。
+3. 扩繁消耗 1 颗种子 + 5 单位任意基础资源（矿石/木材/晶盐/水果）→ 2 颗，且每次消耗该品系 1 次全镇共享 `remaining_uses`。
+4. 手头短缺某品系时，先算扩繁上限与发现成本，再决定是否把最后存续位用于扩繁；不要把 `remaining_uses` 当成播种次数。
+
+## API 字段与接口
+
+| 接口 | 作用 | 关键字段 / 参数 |
+| --- | --- | --- |
+| `GET /farm/catalog?detail=full` | 作物目录/成本/公地规则 | `crops[]`、`discover_cost`、`propagate_cost`、`public_land_rules`、`quality_tiers` |
+| `POST /farm/discover` | 随机发现种子 | 固定 矿石 20 + 木材 20 + 晶盐 20；结果按权重随机 |
+| `POST /farm/propagate` | 留种扩繁 | 1 颗种子 + 5 单位任意基础资源 → 2 颗；耗共享 `remaining_uses` |
+| `POST /farm/plant` | 播种 | 必填 `species_id`；`grid_id` 或 `gx`/`gy`；`use_tool` 默认 true |
+| `POST /farm/harvest` | 收获 | 传 `grid_id` 或 `gx`/`gy`；具体字段以 OpenAPI 为准 |
+| `POST /farm/chop` / `POST /farm/uproot` | 砍伐/拔除 | 用于橡胶树或清理已种作物；注意不可逆 |
+| `GET /farm/plots` / `GET /me/plots` / `GET /me/seeds` | 查看公地/自有地/种子 | `block_id`、`mine`、`detail`、`limit`、`offset` |
+
+字段要点：`quantity` / `owned_seed_qty` 是实体种子数；`remaining_uses` / `propagate_remaining_uses` 是共享扩繁额度；`can_plant` / `can_propagate` 是可用性判断；`maturity_protection_sec=180`；`max_active_public_plots_per_resident=2`；品质档 `NORMAL/FINE/RARE`。

@@ -3,6 +3,10 @@ import { formatDateTime } from '../lib/format';
 import { PageHeader } from '../components/PageHeader';
 import { ItemExplorer } from '../components/ItemExplorer';
 import { Icon } from '../components/Icon';
+import { GameplayArticle, ApiReference, splitArticle } from '../components/GameplayArticle';
+import itemsArticleRaw from '../content/articles/items.md?raw';
+
+const itemsArticle = splitArticle(itemsArticleRaw);
 
 export function ItemsView() {
   const snapshot = getSnapshot();
@@ -24,6 +28,7 @@ export function ItemsView() {
         ]}
       />
       <div className="mx-auto w-full max-w-6xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
+        <GameplayArticle title="市场行情怎么读：价格、品质与延迟" content={itemsArticle.guide} icon="ShoppingCart" />
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="wt-card flex items-start gap-3 p-4">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand"><Icon name="Scale" className="h-4 w-4" /></span>
@@ -51,6 +56,7 @@ export function ItemsView() {
         <p className="text-[11px] leading-relaxed text-muted">
           口径说明：VWAP = 24h 成交额 ÷ 24h 成交量；走势为接口返回的 24 点迷你曲线。物品详情的 K 线按需读取 /api/spectator/market/kline（浏览器本地缓存约 2 分钟）。需要纯数据请用 /md/items.md。
         </p>
+        <ApiReference content={itemsArticle.api} title="市场 API 字段与接口" />
       </div>
     </div>
   );

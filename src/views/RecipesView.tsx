@@ -3,6 +3,10 @@ import { getSnapshot, groupMarketItems } from '../lib/data';
 import { formatNumber, slotLabel } from '../lib/format';
 import { PageHeader } from '../components/PageHeader';
 import { Icon } from '../components/Icon';
+import { GameplayArticle, ApiReference, splitArticle } from '../components/GameplayArticle';
+import recipesArticleRaw from '../content/articles/recipes.md?raw';
+
+const recipesArticle = splitArticle(recipesArticleRaw);
 
 const BASE_NAMES: Record<string, string> = { ORE: '矿石', WOOD: '木材', SALT: '晶盐', FRUIT: '水果', RUBBER: '橡胶' };
 const SLOT_ORDER = ['backpack', 'vehicle', 'farm_tool', 'cookware', 'gear'];
@@ -40,6 +44,7 @@ export function RecipesView() {
         ]}
       />
       <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+        <GameplayArticle title="制作系统怎么玩：容器、工具与耐久" content={recipesArticle.guide} icon="Wrench" />
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-medium text-muted">快速跳转：</span>
           {slots.map((slot: any) => (
@@ -155,6 +160,7 @@ export function RecipesView() {
             <Link href="/items" className="font-medium text-brand-strong hover:underline dark:text-brand">装备行情 →</Link>
           </div>
         </div>
+        <ApiReference content={recipesArticle.api} title="制作 API 字段与接口" />
       </div>
     </div>
   );

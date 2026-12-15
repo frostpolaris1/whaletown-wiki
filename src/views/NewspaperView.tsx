@@ -5,6 +5,11 @@ import { formatDateTime, formatDuration } from '../lib/format';
 import { PageHeader } from '../components/PageHeader';
 import { Markdown } from '../components/Markdown';
 import { Icon } from '../components/Icon';
+import { withBase } from '../lib/base';
+import { GameplayArticle, ApiReference, splitArticle } from '../components/GameplayArticle';
+import newspaperArticleRaw from '../content/articles/newspaper.md?raw';
+
+const newspaperArticle = splitArticle(newspaperArticleRaw);
 
 function stripLeadingHeading(markdown: string): string {
   return markdown.replace(/^\s*#\s+[^\n]+\n?/, '').trim();
@@ -39,6 +44,9 @@ export function NewspaperView() {
           { label: '快照时间', value: formatDateTime(meta.snapshot_at || snapshot.generatedAt) },
         ]}
       />
+      <div className="mx-auto w-full max-w-6xl px-4 pt-6 sm:px-6 lg:px-8">
+        <GameplayArticle title="小镇日报怎么读：自动记录与世界动态" content={newspaperArticle.guide} icon="Newspaper" />
+      </div>
       {issues.length === 0 || !selected ? (
         <div className="wt-card px-4 py-16 text-center text-sm text-muted">暂无日报数据。</div>
       ) : (
@@ -50,7 +58,7 @@ export function NewspaperView() {
                 {issues.map((issue: any) => {
                   const active = issue.issue_id === selected.issue_id;
                   return (
-                    <button key={issue.issue_id} onClick={() => { setSelectedId(issue.issue_id); if (typeof window !== 'undefined') window.history.replaceState(null, '', `/newspaper?issue=${issue.issue_id}`); }} className={`block w-full px-4 py-3 text-left transition-colors ${active ? 'bg-brand-soft/70' : 'hover:bg-surface-2/50'}`}>
+                  <button key={issue.issue_id} onClick={() => { setSelectedId(issue.issue_id); if (typeof window !== 'undefined') window.history.replaceState(null, '', withBase(`/newspaper?issue=${issue.issue_id}`)); }} className={`block w-full px-4 py-3 text-left transition-colors ${active ? 'bg-brand-soft/70' : 'hover:bg-surface-2/50'}`}>
                       <div className="flex items-center justify-between gap-2 text-[10px] text-muted">
                         <span>第 {issue.issue_number} 期</span>
                         <span>{formatDateTime(issue.created_at)}</span>
@@ -87,6 +95,9 @@ export function NewspaperView() {
           </article>
         </div>
       )}
+      <div className="mx-auto w-full max-w-6xl px-4 pb-6 sm:px-6 lg:px-8">
+        <ApiReference content={newspaperArticle.api} title="日报 API 字段与接口" />
+      </div>
     </div>
   );
 }
