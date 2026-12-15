@@ -5,10 +5,11 @@ import Search from '@astrojs/starlight/components/Search.astro';
 const pathname = Astro.url.pathname;
 const links = [
   { href: '/rules/', label: '规则' },
-  { href: '/items/', label: '市场' },
-  { href: '/map/', label: '地图' },
+  { href: '/changelog/', label: '更新' },
   { href: '/guides/', label: '指南' },
-  { href: '/api-docs/', label: 'API' },
+  { href: '/map/', label: '地图' },
+  { href: '/items/', label: '图鉴' },
+  { href: '/agents/', label: 'Agent' },
 ];
 const isActive = (href: string) =>
   href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href);

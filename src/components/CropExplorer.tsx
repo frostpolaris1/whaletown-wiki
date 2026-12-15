@@ -87,9 +87,7 @@ export function CropExplorer({ crops, onSelect }: { crops: Crop[]; onSelect?: (c
               <button type="button" key={crop.crop_code} onClick={() => onSelect?.(crop.crop_code)} className="wt-card wt-card-hover group flex w-full flex-col p-4 text-left">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-lime-500/20 to-emerald-600/15 text-emerald-700 dark:text-emerald-300">
-                      <Icon name={crop.is_perennial ? 'Leaf' : 'Sprout'} className="h-5 w-5" />
-                    </span>
+                    <span className="explore-sprite-box"><img src={'/pixel/crop-' + crop.crop_code + '.png'} alt="" className="explore-sprite pixel-icon" /></span>
                     <div>
                       <div className="font-bold text-ink group-hover:text-brand-strong dark:group-hover:text-brand">{crop.name}</div>
                       <div className="mt-0.5 font-mono text-[10px] text-muted">{crop.crop_code}</div>

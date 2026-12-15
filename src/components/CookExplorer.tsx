@@ -95,9 +95,7 @@ export function CookExplorer({ dishes, ingredientNames, onSelect }: { dishes: Di
               <button type="button" key={dish.dish_code} onClick={() => onSelect?.(dish.dish_code)} className="wt-card wt-card-hover group flex w-full flex-col p-5 text-left">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500/20 to-amber-500/15 text-orange-700 dark:text-orange-300">
-                      <Icon name="Utensils" className="h-5 w-5" />
-                    </span>
+                    <span className="explore-sprite-box"><img src={'/pixel/dish-' + dish.dish_code + '.png'} alt="" className="explore-sprite pixel-icon" /></span>
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="font-bold text-ink group-hover:text-brand-strong dark:group-hover:text-brand">{dish.name}</h3>

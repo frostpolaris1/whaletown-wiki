@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
+import { Icon } from './Icon';
 
 export function PageHeader({
+  icon = 'BookOpen',
   description,
   meta,
   children,
@@ -13,19 +15,24 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <div className="mb-6 rounded-2xl border-2 border-ink bg-paper-2 p-4 shadow-hard-sm">
-      {description && <p className="text-sm leading-relaxed text-ink-2">{description}</p>}
-      {meta && meta.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-2">
-          {meta.map((item) => (
-            <div key={item.label} className="rounded-xl border border-line bg-surface px-3 py-2 shadow-hard-xs">
-              <div className="text-[10px] uppercase tracking-wide text-muted">{item.label}</div>
-              <div className="mt-0.5 text-sm font-semibold text-ink">{item.value}</div>
+    <div className="wt-card page-header-card">
+      <div className="page-header-row">
+        <span className="page-header-icon"><Icon name={icon} className="h-5 w-5" /></span>
+        <div className="page-header-copy">
+          {description && <p>{description}</p>}
+          {meta && meta.length > 0 && (
+            <div className="page-header-meta">
+              {meta.map((item) => (
+                <div key={item.label} className="page-meta-chip">
+                  <span>{item.label}</span>
+                  <b>{item.value}</b>
+                </div>
+              ))}
             </div>
-          ))}
+          )}
+          {children && <div className="mt-3">{children}</div>}
         </div>
-      )}
-      {children && <div className="mt-4">{children}</div>}
+      </div>
     </div>
   );
 }

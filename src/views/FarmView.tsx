@@ -31,7 +31,7 @@ export function FarmView() {
         eyebrow="ENCYCLOPEDIA · AGRICULTURE"
         icon="Sprout"
         title="农业图鉴"
-        description="22 种作物、种子勘探与留种扩繁机制。播种消耗的是种子实体（quantity），扩繁额度（remaining_uses）由全镇共享；种子数量归零时该品系会被永久删除，请务必留出存续位。"
+        description="22 种作物的像素图鉴：小麦、土豆、南瓜、橡胶树与鲸歌花都在这里。记住一条底线：播种消耗的是种子实体 quantity，扩繁用的 remaining_uses 是全镇共享额度；种子数量归零时品系会被永久删除。"
         meta={[
           { label: '作物数量', value: `${crops.length} 种` },
           { label: '种子勘探', value: discoverText },

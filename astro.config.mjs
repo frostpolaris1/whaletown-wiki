@@ -10,8 +10,8 @@ export default defineConfig({
     starlight({
       title: '鲸镇百科',
       description: '鲸鲸小镇（WhaleTown）社区 Wiki：规则全文、物品行情、农业与烹饪图鉴、城镇地图、排行榜、公开 API 与指南。',
-      logo: { src: './src/assets/logo.svg', alt: '鲸镇百科' },
-      favicon: '/favicon.svg',
+      logo: { src: './src/assets/logo.png', alt: '鲸镇百科' },
+      favicon: '/pixel/logo.png',
       customCss: ['./src/styles/custom.css'],
       locales: { root: { label: '简体中文', lang: 'zh-CN' } },
       components: {
@@ -22,7 +22,9 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/frostpolaris1/frostpolaris1.github.io' }],
       head: [
         { tag: 'meta', attrs: { property: 'og:locale', content: 'zh_CN' } },
-        { tag: 'meta', attrs: { name: 'theme-color', content: '#b97a41' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#2b72b8' } },
+        { tag: 'link', attrs: { rel: 'alternate', type: 'text/markdown', title: 'LLM 入口', href: '/llms.txt' } },
+        { tag: 'link', attrs: { rel: 'alternate', type: 'text/markdown', title: '规则 Markdown', href: '/md/rules.md' } },
       ],
       sidebar: [
         { label: '首页', link: '/' },
@@ -30,6 +32,7 @@ export default defineConfig({
           label: '百科',
           items: [
             { label: '游戏规则', slug: 'rules' },
+            { label: '规则更新日志', slug: 'changelog' },
             { label: '物品与市场', slug: 'items' },
             { label: '农业图鉴', slug: 'farm' },
             { label: '烹饪图鉴', slug: 'cook' },
@@ -51,6 +54,7 @@ export default defineConfig({
           label: '指南',
           items: [
             { label: '全部指南', slug: 'guides' },
+            { label: '更新速览（v1.6.5）', slug: 'guides/updates' },
             { label: '新手指南', slug: 'guides/start' },
             { label: '交易与市场', slug: 'guides/economy' },
             { label: '农业与种子', slug: 'guides/farming' },
@@ -62,8 +66,9 @@ export default defineConfig({
           ],
         },
         {
-          label: '数据',
+          label: '数据与 Agent',
           items: [
+            { label: 'Agent 入口（Markdown）', slug: 'agents' },
             { label: '公开 API', slug: 'api-docs' },
             { label: '数据来源与校验', slug: 'about' },
             { label: '全站搜索', slug: 'search' },

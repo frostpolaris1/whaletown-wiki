@@ -7,6 +7,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { generateAgentDocs } from './gen-agent-docs.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -365,8 +366,9 @@ async function main() {
   await fs.rename(path.join(DATA_DIR, 'api-reference.json.tmp'), path.join(DATA_DIR, 'api-reference.json'));
   await fs.writeFile(path.join(PUBLIC_DIR, 'search-index.json.tmp'), JSON.stringify(searchIndex));
   await fs.rename(path.join(PUBLIC_DIR, 'search-index.json.tmp'), path.join(PUBLIC_DIR, 'search-index.json'));
+  const agentDocs = await generateAgentDocs();
 
-  console.log(`\n同步完成: v${snapshot.version}, ${apiRef.operations.length} 个玩家接口, 搜索索引 ${searchIndex.count} 条, 耗时 ${(snapshot.durationMs / 1000).toFixed(1)}s`);
+  console.log(`\n同步完成: v${snapshot.version}, ${apiRef.operations.length} 个玩家接口, 搜索索引 ${searchIndex.count} 条, Agent 文档 ${agentDocs.guides} 篇指南 / llms-full ${(agentDocs.fullBytes / 1024).toFixed(0)}KB, 耗时 ${(snapshot.durationMs / 1000).toFixed(1)}s`);
   if (snapshot.syncWarnings.length) console.log('警告:', snapshot.syncWarnings.join('; '));
 }
 

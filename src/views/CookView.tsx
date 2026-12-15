@@ -35,7 +35,7 @@ export function CookView() {
         eyebrow="ENCYCLOPEDIA · COOKING"
         icon="Utensils"
         title="烹饪图鉴"
-        description="15 道 T1–T3 料理的配方、食材、饱食回复与 Buff。料理会消耗食材并可能受「挑食递减」影响；合理轮换口粮与利用 Buff 是长期经营的关键。"
+        description="15 道 T1–T3 料理的像素图鉴：从黄金玉米饼、田园浓汤到深海鲸歌珍馐。看看每道菜长什么样、要什么食材、能回多少饱食；挑食按最近 3 顿同食物递减，记得轮换。"
         meta={[
           { label: '料理数量', value: `${dishes.length} 道` },
           { label: '最高档位', value: 'T3' },
@@ -97,7 +97,7 @@ export function CookView() {
         <CookExplorer dishes={dishes} ingredientNames={ingredientNames} onSelect={(code) => setSelectedDish(code)} />
 
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface-2/50 px-4 py-3 text-[11px] text-muted">
-          <span>数据来源：GET /cook/catalog?detail=full · 规则 v{snapshot.version}</span>
+          <span>数据来源：GET /cook/catalog?detail=full · 规则 v1.6.5（基础 v{snapshot.version} + 更新）</span>
           <div className="flex gap-3">
             <Link href="/rules#section-cooking" className="font-medium text-brand-strong hover:underline dark:text-brand">烹饪规则全文 →</Link>
             <Link href="/items" className="font-medium text-brand-strong hover:underline dark:text-brand">查看熟食行情 →</Link>

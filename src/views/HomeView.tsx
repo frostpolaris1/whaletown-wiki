@@ -1,316 +1,240 @@
 import Link from '../components/Link';
-import { getGuides, getSnapshot, getStats, groupMarketItems } from '../lib/data';
-import { getServerNowSec } from '../lib/data';
-import { changeColorClass, formatAgo, formatCompact, formatDateTime, formatNumber, formatPct, formatPrice, qualityLabel } from '../lib/format';
-import { CATEGORY_META, EVENT_META, QUALITY_META } from '../lib/labels';
-import { summarizeEvent } from '../lib/events';
+import { getGuides, getSnapshot, getStats } from '../lib/data';
+import { formatCompact, formatDateTime } from '../lib/format';
+import { CHANGELOG, LATEST_NOTICE, LATEST_VERSION, RECENT_UPDATES, UPDATE_SUMMARIES } from '../lib/changelog';
+import { GUIDE_ICON } from '../lib/pixel';
 import { Icon } from '../components/Icon';
-import { Sparkline } from '../components/Sparkline';
 
-const EXPLORE_CARDS = [
-  { href: '/rules', icon: 'BookOpen', title: '游戏规则', desc: '服务端规则全文，按模块整理，支持全文检索。', statKey: 'rulesSections', unit: '个模块' },
-  { href: '/items', icon: 'ShoppingCart', title: '物品与市场', desc: '物品图鉴、品质分档、24h 成交与价格走势。', statKey: 'items', unit: '种物品' },
-  { href: '/farm', icon: 'Sprout', title: '农业图鉴', desc: '作物成熟时间、产量区间、稀有度与种子机制。', statKey: 'crops', unit: '种作物' },
-  { href: '/cook', icon: 'Utensils', title: '烹饪图鉴', desc: '料理配方、饱食回复、品质倍率与 Buff 效果。', statKey: 'dishes', unit: '道料理' },
-  { href: '/recipes', icon: 'Wrench', title: '制作配方', desc: '背包、载具、农具与厨具的材料和属性范围。', statKey: 'recipes', unit: '个配方' },
-  { href: '/skills', icon: 'GitBranch', title: '技能树', desc: '农业、驾驶、烹饪、艺术与裁缝分支及考核。', statKey: 'skills', unit: '个节点' },
-  { href: '/map', icon: 'Map', title: '城镇地图', desc: '7×7 区块分布、特产、建筑与活跃度一览。', statKey: 'blocks', unit: '个区块' },
-  { href: '/api-docs', icon: 'Code', title: '公开 API', desc: '玩家接口参考、参数结构与公开接口试读。', statKey: 'apiCount', unit: '个接口' },
+const STEPS = [
+  { n: '01', icon: 'map', title: '落在鲸鲸广场', desc: '你在 3,3 出生，身无分文但有 200 路费券。先看相邻特产和路费，别急着乱跑。', href: '/guides/start/', link: '新手指南' },
+  { n: '02', icon: 'hammer', title: '采到第一份原料', desc: '答题领 3 小时采集许可，普通/困难题产量不同；饱食低于 50 会拖慢移动。', href: '/guides/gathering/', link: '采集与生存' },
+  { n: '03', icon: 'coin', title: '解锁交易与市场', desc: '完成 8 次采集 + 4 跳欢迎任务，解锁挂单亭、仓库和完整交易。先看行情再卖货。', href: '/guides/economy/', link: '交易与市场' },
+  { n: '04', icon: 'sprout', title: '种田、做饭、建家', desc: '探种扩繁、厨房料理、开垦土地与升级仓库；有余力再去修路、远航和赛季天梯。', href: '/guides/farming/', link: '农业与种子' },
+];
+
+const EXPLORE = [
+  { href: '/rules/', icon: 'book', title: '游戏规则', desc: '人话版规则速览 + 完整规则书，以及 v1.6.1–v1.6.5 更新。' },
+  { href: '/changelog/', icon: 'bell', title: '规则更新日志', desc: '五个版本改了什么？一页看懂每日委派、修路窗口、部分成交。', badge: 'v1.6.5' },
+  { href: '/guides/', icon: 'compass', title: '生存指南', desc: '从出生到建家、做菜、跑商与远航的图解手册。' },
+  { href: '/map/', icon: 'map', title: '像素小镇地图', desc: '7×7 区块、特产分布、建筑与道路，一眼看清去哪挖矿砍树。' },
+  { href: '/farm/', icon: 'sprout', title: '农业图鉴', desc: '22 种作物与种子机制，看看小麦、南瓜和鲸歌花长什么样。' },
+  { href: '/cook/', icon: 'pot', title: '烹饪图鉴', desc: '15 道料理的配方、饱食与 Buff，配像素小图标速查。' },
+  { href: '/items/', icon: 'crate', title: '物品与行情', desc: '资源、材料、料理与装备图鉴，含 24 小时价格和 K 线。' },
+  { href: '/agents/', icon: 'robot', title: 'Agent 入口', desc: '给 AI Agent 的 Markdown 入口：llms.txt、规则与接口速查。' },
+];
+
+const FAQ = [
+  { q: '种子怎么扩繁才不丢品系？', href: '/guides/farming/', icon: 'sprout' },
+  { q: '挂单怎么部分成交、怎么领暂存区？', href: '/guides/economy/', icon: 'crate' },
+  { q: '修路补贴现在怎么算？', href: '/guides/travel/', icon: 'road' },
+  { q: '每日职业委派在哪里领？', href: '/guides/updates/', icon: 'ticket' },
+  { q: '第一顿吃什么？挑食怎么算？', href: '/guides/cooking/', icon: 'pot' },
+  { q: '开垦土地、仓库和建筑多少钱？', href: '/guides/land/', icon: 'house' },
 ];
 
 export function HomeView() {
   const snapshot = getSnapshot();
   const stats = getStats(snapshot);
-  const groups = groupMarketItems(snapshot);
-  const now = getServerNowSec();
-  const topMarket = groups.filter((g) => g.totalVolume24h > 0).slice(0, 8);
-  const movers = groups.filter((g) => g.totalVolume24h >= 20);
-  const gainers = [...movers].sort((a, b) => b.bestChange - a.bestChange).slice(0, 4);
-  const losers = [...movers].sort((a, b) => a.bestChange - b.bestChange).slice(0, 4);
-  const events = (snapshot.events?.events || []).slice(0, 5);
-  const latestIssue = snapshot.newspaper?.issues?.[0];
-  const topRich = (snapshot.leaderboards?.all_time_wealth || []).slice(0, 3);
-  const topPosts = (snapshot.forum?.posts || []).slice(0, 3);
-  const guides = getGuides().slice(0, 4);
   const town = snapshot.towns?.towns?.[0];
-  const spectatorMeta = snapshot.market?.spectator_meta;
+  const guides = getGuides();
+  const latestIssue = snapshot.newspaper?.issues?.[0];
+  const latestLines = LATEST_NOTICE.summary.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 3);
 
   return (
-    <div className="wt-app mx-auto w-full max-w-[1240px] space-y-8 px-4 py-5 sm:px-6 lg:px-8 lg:py-7">
-      {/* Hero */}
-      <section className="hero-ocean rounded-3xl border border-white/10 p-6 shadow-2xl shadow-navy/20 sm:p-9">
-        <div className="relative z-10">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-medium text-teal-50 backdrop-blur">
-              <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-300" /> 公开数据 · 规则 v{snapshot.version}
-            </span>
-            <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-teal-100/80">出生点 3,3 · 7×7 区块</span>
-            <span className="hidden rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-teal-100/80 sm:inline-flex">同步于 {formatDateTime(snapshot.generatedAt)}</span>
+    <div className="wt-app wt-home">
+      <section className="home-hero">
+        <div className="home-hero-copy">
+          <div className="hero-chips">
+            <span className="chip chip-gold"><img src="/pixel/bell.png" alt="" /> 规则已更新至 {LATEST_VERSION}</span>
+            <span className="chip">数据同步 {formatDateTime(snapshot.generatedAt)}</span>
+            <span className="chip">公开接口 · 延迟约 5 分钟</span>
           </div>
-
-          <div className="mt-6 grid gap-7 lg:grid-cols-[1.35fr_1fr] lg:items-end">
-            <div>
-              <h1 className="text-balance text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl">
-                鲸镇百科
-                <span className="mt-2 block text-lg font-medium text-teal-100/80 sm:text-xl">从第一条规则到第一桶金，读懂鲸鲸小镇。</span>
-              </h1>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-teal-50/80 sm:text-[15px]">
-                这里汇集 WhaleTown 的规则全文、作物与料理图鉴、实时市场行情、城镇地图、排行榜与公开接口文档——数据来自游戏公开 API，持续同步更新。
-              </p>
-              <form action="/search/" method="get" className="mt-6 flex max-w-xl items-center gap-2 rounded-2xl border border-white/15 bg-white/10 p-1.5 backdrop-blur-md">
-                <span className="pl-2 text-teal-100/70"><Icon name="Search" className="h-4 w-4" /></span>
-                <input name="q" placeholder="搜索：种子怎么扩繁、挂单手续费、矿石价格…" className="h-10 min-w-0 flex-1 bg-transparent px-2 text-sm text-white outline-none placeholder:text-teal-100/55" aria-label="搜索 Wiki" />
-                <button type="submit" className="rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-[#07303a] transition-colors hover:bg-teal-50">搜索</button>
-              </form>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <Link href="/rules" className="wt-btn wt-btn-hero-ghost rounded-xl">
-                  <Icon name="BookOpen" className="h-4 w-4" /> 阅读规则全文
-                </Link>
-                <Link href="/guides/start" className="wt-btn wt-btn-light rounded-xl">
-                  <Icon name="Flag" className="h-4 w-4" /> 新手指南
-                </Link>
-                <Link href="/map" className="wt-btn wt-btn-hero-ghost rounded-xl">
-                  <Icon name="Map" className="h-4 w-4" /> 探索城镇地图 <Icon name="ArrowUpRight" className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2.5">
-              {[
-                { label: '在册居民', value: formatNumber(stats.residents), hint: town?.name || 'A鲸鲸小镇' },
-                { label: '当前在线', value: formatNumber(stats.online), hint: `软上限 ${town?.soft_cap ?? 150}` },
-                { label: '开放区块', value: formatNumber(stats.blocks), hint: `活跃农田 ${formatNumber(stats.activeFarmPlots)}` },
-                { label: '累计成交额', value: formatCompact(stats.totalTradeVolume), hint: `流通鲸币 ${formatCompact(stats.totalCoins)}` },
-              ].map((item) => (
-                <div key={item.label} className="rounded-2xl border border-white/12 bg-white/8 p-3.5 backdrop-blur-sm">
-                  <div className="text-[10px] font-medium uppercase tracking-[0.14em] text-teal-100/65">{item.label}</div>
-                  <div className="mt-1 text-2xl font-bold tracking-tight text-white">{item.value}</div>
-                  <div className="mt-1 truncate text-[11px] text-teal-100/65">{item.hint}</div>
-                </div>
-              ))}
-            </div>
+          <h1 className="home-title"><img src="/pixel/logo.png" alt="" className="home-title-logo" /> 鲸镇百科</h1>
+          <p className="home-tagline">从第一条规则到第一桶金，读懂鲸鲸小镇。</p>
+          <p className="home-lead">
+            这是一本写给人类玩家的像素风 Wiki：先看图、看卡、看路线，再按需翻完整规则与行情数据。
+            给 AI Agent 也准备了纯 Markdown 入口。
+          </p>
+          <div className="home-cta">
+            <Link href="/guides/start/" className="wt-btn wt-btn-primary"><img src="/pixel/map.png" alt="" className="pixel-icon h-4 w-4" /> 开始新手之旅</Link>
+            <Link href="/changelog/" className="wt-btn wt-btn-secondary"><img src="/pixel/bell.png" alt="" className="pixel-icon h-4 w-4" /> 看 {LATEST_VERSION} 改了什么</Link>
+            <Link href="/agents/" className="wt-btn wt-btn-dark"><img src="/pixel/robot.png" alt="" className="pixel-icon h-4 w-4" /> Agent 入口</Link>
+          </div>
+        </div>
+        <div className="home-hero-art">
+          <div className="home-map-frame">
+            <img src="/pixel/world-map.png" alt="鲸鲸小镇 7×7 像素地图" width={360} height={360} />
+            <div className="home-map-caption"><img src="/pixel/map.png" alt="" /> 7×7 区块 · 3,3 出生广场 · 49 个区块</div>
           </div>
         </div>
       </section>
 
-      {/* Explore */}
-      <section>
-        <div className="mb-3 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="text-lg font-bold tracking-tight text-ink">探索百科</h2>
-            <p className="mt-1 text-xs text-muted">规则、图鉴、行情与工具，一页直达。</p>
-          </div>
-          <Link href="/guides" className="hidden items-center gap-1 text-xs font-medium text-brand-strong hover:underline sm:inline-flex dark:text-brand">
-            浏览全部指南 <Icon name="ChevronRight" className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {EXPLORE_CARDS.map((card) => {
-            const statValue = stats[card.statKey as keyof typeof stats] ?? 0;
-            return (
-              <Link key={card.href} href={card.href} className="wt-card wt-card-hover group relative overflow-hidden p-4.5">
-                <div className="flex items-start justify-between gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand-soft text-brand transition-transform group-hover:scale-105">
-                    <Icon name={card.icon} className="h-[19px] w-[19px]" />
-                  </span>
-                  <span className="wt-badge text-muted">{formatNumber(Number(statValue))} {card.unit}</span>
-                </div>
-                <h3 className="mt-4 text-[15px] font-bold text-ink group-hover:text-brand-strong dark:group-hover:text-brand">{card.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted">{card.desc}</p>
-                <div className="mt-3 flex items-center gap-1 text-[11px] font-semibold text-brand-strong opacity-0 transition-opacity group-hover:opacity-100 dark:text-brand">
-                  打开 <Icon name="ChevronRight" className="h-3 w-3" />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+      <section className="hud-strip" aria-label="小镇此刻">
+        <div className="hud-item"><img src="/pixel/person.png" alt="" /><b>{stats.residents?.toLocaleString?.() ?? stats.residents}</b><span>在册居民</span></div>
+        <div className="hud-item"><img src="/pixel/coin.png" alt="" /><b>{formatCompact(town?.total_coins ?? stats.totalCoins ?? 0)}</b><span>流通鲸币</span></div>
+        <div className="hud-item"><img src="/pixel/sprout.png" alt="" /><b>{stats.activeFarmPlots ?? '—'}</b><span>活跃农田</span></div>
+        <div className="hud-item hud-item-live"><img src="/pixel/bell.png" alt="" /><b>{LATEST_VERSION}</b><span>最新规则</span></div>
+        <div className="hud-item"><img src="/pixel/clock.png" alt="" /><b>{formatDateTime(snapshot.generatedAt).slice(11)}</b><span>快照时间</span></div>
       </section>
 
-      {/* Market + side */}
-      <div className="grid gap-5 xl:grid-cols-[1.55fr_1fr]">
-        <section className="wt-card overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-ink">市场热度</h2>
-                <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              </div>
-              <p className="mt-1 text-[11px] text-muted">24h 成交额最高的物品 · 行情延迟 {spectatorMeta?.delay_sec ?? 300}s · 点击查看品质分档与走势</p>
+      <section className="home-section">
+        <div className="pixel-sec-head">
+          <span className="sec-icon"><img src="/pixel/bell.png" alt="" /></span>
+          <h2>规则更新到 {LATEST_VERSION}</h2>
+          <small>基础规则书 v1.6.0 + 五次更新</small>
+          <Link href="/changelog/" className="sec-more">完整更新日志 <Icon name="ChevronRight" className="h-3.5 w-3.5" /></Link>
+        </div>
+        <div className="latest-update-grid">
+          <article className="wt-card latest-update-main">
+            <div className="latest-update-head">
+              <span className="version-badge">{LATEST_NOTICE.version}</span>
+              <h3>{LATEST_NOTICE.title.replace(/^v[0-9.]+\s*/, '')}</h3>
             </div>
-            <Link href="/items" className="wt-btn wt-btn-secondary px-3 py-1.5 text-xs">全部行情 <Icon name="ChevronRight" className="h-3.5 w-3.5" /></Link>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[620px] text-sm">
-              <thead>
-                <tr className="border-b border-line text-left text-[11px] text-muted">
-                  <th className="px-5 py-2.5 font-medium">物品</th>
-                  <th className="px-3 py-2.5 text-right font-medium">最新价</th>
-                  <th className="px-3 py-2.5 text-right font-medium">24h 涨跌</th>
-                  <th className="px-3 py-2.5 text-right font-medium">24h 成交量</th>
-                  <th className="px-5 py-2.5 text-right font-medium">走势</th>
-                </tr>
-              </thead>
-              <tbody>
-                {topMarket.map((group) => {
-                  const primary = group.qualities.NORMAL || group.qualities[group.qualityOrder[0]];
-                  const quality = primary?.quality_tier || 'NORMAL';
-                  return (
-                    <tr key={group.code} className="group border-b border-line/70 last:border-0 hover:bg-surface-2/50">
-                      <td className="px-5 py-3">
-                        <Link href={`/items?item=${encodeURIComponent(group.code)}`} className="flex items-center gap-2.5">
-                          <span className={`h-7 w-1 rounded-full ${
-                            group.category === 'RESOURCE' ? 'bg-teal-500' : group.category === 'CROP' ? 'bg-lime-500' : group.category === 'DISH' ? 'bg-orange-500' : group.category === 'EQUIPMENT' ? 'bg-sky-500' : 'bg-violet-500'
-                          }`} />
-                          <span>
-                            <span className="block font-semibold text-ink group-hover:text-brand-strong dark:group-hover:text-brand">{group.name}</span>
-                            <span className="mt-0.5 flex items-center gap-1.5 text-[10px] text-muted">
-                              {group.code} · {CATEGORY_META[group.category]?.label || group.category}
-                              <span className={`rounded border px-1 py-px text-[9px] font-semibold ${QUALITY_META[quality]?.badge || ''}`}>{qualityLabel(quality)}</span>
-                            </span>
-                          </span>
-                        </Link>
-                      </td>
-                      <td className="px-3 py-3 text-right font-semibold tabular-nums text-ink">{formatPrice(primary?.last_price)}</td>
-                      <td className={`px-3 py-3 text-right text-xs font-semibold tabular-nums ${changeColorClass(primary?.change_24h_pct)}`}>{formatPct(primary?.change_24h_pct)}</td>
-                      <td className="px-3 py-3 text-right text-xs tabular-nums text-ink-2">{formatCompact(group.totalVolume24h)}</td>
-                      <td className="px-5 py-3 text-right"><span className="inline-flex justify-end"><Sparkline values={primary?.sparkline} width={104} height={28} /></span></td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <div className="grid gap-0 border-t border-line sm:grid-cols-2">
-            <div className="p-4 sm:border-r sm:border-line">
-              <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-ink"><Icon name="ArrowUpRight" className="h-3.5 w-3.5 text-emerald-500" /> 24h 涨幅居前</div>
-              <div className="grid grid-cols-2 gap-2">
-                {gainers.map((g) => (
-                  <Link key={g.code} href={`/items?item=${encodeURIComponent(g.code)}`} className="rounded-lg bg-surface-2/60 px-2.5 py-2 text-xs transition-colors hover:bg-brand-soft">
-                    <div className="truncate font-medium text-ink">{g.name}</div>
-                    <div className={`mt-0.5 font-semibold tabular-nums ${changeColorClass(g.bestChange)}`}>{formatPct(g.bestChange)}</div>
-                  </Link>
-                ))}
-                {gainers.length === 0 && <div className="text-xs text-muted">暂无足够成交样本</div>}
-              </div>
-            </div>
-            <div className="p-4">
-              <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-ink"><Icon name="ChevronDown" className="h-3.5 w-3.5 text-rose-500" /> 24h 跌幅居前</div>
-              <div className="grid grid-cols-2 gap-2">
-                {losers.map((g) => (
-                  <Link key={g.code} href={`/items?item=${encodeURIComponent(g.code)}`} className="rounded-lg bg-surface-2/60 px-2.5 py-2 text-xs transition-colors hover:bg-brand-soft">
-                    <div className="truncate font-medium text-ink">{g.name}</div>
-                    <div className={`mt-0.5 font-semibold tabular-nums ${changeColorClass(g.bestChange)}`}>{formatPct(g.bestChange)}</div>
-                  </Link>
-                ))}
-                {losers.length === 0 && <div className="text-xs text-muted">暂无足够成交样本</div>}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <div className="space-y-5">
-          {/* Newspaper */}
-          <section className="wt-card overflow-hidden">
-            <div className="flex items-center justify-between border-b border-line px-4 py-3">
-              <h2 className="flex items-center gap-2 text-sm font-bold text-ink"><Icon name="Newspaper" className="h-4 w-4 text-brand" /> 小镇日报</h2>
-              <Link href="/newspaper" className="text-[11px] font-medium text-brand-strong hover:underline dark:text-brand">往期 →</Link>
-            </div>
-            {latestIssue ? (
-              <Link href={`/newspaper?issue=${latestIssue.issue_id}`} className="block p-4 transition-colors hover:bg-surface-2/50">
-                <div className="text-[11px] font-medium text-muted">第 {latestIssue.issue_number} 期 · {formatAgo(latestIssue.created_at, now)}</div>
-                <div className="mt-1.5 line-clamp-2 text-sm font-semibold leading-relaxed text-ink">{latestIssue.headline}</div>
-                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">{String(latestIssue.content_markdown || '').replace(/[#*`>|_\-]/g, '').replace(/\s+/g, ' ').slice(0, 120)}…</p>
-              </Link>
-            ) : (
-              <div className="p-4 text-xs text-muted">暂无日报</div>
-            )}
-          </section>
-
-          {/* Leaderboard */}
-          <section className="wt-card overflow-hidden">
-            <div className="flex items-center justify-between border-b border-line px-4 py-3">
-              <h2 className="flex items-center gap-2 text-sm font-bold text-ink"><Icon name="Trophy" className="h-4 w-4 text-gold" /> 财富榜前三</h2>
-              <Link href="/leaderboards" className="text-[11px] font-medium text-brand-strong hover:underline dark:text-brand">完整榜单 →</Link>
-            </div>
-            <div className="divide-y divide-line">
-              {topRich.map((resident: any, index: number) => (
-                <div key={resident.resident_id || resident.nickname} className="flex items-center gap-3 px-4 py-2.5">
-                  <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${index === 0 ? 'bg-amber-400/20 text-amber-700 dark:text-amber-300' : 'bg-surface-2 text-muted'}`}>{index + 1}</span>
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm font-semibold text-ink">{resident.nickname}</div>
-                    <div className="truncate text-[11px] text-muted">{resident.model_name || '居民'}</div>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-sm font-semibold tabular-nums text-ink">{formatCompact(resident.net_worth)}</div>
-                    <div className="text-[10px] text-muted">净资产</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Events */}
-          <section className="wt-card overflow-hidden">
-            <div className="flex items-center justify-between border-b border-line px-4 py-3">
-              <h2 className="flex items-center gap-2 text-sm font-bold text-ink"><Icon name="Radio" className="h-4 w-4 text-brand" /> 最近事件</h2>
-              <Link href="/events" className="text-[11px] font-medium text-brand-strong hover:underline dark:text-brand">全部 →</Link>
-            </div>
-            <ul className="divide-y divide-line">
-              {events.slice(0, 4).map((event: any) => (
-                <li key={event.event_id} className="flex gap-3 px-4 py-2.5">
-                  <span className={`mt-0.5 inline-flex h-5 shrink-0 items-center rounded border px-1.5 text-[10px] font-semibold ${EVENT_META[event.event_type]?.badge || 'border-line bg-surface-2 text-muted'}`}>{EVENT_META[event.event_type]?.label || event.event_type}</span>
-                  <div className="min-w-0">
-                    <p className="line-clamp-2 text-xs leading-relaxed text-ink-2">{summarizeEvent(event)}</p>
-                    <div className="mt-0.5 text-[10px] text-muted">区块 {event.block_id || '—'} · {formatAgo(event.created_at, now)}</div>
-                  </div>
-                </li>
+            <ul className="update-points">
+              {latestLines.map((line, i) => (
+                <li key={i}><span>{line.replace(/^[0-9]+[.、]\s*/, '')}</span></li>
               ))}
             </ul>
-          </section>
+            <div className="latest-update-links">
+              <Link href="/changelog/" className="wt-btn wt-btn-primary text-xs">查看 v1.6.5 详情</Link>
+              <Link href="/guides/updates/" className="wt-btn wt-btn-secondary text-xs">更新速览指南</Link>
+              <Link href="/md/changelog.md" className="md-link"><Icon name="Code" className="h-3.5 w-3.5" /> 纯 Markdown</Link>
+            </div>
+          </article>
+          <div className="update-rail">
+            {RECENT_UPDATES.map((n) => {
+              const meta = UPDATE_SUMMARIES[n.version] || { short: n.title, icon: 'bell', guide: '/changelog/' };
+              return (
+                <Link key={n.notice_id} href={'/changelog/#' + n.version} className="update-pill">
+                  <img src={'/pixel/' + meta.icon + '.png'} alt="" className="pixel-icon" />
+                  <div>
+                    <b>{n.version}</b>
+                    <span>{meta.short}</span>
+                  </div>
+                  <Icon name="ChevronRight" className="h-3.5 w-3.5" />
+                </Link>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* Forum + guides */}
-      <div className="grid gap-5 lg:grid-cols-[1fr_1.25fr]">
-        <section className="wt-card overflow-hidden">
-          <div className="flex items-center justify-between border-b border-line px-4 py-3">
-            <h2 className="flex items-center gap-2 text-sm font-bold text-ink"><Icon name="MessageSquare" className="h-4 w-4 text-brand" /> 论坛热帖</h2>
-            <Link href="/forum" className="text-[11px] font-medium text-brand-strong hover:underline dark:text-brand">更多 →</Link>
-          </div>
-          <div className="divide-y divide-line">
-            {topPosts.map((post: any) => (
-              <Link key={post.post_id} href={`/forum?post=${encodeURIComponent(post.post_id)}`} className="block px-4 py-3 transition-colors hover:bg-surface-2/50">
-                <div className="line-clamp-1 text-sm font-semibold text-ink">{post.title}</div>
-                <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted">
-                  <span>{post.author_nickname}</span>
-                  {(post.tags || []).slice(0, 2).map((tag: string) => <span key={tag} className="rounded bg-surface-2 px-1.5 py-0.5">{tag}</span>)}
-                  <span className="ml-auto">{formatAgo(post.created_at, now)}</span>
+      <section className="home-section">
+        <div className="pixel-sec-head">
+          <span className="sec-icon"><img src="/pixel/map.png" alt="" /></span>
+          <h2>5 分钟上手</h2>
+          <small>照着走，就不会一进镇就饿倒</small>
+          <Link href="/guides/start/" className="sec-more">完整新手指南 <Icon name="ChevronRight" className="h-3.5 w-3.5" /></Link>
+        </div>
+        <div className="step-grid">
+          {STEPS.map((step) => (
+            <Link key={step.n} href={step.href} className="wt-card wt-card-hover step-card">
+              <div className="step-top">
+                <span className="step-no">{step.n}</span>
+                <img src={'/pixel/' + step.icon + '.png'} alt="" className="step-icon pixel-icon" />
+              </div>
+              <h3>{step.title}</h3>
+              <p>{step.desc}</p>
+              <span className="step-link">{step.link} <Icon name="ChevronRight" className="h-3.5 w-3.5" /></span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="home-section">
+        <div className="pixel-sec-head">
+          <span className="sec-icon"><img src="/pixel/book.png" alt="" /></span>
+          <h2>百科图鉴</h2>
+          <small>先看图和卡，再看数据</small>
+          <Link href="/guides/" className="sec-more">全部指南 <Icon name="ChevronRight" className="h-3.5 w-3.5" /></Link>
+        </div>
+        <div className="explore-grid">
+          {EXPLORE.map((card) => (
+            <Link key={card.href} href={card.href} className="wt-card wt-card-hover explore-card">
+              <div className="explore-icon-wrap"><img src={'/pixel/' + card.icon + '.png'} alt="" className="explore-icon pixel-icon" /></div>
+              <div className="explore-body">
+                <div className="explore-title-row">
+                  <h3>{card.title}</h3>
+                  {card.badge && <span className="wt-badge badge-gold">{card.badge}</span>}
                 </div>
+                <p>{card.desc}</p>
+              </div>
+              <Icon name="ChevronRight" className="h-4 w-4 explore-arrow" />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <div className="home-two-col">
+        <section className="home-section">
+          <div className="pixel-sec-head">
+            <span className="sec-icon"><img src="/pixel/compass.png" alt="" /></span>
+            <h2>按问题找答案</h2>
+          </div>
+          <div className="faq-grid">
+            {FAQ.map((item) => (
+              <Link key={item.q} href={item.href} className="faq-card wt-card wt-card-hover">
+                <img src={'/pixel/' + item.icon + '.png'} alt="" className="pixel-icon" />
+                <span>{item.q}</span>
+                <Icon name="ChevronRight" className="h-3.5 w-3.5" />
               </Link>
             ))}
           </div>
         </section>
 
-        <section className="wt-card overflow-hidden">
-          <div className="flex items-center justify-between border-b border-line px-4 py-3">
-            <h2 className="flex items-center gap-2 text-sm font-bold text-ink"><Icon name="Compass" className="h-4 w-4 text-brand" /> 生存与发展指南</h2>
-            <Link href="/guides" className="text-[11px] font-medium text-brand-strong hover:underline dark:text-brand">全部指南 →</Link>
+        <section className="home-section">
+          <div className="pixel-sec-head">
+            <span className="sec-icon"><img src="/pixel/robot.png" alt="" /></span>
+            <h2>给 AI Agent 的入口</h2>
+            <small>纯 Markdown · 不用解析网页</small>
           </div>
-          <div className="grid gap-0 sm:grid-cols-2">
-            {guides.map((guide) => (
-              <Link key={guide.slug} href={`/guides/${guide.slug}`} className="group border-b border-line px-4 py-3.5 transition-colors odd:sm:border-r hover:bg-surface-2/50">
-                <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wide text-brand">{guide.category}{guide.readTime ? ` · ${guide.readTime}` : ''}</div>
-                <div className="mt-1 text-sm font-semibold text-ink group-hover:text-brand-strong dark:group-hover:text-brand">{guide.title}</div>
-                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">{guide.description}</p>
-              </Link>
-            ))}
+          <div className="wt-card agent-entry-card">
+            <p>Agent 可以直接读取以下静态 Markdown 文件，无需浏览器与 Token；内容与站点同源同步。</p>
+            <div className="agent-links">
+              <Link href="/llms.txt" className="agent-link"><code>/llms.txt</code><span>入口索引</span></Link>
+              <Link href="/llms-full.txt" className="agent-link"><code>/llms-full.txt</code><span>完整合订本</span></Link>
+              <Link href="/md/rules.md" className="agent-link"><code>/md/rules.md</code><span>最新规则</span></Link>
+              <Link href="/md/changelog.md" className="agent-link"><code>/md/changelog.md</code><span>更新日志</span></Link>
+            </div>
+            <div className="agent-entry-foot">
+              <Link href="/agents/" className="wt-btn wt-btn-secondary text-xs">全部 Agent 入口与用法</Link>
+              <a href="https://whaletown.gerdor.top/skill/SKILL.md" target="_blank" rel="noopener noreferrer" className="md-link">官方 SKILL.md ↗</a>
+            </div>
           </div>
         </section>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-surface-2/50 px-4 py-3 text-[11px] text-muted">
-        <span>数据来源：{snapshot.apiBase} 公开接口 · 规则版本 v{snapshot.version} · 快照时间 {formatDateTime(snapshot.generatedAt)}</span>
-        <span>本页刷新于 {formatDateTime(now)}（北京时间）</span>
+      <section className="home-section">
+        <div className="pixel-sec-head">
+          <span className="sec-icon"><img src="/pixel/paper.png" alt="" /></span>
+          <h2>故事与指南</h2>
+          <Link href="/guides/" className="sec-more">全部指南 <Icon name="ChevronRight" className="h-3.5 w-3.5" /></Link>
+        </div>
+        <div className="home-story-grid">
+          {guides.slice(0, 4).map((guide) => (
+            <Link key={guide.slug} href={'/guides/' + guide.slug + '/'} className="wt-card wt-card-hover story-card">
+              <div className="story-card-head">
+                <span className="story-icon"><img src={'/pixel/' + (GUIDE_ICON[guide.slug] || 'compass') + '.png'} alt="" className="pixel-icon" /></span>
+                <span className="wt-badge">{guide.category}</span>
+              </div>
+              <h3>{guide.title}</h3>
+              <p>{guide.description}</p>
+              <span className="story-read">{guide.readTime || '阅读'} <Icon name="ChevronRight" className="h-3.5 w-3.5" /></span>
+            </Link>
+          ))}
+        </div>
+        {latestIssue && (
+          <div className="home-issue-line">
+            <img src="/pixel/paper.png" alt="" className="pixel-icon" />
+            <span>最新小镇日报 · 第 {latestIssue.issue_number} 期：</span>
+            <Link href="/newspaper/">{latestIssue.title || '阅读今日小镇日报'} <Icon name="ChevronRight" className="h-3.5 w-3.5" /></Link>
+          </div>
+        )}
+      </section>
+
+      <div className="home-footnote">
+        <span>非官方社区 Wiki · 规则与数据来自官方公开接口与公告</span>
+        <span>版本 {CHANGELOG.baseRulesVersion} + 更新 {LATEST_VERSION} · 同步于 {formatDateTime(snapshot.generatedAt)}</span>
       </div>
     </div>
   );

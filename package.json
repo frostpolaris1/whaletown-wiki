@@ -8,7 +8,9 @@
     "build": "astro build",
     "preview": "astro preview --host 0.0.0.0 --port 3100",
     "sync": "node scripts/sync-data.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "agent-docs": "node scripts/gen-agent-docs.mjs",
+    "pixel-assets": "node scripts/gen-pixel-assets.mjs"
   },
   "dependencies": {
     "@astrojs/react": "7.1.10",

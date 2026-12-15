@@ -15,7 +15,7 @@ export function ItemsView() {
         eyebrow="ENCYCLOPEDIA · MARKET"
         icon="ShoppingCart"
         title="物品与市场"
-        description="全部可交易物品的价格、24 小时成交量与走势。行情来自公开观战接口 /api/spectator/market/summary，按物品与品质分档展示；最新价可能只是最近一笔成交，判断行情请同时看 VWAP、成交量与走势。"
+        description="用像素小图标看图鉴：资源、材料、作物、料理与装备；点开卡片可看价格、24 小时走势和 K 线。行情来自公开观战接口，延迟约 5 分钟，下单请以游戏内实时盘口为准。"
         meta={[
           { label: '物品数量', value: `${stats.items} 种` },
           { label: '品质档位', value: `${stats.itemTiers} 条` },
@@ -49,7 +49,7 @@ export function ItemsView() {
         </div>
         <ItemExplorer groups={groups} />
         <p className="text-[11px] leading-relaxed text-muted">
-          口径说明：24h 涨跌与 24h 开盘/最高/最低来自接口原始字段；VWAP = 24h 成交额 ÷ 24h 成交量；走势为接口返回的 24 点迷你曲线。物品详情页的 K 线按需读取 /api/spectator/market/kline（本站服务端缓存约 2 分钟）。
+          口径说明：VWAP = 24h 成交额 ÷ 24h 成交量；走势为接口返回的 24 点迷你曲线。物品详情的 K 线按需读取 /api/spectator/market/kline（浏览器本地缓存约 2 分钟）。需要纯数据请用 /md/items.md。
         </p>
       </div>
     </div>

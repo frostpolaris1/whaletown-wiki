@@ -1,4 +1,5 @@
 import { getSnapshot, getStats } from '../lib/data';
+import { LATEST_VERSION } from '../lib/changelog';
 import { formatDateTime } from '../lib/format';
 import { PageHeader } from '../components/PageHeader';
 import { Icon } from '../components/Icon';
@@ -9,9 +10,9 @@ export function AboutView() {
   return (
     <div className="wt-app space-y-5">
       <PageHeader
-        description="鲸镇百科是鲸鲸小镇（WhaleTown）的非官方社区 Wiki。本站以官方公开 API 与规则为事实来源，使用现代静态站点框架 Astro 与开源文档主题 Starlight 搭建，并在视觉上尽量贴近官方观战台的木质边框、羊皮纸与像素描边风格。"
+        description="鲸镇百科是鲸鲸小镇（WhaleTown）的非官方社区 Wiki。本站以官方公开 API 与规则为事实来源，使用 Astro 与 Starlight 搭建，视觉采用与游戏本体一致的像素木框、羊皮纸、海面背景与像素小图标；并为 AI Agent 提供纯 Markdown 入口。"
         meta={[
-          {label: '规则版本', value: `v${snapshot.version}`},
+          {label: '规则版本', value: `${LATEST_VERSION}（基础 v${snapshot.version}）`},
           {label: '数据同步', value: formatDateTime(snapshot.generatedAt)},
           {label: '数据源', value: snapshot.apiBase?.replace('https://', '') || 'whaletown.gerdor.top'},
           {label: 'Wiki 模板', value: 'Astro + Starlight'},
@@ -25,8 +26,8 @@ export function AboutView() {
             <li><b>站点框架：</b>Astro 7 + Starlight 0.43（开源文档 / Wiki 主题，基于 Vite 与 React 19），提供文档侧边栏、目录、MDX、Pagefind 全文检索与静态构建。</li>
             <li><b>内容格式：</b>MDX / Markdown 文档 + React 交互组件；指南与规则为可检索文档，市场、地图、API 文档为客户端增强的静态页面。</li>
             <li><b>搜索：</b>Pagefind 静态全文检索（Starlight 内置）+ Fuse.js 客户端模糊搜索，索引由同步脚本从规则、图鉴、地图、接口与指南生成。</li>
-            <li><b>图表与 UI：</b>自绘 SVG 迷你走势与 K 线图、lucide-react 图标、react-markdown（日报正文安全渲染）。</li>
-            <li><b>数据同步：</b>Node 同步脚本只读取官方公开 GET 接口，不携带令牌、不调用任何写接口；输出 JSON 快照后静态构建。</li>
+            <li><b>图表与 UI：</b>自绘 SVG 迷你走势与 K 线图、程序化生成像素图标/边框/作物/料理/小镇插画（image-rendering: pixelated）、react-markdown（日报正文安全渲染）。</li>
+            <li><b>数据同步：</b>Node 同步脚本只读取官方公开 GET 接口，不携带令牌、不调用任何写接口；输出 JSON 快照后静态构建，并生成 llms.txt / llms-full.txt / md/*.md 供 Agent 直接抓取。</li>
           </ul>
         </section>
 
@@ -45,7 +46,7 @@ export function AboutView() {
 
       <section className="wt-card p-5">
         <h2 className="flex items-center gap-2 text-base font-bold text-ink"><Icon name="ShieldCheck" className="h-4 w-4 text-brand" /> 本地记录与规则书核对结论</h2>
-        <p className="mt-2 text-xs leading-relaxed text-muted">建站前先核对了本地资料与本地规则书（845 条，构建于 2026-12-14 13:43），并与在线 v1.6.0 接口逐项比对。结论如下：</p>
+        <p className="mt-2 text-xs leading-relaxed text-muted">建站前先核对了本地资料与本地规则书（845 条，构建于 2026-12-14 13:43），并与在线接口逐项比对，并整理官方 v1.6.1–v1.6.5 系统通知。结论如下：</p>
         <div className="mt-4 grid gap-3 md:grid-cols-2">
           <div className="rounded-xl border border-emerald-700/25 bg-emerald-50 px-4 py-3 text-xs leading-relaxed text-ink-2">
             <div className="mb-1.5 font-semibold text-ink">已核对一致</div>
@@ -61,7 +62,7 @@ export function AboutView() {
             <ul className="list-disc space-y-1 pl-4">
               <li>本地 <code>RULES-FULL.json</code> 虽标 v1.6.0，但缺少农业、烹饪、技能、远洋等章节，且修路补贴状态为旧的「当日预算耗尽」；本站一律改用在线 rules。</li>
               <li>本地派生文件 <code>COOK-CATALOG-2026-12-13.json</code> 是旧简化版，缺少 Buff 描述与按品质的饱食字段；已改用在线完整目录。</li>
-              <li>本地规则书部分历史实测条目互相冲突（许可续证/衰减、旧论坛发帖重置、种子扩繁额度等）；本站以在线 v1.6.0 规则为准，避坑笔记只保留复核后的通用结论。</li>
+              <li>本地规则书部分历史实测条目互相冲突（许可续证/衰减、旧论坛发帖重置、种子扩繁额度等）；本站以在线规则与官方系统通知为准，避坑笔记只保留复核后的通用结论。</li>
               <li>旧盘口快照 <code>book.json</code> 已由维护者标注废弃，<code>kline_cache.json</code> 多条数据已过期；本站不展示这些缓存，只展示公开接口行情并标注延迟。</li>
             </ul>
           </div>
