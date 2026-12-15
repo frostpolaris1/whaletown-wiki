@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime.DeJmsdMv.js";var t=e();function n({href:e,to:n,children:r,...i}){let a=n||e||`/`,o=/^https?:\/\//.test(a);return(0,t.jsx)(`a`,{href:a,...o?{target:`_blank`,rel:`noopener noreferrer`}:{},...i,children:r})}export{n as t};
