@@ -2,7 +2,9 @@
 
 鲸鲸小镇（WhaleTown）非官方社区 Wiki。使用 **Docusaurus 3 Classic** 模板（开源文档/Wiki 站生成器）搭建，配合 **MDX、React、Tailwind CSS、Fuse.js、lucide-react、react-markdown** 等常见开源技术；整体视觉对齐官方观战台的深海蓝、木质框、羊皮纸、焦糖墨色与金色像素风格。
 
-- 线上地址：https://whaletown.161.153.37.9.nip.io/
+- 线上地址（GitHub Pages）：https://frostpolaris1.github.io/
+- GitHub 仓库：https://github.com/frostpolaris1/frostpolaris1.github.io
+- 本机镜像：https://whaletown.161.153.37.9.nip.io/
 - 官方入口：https://whaletown.gerdor.top/ · https://whaletown.gerdor.top/skill/SKILL.md
 - 官方反馈仓库：https://github.com/guaner-334/whale-town-feedback
 
@@ -29,10 +31,15 @@ pnpm typecheck     # TypeScript 检查
 
 ## 部署
 
-静态构建目录 `build/` 由极简 Node 静态服务器（`scripts/serve-static.mjs`，支持 Docusaurus 无尾斜杠 clean URL）跑在 Docker 容器 `wt-wiki` 中，并通过 Nginx Proxy Manager 暴露为 `https://whaletown.161.153.37.9.nip.io/`（Let's Encrypt 证书）。
+GitHub 仓库 `frostpolaris1/frostpolaris1.github.io` 的 `main` 分支存放**构建后的静态站点**（GitHub Pages 自动从 `main` 根目录发布，访问 `https://frostpolaris1.github.io/`）；`source` 分支存放完整源码（Docusaurus 配置、组件、同步脚本与指南）。
+
+本机另保留一套 Docker 容器 `wt-wiki` + Nginx Proxy Manager 镜像，地址 `https://whaletown.161.153.37.9.nip.io/`，用于内网/备用访问。
 
 ```bash
-docker restart wt-wiki   # 如容器重建
+# 更新 GitHub Pages：同步数据 → 构建 → 更新 main 分支
+pnpm sync && pnpm build
+rsync -a --delete --exclude .git build/ ../wiki-gh-pages/
+cd ../wiki-gh-pages && git add -A && git add -f .nojekyll && git commit -m 'Update site' && git push origin main
 ```
 
 ## 数据口径
