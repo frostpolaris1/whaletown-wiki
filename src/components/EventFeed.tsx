@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { EVENT_META } from '@site/src/lib/labels';
-import { formatAgo, formatDateTime } from '@site/src/lib/format';
-import { summarizeEvent } from '@site/src/lib/events';
+import { EVENT_META } from '../lib/labels';
+import { formatAgo, formatDateTime } from '../lib/format';
+import { summarizeEvent } from '../lib/events';
 import { Icon } from './Icon';
 
 interface EventItem {

@@ -1,8 +1,8 @@
-import Link from '@site/src/components/Link';
-import { getSnapshot, groupMarketItems } from '@site/src/lib/data';
-import { formatNumber, slotLabel } from '@site/src/lib/format';
-import { PageHeader } from '@site/src/components/PageHeader';
-import { Icon } from '@site/src/components/Icon';
+import Link from '../components/Link';
+import { getSnapshot, groupMarketItems } from '../lib/data';
+import { formatNumber, slotLabel } from '../lib/format';
+import { PageHeader } from '../components/PageHeader';
+import { Icon } from '../components/Icon';
 
 const BASE_NAMES: Record<string, string> = { ORE: '矿石', WOOD: '木材', SALT: '晶盐', FRUIT: '水果', RUBBER: '橡胶' };
 const SLOT_ORDER = ['backpack', 'vehicle', 'farm_tool', 'cookware', 'gear'];

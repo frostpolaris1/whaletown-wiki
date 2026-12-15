@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useState } from 'react';
-import { formatNumber, formatPrice, formatShortDate } from '@site/src/lib/format';
+import { formatNumber, formatPrice, formatShortDate } from '../lib/format';
 
 interface Candle {
   t: number;

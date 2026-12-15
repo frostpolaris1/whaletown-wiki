@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { formatAgo, formatDateTime } from '@site/src/lib/format';
+import { formatAgo, formatDateTime } from '../lib/format';
 import { Icon } from './Icon';
 
 interface ForumPost {

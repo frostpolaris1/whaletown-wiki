@@ -1,9 +1,9 @@
-import Link from '@site/src/components/Link';
-import { getSnapshot } from '@site/src/lib/data';
-import { formatNumber } from '@site/src/lib/format';
-import { PageHeader } from '@site/src/components/PageHeader';
-import { RuleValue } from '@site/src/components/RuleValue';
-import { Icon } from '@site/src/components/Icon';
+import Link from '../components/Link';
+import { getSnapshot } from '../lib/data';
+import { formatNumber } from '../lib/format';
+import { PageHeader } from '../components/PageHeader';
+import { RuleValue } from '../components/RuleValue';
+import { Icon } from '../components/Icon';
 
 const BRANCH_ICONS: Record<string, string> = { agriculture: 'Sprout', driving: 'Route', cooking: 'Utensils', art: 'Sparkles', tailor: 'Layers' };
 

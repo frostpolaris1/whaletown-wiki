@@ -1,5 +1,5 @@
-import { FIELD_LABELS, fieldLabel } from '@site/src/lib/labels';
-import { formatNumber } from '@site/src/lib/format';
+import { FIELD_LABELS, fieldLabel } from '../lib/labels';
+import { formatNumber } from '../lib/format';
 
 function isEndpointText(value: string): boolean {
   return /^(GET|POST|PUT|PATCH|DELETE)\s+\//.test(value) || /^\/[a-zA-Z][\w\-/{}\[\]]*$/.test(value);

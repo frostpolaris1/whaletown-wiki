@@ -1,4 +1,4 @@
-import { SearchPageClient } from '@site/src/components/SearchPageClient';
+import { SearchPageClient } from '../components/SearchPageClient';
 
 export function SearchView() {
   return <SearchPageClient />;

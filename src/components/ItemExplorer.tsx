@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import Link from '@site/src/components/Link';
-import type { ItemGroup } from '@site/src/lib/types';
-import { getSnapshot } from '@site/src/lib/data';
-import { changeColorClass, categoryLabel, formatCompact, formatPct, formatPrice, qualityLabel } from '@site/src/lib/format';
-import { CATEGORY_META, QUALITY_META } from '@site/src/lib/labels';
+import Link from './Link';
+import type { ItemGroup } from '../lib/types';
+import { getSnapshot } from '../lib/data';
+import { changeColorClass, categoryLabel, formatCompact, formatPct, formatPrice, qualityLabel } from '../lib/format';
+import { CATEGORY_META, QUALITY_META } from '../lib/labels';
 import { Sparkline } from './Sparkline';
 import { Icon } from './Icon';
 import { ItemDetailClient } from './ItemDetailClient';

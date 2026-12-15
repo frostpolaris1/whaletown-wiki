@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import Link from '@site/src/components/Link';
-import { getSnapshot, groupMarketItems } from '@site/src/lib/data';
-import { formatNumber } from '@site/src/lib/format';
-import { PageHeader } from '@site/src/components/PageHeader';
-import { CookExplorer } from '@site/src/components/CookExplorer';
-import { CookDetailModal } from '@site/src/components/CookDetailModal';
-import { Icon } from '@site/src/components/Icon';
+import Link from '../components/Link';
+import { getSnapshot, groupMarketItems } from '../lib/data';
+import { formatNumber } from '../lib/format';
+import { PageHeader } from '../components/PageHeader';
+import { CookExplorer } from '../components/CookExplorer';
+import { CookDetailModal } from '../components/CookDetailModal';
+import { Icon } from '../components/Icon';
 
 const BASE_NAMES: Record<string, string> = { ORE: '矿石', WOOD: '木材', SALT: '晶盐', FRUIT: '水果', RUBBER: '橡胶' };
 

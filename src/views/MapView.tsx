@@ -1,8 +1,8 @@
-import { getSnapshot } from '@site/src/lib/data';
-import { formatCompact, formatDateTime, formatDuration, formatNumber, formatTimeOnly } from '@site/src/lib/format';
-import { PageHeader } from '@site/src/components/PageHeader';
-import { TownMap } from '@site/src/components/TownMap';
-import { Icon } from '@site/src/components/Icon';
+import { getSnapshot } from '../lib/data';
+import { formatCompact, formatDateTime, formatDuration, formatNumber, formatTimeOnly } from '../lib/format';
+import { PageHeader } from '../components/PageHeader';
+import { TownMap } from '../components/TownMap';
+import { Icon } from '../components/Icon';
 
 const TOLL_LABELS: Record<string, string> = { LOW: '低', MEDIUM: '中', HIGH: '高' };
 

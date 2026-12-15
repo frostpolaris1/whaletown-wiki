@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 静态文件服务：支持 Docusaurus 无尾斜杠 clean URL
+// 静态文件服务：供本机 wt-wiki 镜像容器使用（支持目录索引与 404）
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';

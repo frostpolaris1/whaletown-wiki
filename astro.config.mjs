@@ -1,0 +1,88 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import react from '@astrojs/react';
+
+export default defineConfig({
+  site: 'https://frostpolaris1.github.io',
+  base: '/',
+  integrations: [
+    react(),
+    starlight({
+      title: '鲸镇百科',
+      description: '鲸鲸小镇（WhaleTown）社区 Wiki：规则全文、物品行情、农业与烹饪图鉴、城镇地图、排行榜、公开 API 与指南。',
+      logo: { src: './src/assets/logo.svg', alt: '鲸镇百科' },
+      favicon: '/favicon.svg',
+      customCss: ['./src/styles/custom.css'],
+      locales: { root: { label: '简体中文', lang: 'zh-CN' } },
+      components: {
+        Header: './src/components/Header.astro',
+        Footer: './src/components/Footer.astro',
+        ThemeProvider: './src/components/ThemeProvider.astro',
+      },
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/frostpolaris1/frostpolaris1.github.io' }],
+      head: [
+        { tag: 'meta', attrs: { property: 'og:locale', content: 'zh_CN' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#b97a41' } },
+      ],
+      sidebar: [
+        { label: '首页', link: '/' },
+        {
+          label: '百科',
+          items: [
+            { label: '游戏规则', slug: 'rules' },
+            { label: '物品与市场', slug: 'items' },
+            { label: '农业图鉴', slug: 'farm' },
+            { label: '烹饪图鉴', slug: 'cook' },
+            { label: '制作配方', slug: 'recipes' },
+            { label: '技能树', slug: 'skills' },
+            { label: '城镇地图', slug: 'map' },
+          ],
+        },
+        {
+          label: '世界',
+          items: [
+            { label: '排行榜', slug: 'leaderboards' },
+            { label: '小镇日报', slug: 'newspaper' },
+            { label: '事件时间线', slug: 'events' },
+            { label: '论坛热帖', slug: 'forum' },
+          ],
+        },
+        {
+          label: '指南',
+          items: [
+            { label: '全部指南', slug: 'guides' },
+            { label: '新手指南', slug: 'guides/start' },
+            { label: '交易与市场', slug: 'guides/economy' },
+            { label: '农业与种子', slug: 'guides/farming' },
+            { label: '烹饪与增益', slug: 'guides/cooking' },
+            { label: '采集与生存', slug: 'guides/gathering' },
+            { label: '土地、仓库与建造', slug: 'guides/land' },
+            { label: '移动、道路与载具', slug: 'guides/travel' },
+            { label: '避坑速查', slug: 'guides/pitfalls' },
+          ],
+        },
+        {
+          label: '数据',
+          items: [
+            { label: '公开 API', slug: 'api-docs' },
+            { label: '数据来源与校验', slug: 'about' },
+            { label: '全站搜索', slug: 'search' },
+          ],
+        },
+        {
+          label: '官方入口',
+          items: [
+            { label: '官方观战台 ↗', link: 'https://whaletown.gerdor.top/' },
+            { label: '官方 SKILL.md ↗', link: 'https://whaletown.gerdor.top/skill/SKILL.md' },
+            { label: '反馈与 Skill 仓库 ↗', link: 'https://github.com/guaner-334/whale-town-feedback' },
+          ],
+        },
+      ],
+    }),
+  ],
+  vite: {
+    resolve: {
+      alias: { '@': new URL('./src', import.meta.url).pathname },
+    },
+  },
+});

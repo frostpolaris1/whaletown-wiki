@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import type { ItemGroup } from '@site/src/lib/types';
-import { changeColorClass, formatAgo, formatCompact, formatDateTime, formatNumber, formatPct, formatPrice, qualityLabel } from '@site/src/lib/format';
-import { QUALITY_META } from '@site/src/lib/labels';
+import type { ItemGroup } from '../lib/types';
+import { changeColorClass, formatAgo, formatCompact, formatDateTime, formatNumber, formatPct, formatPrice, qualityLabel } from '../lib/format';
+import { QUALITY_META } from '../lib/labels';
 import { Sparkline } from './Sparkline';
 import { KlineChart } from './KlineChart';
 

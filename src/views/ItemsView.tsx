@@ -1,8 +1,8 @@
-import { getSnapshot, getStats, groupMarketItems } from '@site/src/lib/data';
-import { formatDateTime } from '@site/src/lib/format';
-import { PageHeader } from '@site/src/components/PageHeader';
-import { ItemExplorer } from '@site/src/components/ItemExplorer';
-import { Icon } from '@site/src/components/Icon';
+import { getSnapshot, getStats, groupMarketItems } from '../lib/data';
+import { formatDateTime } from '../lib/format';
+import { PageHeader } from '../components/PageHeader';
+import { ItemExplorer } from '../components/ItemExplorer';
+import { Icon } from '../components/Icon';
 
 export function ItemsView() {
   const snapshot = getSnapshot();

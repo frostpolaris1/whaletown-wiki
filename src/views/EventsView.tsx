@@ -1,7 +1,7 @@
-import { getServerNowSec, getSnapshot } from '@site/src/lib/data';
-import { formatDateTime } from '@site/src/lib/format';
-import { PageHeader } from '@site/src/components/PageHeader';
-import { EventFeed } from '@site/src/components/EventFeed';
+import { getServerNowSec, getSnapshot } from '../lib/data';
+import { formatDateTime } from '../lib/format';
+import { PageHeader } from '../components/PageHeader';
+import { EventFeed } from '../components/EventFeed';
 
 export function EventsView() {
   const snapshot = getSnapshot();

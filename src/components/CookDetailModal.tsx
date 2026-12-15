@@ -1,7 +1,7 @@
-import Link from '@site/src/components/Link';
-import { getSnapshot, findItemGroup } from '@site/src/lib/data';
-import { formatDuration, formatPrice, qualityLabel } from '@site/src/lib/format';
-import { QUALITY_META } from '@site/src/lib/labels';
+import Link from './Link';
+import { getSnapshot, findItemGroup } from '../lib/data';
+import { formatDuration, formatPrice, qualityLabel } from '../lib/format';
+import { QUALITY_META } from '../lib/labels';
 import { Icon } from './Icon';
 
 const BASE_NAMES: Record<string, string> = { ORE: '矿石', WOOD: '木材', SALT: '晶盐', FRUIT: '水果', RUBBER: '橡胶' };

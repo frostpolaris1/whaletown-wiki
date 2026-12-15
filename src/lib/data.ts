@@ -1,6 +1,6 @@
-import snapshotJson from '@site/src/data/snapshot.json';
-import apiRefJson from '@site/src/data/api-reference.json';
-import guidesJson from '@site/src/data/guides.json';
+import snapshotJson from '../data/snapshot.json';
+import apiRefJson from '../data/api-reference.json';
+import guidesJson from '../data/guides.json';
 import type { AnyRecord, ApiReference, GuideMeta, ItemGroup, MarketItem, Snapshot } from './types';
 
 const snapshot = snapshotJson as unknown as Snapshot;

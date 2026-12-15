@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { ApiOperation, ApiParam, ApiSchema } from '@site/src/lib/types';
+import type { ApiOperation, ApiParam, ApiSchema } from '../lib/types';
 import { Icon } from './Icon';
 
 const METHOD_STYLES: Record<string, string> = {

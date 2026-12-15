@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ACTIVITY_META, BUILDING_LABELS, SPECIALTY_LABELS } from '@site/src/lib/labels';
-import { formatNumber } from '@site/src/lib/format';
+import { ACTIVITY_META, BUILDING_LABELS, SPECIALTY_LABELS } from '../lib/labels';
+import { formatNumber } from '../lib/format';
 import { Icon } from './Icon';
 
 const SPECIALTY_STYLES: Record<string, string> = {

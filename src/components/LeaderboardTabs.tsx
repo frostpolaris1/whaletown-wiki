@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { LEADERBOARD_TABS } from '@site/src/lib/labels';
-import { formatCompact, formatNumber, formatRatioPct } from '@site/src/lib/format';
+import { LEADERBOARD_TABS } from '../lib/labels';
+import { formatCompact, formatNumber, formatRatioPct } from '../lib/format';
 
 const RANK_STYLES: Record<number, string> = {
   0: 'bg-amber-400/20 text-amber-700 dark:text-amber-300 border-amber-400/30',

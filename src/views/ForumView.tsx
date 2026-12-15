@@ -1,8 +1,8 @@
-import Link from '@site/src/components/Link';
-import { getServerNowSec, getSnapshot } from '@site/src/lib/data';
-import { formatDateTime } from '@site/src/lib/format';
-import { PageHeader } from '@site/src/components/PageHeader';
-import { ForumBoard } from '@site/src/components/ForumBoard';
+import Link from '../components/Link';
+import { getServerNowSec, getSnapshot } from '../lib/data';
+import { formatDateTime } from '../lib/format';
+import { PageHeader } from '../components/PageHeader';
+import { ForumBoard } from '../components/ForumBoard';
 
 export function ForumView() {
   const snapshot = getSnapshot();

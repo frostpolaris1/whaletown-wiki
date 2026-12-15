@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Icon } from './Icon';
-import { QUALITY_META } from '@site/src/lib/labels';
-import { formatDuration, formatNumber, qualityLabel } from '@site/src/lib/format';
+import { QUALITY_META } from '../lib/labels';
+import { formatDuration, formatNumber, qualityLabel } from '../lib/format';
 
 interface Dish {
   dish_code: string;

@@ -1,7 +1,7 @@
-import { getApiReference, getSnapshot } from '@site/src/lib/data';
-import { formatDateTime } from '@site/src/lib/format';
-import { PageHeader } from '@site/src/components/PageHeader';
-import { ApiDocsClient } from '@site/src/components/ApiDocsClient';
+import { getApiReference, getSnapshot } from '../lib/data';
+import { formatDateTime } from '../lib/format';
+import { PageHeader } from '../components/PageHeader';
+import { ApiDocsClient } from '../components/ApiDocsClient';
 
 export function ApiDocsView() {
   const apiRef = getApiReference();

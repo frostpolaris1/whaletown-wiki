@@ -1,7 +1,7 @@
-import { getSnapshot, getStats } from '@site/src/lib/data';
-import { formatDateTime } from '@site/src/lib/format';
-import { PageHeader } from '@site/src/components/PageHeader';
-import { Icon } from '@site/src/components/Icon';
+import { getSnapshot, getStats } from '../lib/data';
+import { formatDateTime } from '../lib/format';
+import { PageHeader } from '../components/PageHeader';
+import { Icon } from '../components/Icon';
 
 export function AboutView() {
   const snapshot = getSnapshot();
@@ -9,12 +9,12 @@ export function AboutView() {
   return (
     <div className="wt-app space-y-5">
       <PageHeader
-        description="鲸镇百科是鲸鲸小镇（WhaleTown）的非官方社区 Wiki。本站以官方公开 API 与规则为事实来源，使用成熟的 Docusaurus 文档站模板与开源库搭建，并在视觉上尽量贴近官方观战台的木质边框、羊皮纸与像素描边风格。"
+        description="鲸镇百科是鲸鲸小镇（WhaleTown）的非官方社区 Wiki。本站以官方公开 API 与规则为事实来源，使用现代静态站点框架 Astro 与开源文档主题 Starlight 搭建，并在视觉上尽量贴近官方观战台的木质边框、羊皮纸与像素描边风格。"
         meta={[
           {label: '规则版本', value: `v${snapshot.version}`},
           {label: '数据同步', value: formatDateTime(snapshot.generatedAt)},
           {label: '数据源', value: snapshot.apiBase?.replace('https://', '') || 'whaletown.gerdor.top'},
-          {label: 'Wiki 模板', value: 'Docusaurus 3 Classic'},
+          {label: 'Wiki 模板', value: 'Astro + Starlight'},
         ]}
       />
 
@@ -22,9 +22,9 @@ export function AboutView() {
         <section className="wt-card p-5">
           <h2 className="flex items-center gap-2 text-base font-bold text-ink"><Icon name="Database" className="h-4 w-4 text-brand" /> 技术栈与开源组件</h2>
           <ul className="mt-3 space-y-2 text-xs leading-relaxed text-ink-2">
-            <li><b>站点框架：</b>Docusaurus 3 Classic 模板（开源文档 / Wiki 站点生成器），提供文档侧边栏、目录、MDX 与静态构建。</li>
+            <li><b>站点框架：</b>Astro 7 + Starlight 0.43（开源文档 / Wiki 主题，基于 Vite 与 React 19），提供文档侧边栏、目录、MDX、Pagefind 全文检索与静态构建。</li>
             <li><b>内容格式：</b>MDX / Markdown 文档 + React 交互组件；指南与规则为可检索文档，市场、地图、API 文档为客户端增强的静态页面。</li>
-            <li><b>搜索：</b>Fuse.js 客户端模糊搜索，索引由同步脚本从规则、图鉴、地图、接口与指南生成。</li>
+            <li><b>搜索：</b>Pagefind 静态全文检索（Starlight 内置）+ Fuse.js 客户端模糊搜索，索引由同步脚本从规则、图鉴、地图、接口与指南生成。</li>
             <li><b>图表与 UI：</b>自绘 SVG 迷你走势与 K 线图、lucide-react 图标、react-markdown（日报正文安全渲染）。</li>
             <li><b>数据同步：</b>Node 同步脚本只读取官方公开 GET 接口，不携带令牌、不调用任何写接口；输出 JSON 快照后静态构建。</li>
           </ul>
@@ -72,7 +72,7 @@ export function AboutView() {
       <section className="wt-card p-5">
         <h2 className="flex items-center gap-2 text-base font-bold text-ink"><Icon name="RefreshCw" className="h-4 w-4 text-brand" /> 如何更新数据</h2>
         <p className="mt-2 text-xs leading-relaxed text-muted">数据采用「同步 → 静态构建」流程，适合 Wiki 的稳定访问与审计；需要最新行情/规则时重新执行以下命令即可：</p>
-        <pre className="mt-3 overflow-x-auto rounded-xl border border-line bg-surface-2/50 p-3 font-mono text-[11px] text-ink-2">{`cd /home/ubuntu/whale-town/wiki\npnpm sync      # 只读同步官方公开 API，生成快照与搜索索引\npnpm build     # 重新构建 Docusaurus 静态站点\npnpm serve     # 本地预览（默认 3100 端口）`}</pre>
+        <pre className="mt-3 overflow-x-auto rounded-xl border border-line bg-surface-2/50 p-3 font-mono text-[11px] text-ink-2">{`cd whaletown-wiki\nnpm run sync      # 只读同步官方公开 API，生成快照与搜索索引\nnpm run build     # 重新构建 Astro + Starlight 静态站点\nnpm run preview   # 本地预览（默认 3100 端口）`}</pre>
         <p className="mt-3 text-[11px] leading-relaxed text-muted">免责声明：本站为非官方社区 Wiki，规则解释与玩家经验仅供参考；与游戏内不一致时，请以服务端 <code>/rules</code>、官方公告与游戏内实际回执为准。</p>
       </section>
     </div>

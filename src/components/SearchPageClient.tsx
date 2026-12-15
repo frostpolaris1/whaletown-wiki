@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import Fuse from 'fuse.js';
-import Link from '@site/src/components/Link';
+import Link from './Link';
 import { Icon } from './Icon';
 
 interface SearchEntry {

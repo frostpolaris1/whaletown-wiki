@@ -1,7 +1,7 @@
-import Link from '@site/src/components/Link';
-import { getSnapshot, findItemGroup } from '@site/src/lib/data';
-import { formatCompact, formatDuration, formatNumber, formatPrice, qualityLabel } from '@site/src/lib/format';
-import { QUALITY_META, RARITY_META } from '@site/src/lib/labels';
+import Link from './Link';
+import { getSnapshot, findItemGroup } from '../lib/data';
+import { formatCompact, formatDuration, formatNumber, formatPrice, qualityLabel } from '../lib/format';
+import { QUALITY_META, RARITY_META } from '../lib/labels';
 import { Icon } from './Icon';
 
 export function CropDetailModal({ code, onClose }: { code: string; onClose: () => void }) {

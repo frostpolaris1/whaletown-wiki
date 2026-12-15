@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Icon } from './Icon';
-import { RARITY_META } from '@site/src/lib/labels';
-import { formatNumber } from '@site/src/lib/format';
+import { RARITY_META } from '../lib/labels';
+import { formatNumber } from '../lib/format';
 
 interface Crop {
   crop_code: string;

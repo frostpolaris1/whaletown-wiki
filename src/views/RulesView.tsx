@@ -1,10 +1,10 @@
-import Link from '@site/src/components/Link';
-import { getSnapshot, getServerNowSec } from '@site/src/lib/data';
-import { formatDateTime, formatNumber } from '@site/src/lib/format';
-import { RULE_SECTION_LABELS, RULES_VIRTUAL_SECTIONS } from '@site/src/lib/labels';
-import { PageHeader } from '@site/src/components/PageHeader';
-import { RuleValue } from '@site/src/components/RuleValue';
-import { Icon } from '@site/src/components/Icon';
+import Link from '../components/Link';
+import { getSnapshot, getServerNowSec } from '../lib/data';
+import { formatDateTime, formatNumber } from '../lib/format';
+import { RULE_SECTION_LABELS, RULES_VIRTUAL_SECTIONS } from '../lib/labels';
+import { PageHeader } from '../components/PageHeader';
+import { RuleValue } from '../components/RuleValue';
+import { Icon } from '../components/Icon';
 
 export function RulesView() {
   const snapshot = getSnapshot();

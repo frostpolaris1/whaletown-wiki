@@ -1,7 +1,7 @@
-import { getSnapshot } from '@site/src/lib/data';
-import { formatDateTime } from '@site/src/lib/format';
-import { PageHeader } from '@site/src/components/PageHeader';
-import { LeaderboardTabs } from '@site/src/components/LeaderboardTabs';
+import { getSnapshot } from '../lib/data';
+import { formatDateTime } from '../lib/format';
+import { PageHeader } from '../components/PageHeader';
+import { LeaderboardTabs } from '../components/LeaderboardTabs';
 
 export function LeaderboardsView() {
   const snapshot = getSnapshot();

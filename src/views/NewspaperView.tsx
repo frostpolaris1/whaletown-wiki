@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import Link from '@site/src/components/Link';
-import { getSnapshot } from '@site/src/lib/data';
-import { formatDateTime, formatDuration } from '@site/src/lib/format';
-import { PageHeader } from '@site/src/components/PageHeader';
-import { Markdown } from '@site/src/components/Markdown';
-import { Icon } from '@site/src/components/Icon';
+import Link from '../components/Link';
+import { getSnapshot } from '../lib/data';
+import { formatDateTime, formatDuration } from '../lib/format';
+import { PageHeader } from '../components/PageHeader';
+import { Markdown } from '../components/Markdown';
+import { Icon } from '../components/Icon';
 
 function stripLeadingHeading(markdown: string): string {
   return markdown.replace(/^\s*#\s+[^\n]+\n?/, '').trim();

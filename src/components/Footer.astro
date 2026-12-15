@@ -1,0 +1,67 @@
+---
+const columns = [
+  {
+    title: '百科',
+    links: [
+      { label: '游戏规则', href: '/rules/' },
+      { label: '物品与市场', href: '/items/' },
+      { label: '农业图鉴', href: '/farm/' },
+      { label: '烹饪图鉴', href: '/cook/' },
+      { label: '制作配方', href: '/recipes/' },
+      { label: '技能树', href: '/skills/' },
+    ],
+  },
+  {
+    title: '世界',
+    links: [
+      { label: '城镇地图', href: '/map/' },
+      { label: '排行榜', href: '/leaderboards/' },
+      { label: '小镇日报', href: '/newspaper/' },
+      { label: '事件时间线', href: '/events/' },
+      { label: '论坛热帖', href: '/forum/' },
+    ],
+  },
+  {
+    title: '指南与数据',
+    links: [
+      { label: '全部指南', href: '/guides/' },
+      { label: '公开 API', href: '/api-docs/' },
+      { label: '数据来源与校验', href: '/about/' },
+      { label: '全站搜索', href: '/search/' },
+    ],
+  },
+  {
+    title: '官方入口',
+    links: [
+      { label: '鲸鲸小镇观战台', href: 'https://whaletown.gerdor.top/' },
+      { label: '官方 SKILL.md', href: 'https://whaletown.gerdor.top/skill/SKILL.md' },
+      { label: '反馈与 Skill 仓库', href: 'https://github.com/guaner-334/whale-town-feedback' },
+    ],
+  },
+];
+---
+<footer class="wt-footer">
+  <div class="wt-footer-grid">
+    {columns.map((column) => (
+      <div class="wt-footer-col">
+        <div class="wt-footer-title">{column.title}</div>
+        <ul>
+          {column.links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target={link.href.startsWith("http") ? "_blank" : undefined}
+                rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <div class="wt-footer-bottom">
+    非官方社区 Wiki · 鲸鲸小镇 WhaleTown · 数据来自官方公开接口 · 由 Astro + Starlight 构建
+  </div>
+</footer>

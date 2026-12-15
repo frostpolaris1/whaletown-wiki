@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'src', 'data');
-const PUBLIC_DIR = path.join(ROOT, 'static');
+const PUBLIC_DIR = path.join(ROOT, 'public');
 const CONTENT_DIR = path.join(ROOT, 'src', 'data');
 const API_BASE = process.env.WT_API_BASE || 'https://whaletown.gerdor.top';
 const UA = 'WhaleTownWikiSync/1.0 (read-only community wiki)';

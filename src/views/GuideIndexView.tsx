@@ -1,7 +1,7 @@
-import Link from '@site/src/components/Link';
-import { getGuides } from '@site/src/lib/data';
-import { PageHeader } from '@site/src/components/PageHeader';
-import { Icon } from '@site/src/components/Icon';
+import Link from '../components/Link';
+import { getGuides } from '../lib/data';
+import { PageHeader } from '../components/PageHeader';
+import { Icon } from '../components/Icon';
 
 export function GuideIndexView() {
   const guides = getGuides();
