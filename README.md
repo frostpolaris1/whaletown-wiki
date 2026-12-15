@@ -4,7 +4,7 @@
 
 - 线上地址（GitHub Pages）：https://frostpolaris1.github.io/whaletown-wiki/
 - GitHub 仓库：https://github.com/frostpolaris1/whaletown-wiki
-- 本机镜像：https://whaletown.161.153.37.9.nip.io/
+- 本机镜像：https://whaletown.161.153.37.9.nip.io/whaletown-wiki/（根路径会 302/跳转到此路径）
 - 官方入口：https://whaletown.gerdor.top/ · https://whaletown.gerdor.top/skill/SKILL.md
 - 官方反馈仓库：https://github.com/guaner-334/whale-town-feedback
 
@@ -48,7 +48,7 @@ npm run typecheck     # TypeScript 检查
 
 GitHub 仓库 `frostpolaris1/whaletown-wiki` 的 `main` 分支存放**构建后的静态站点**（GitHub Pages 从 `main` 根目录发布，站点 `base` 为 `/whaletown-wiki/`，访问 `https://frostpolaris1.github.io/whaletown-wiki/`）；`source` 分支存放完整源码。
 
-本机另保留一套 Docker 容器 `wt-wiki` + Nginx Proxy Manager 镜像，地址 `https://whaletown.161.153.37.9.nip.io/`，用于内网/备用访问。
+本机另保留一套 Docker 容器 `wt-wiki` + Nginx Proxy Manager 镜像，构建产物同步到 `build/whaletown-wiki/`、根路径放跳转页，地址 `https://whaletown.161.153.37.9.nip.io/whaletown-wiki/`，用于内网/备用访问。
 
 ```bash
 # 更新 GitHub Pages：同步数据 → 构建 → 更新 main 分支
