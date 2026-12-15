@@ -1,6 +1,6 @@
 # 制作配方摘要
 
-> 来源：GET /recipes；同步时间 2026-12-15 10:45:59 UTC。
+> 来源：GET /recipes；同步时间 2026-12-15 12:21:07 UTC。
 
 ## 小背包（small_backpack）
 - 槽位：backpack

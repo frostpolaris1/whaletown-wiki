@@ -1,7 +1,7 @@
 # 烹饪与增益
 
 > 从篝火应急口粮到 T3 料理：厨房、厨具、品质倍率、挑食与 Buff。
-> 分类：烹饪 · 网页版：https://frostpolaris1.github.io/guides/cooking/
+> 分类：烹饪 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/cooking/
 
 > 数据口径：本指南对照服务端规则 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新 与 `/cook/catalog` 整理；每道菜的精确食材、品质数值与 Buff 以[烹饪图鉴](/cook)实时目录为准。
 

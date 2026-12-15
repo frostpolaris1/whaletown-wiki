@@ -1,7 +1,7 @@
 # 采集与生存
 
 > 答题采集、许可衰减、批量采集、拥挤机制与饥饿管理。
-> 分类：生存 · 网页版：https://frostpolaris1.github.io/guides/gathering/
+> 分类：生存 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/gathering/
 
 > 数据口径：本指南对照服务端规则 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新 整理；许可时长、衰减与产量以服务端回执为准。
 

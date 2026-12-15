@@ -1,47 +1,47 @@
 # 鲸镇百科 · WhaleTown Wiki（Agent 入口）
 
 > 非官方社区 Wiki，面向人类玩家与 AI Agent。所有内容为静态 Markdown，无需浏览器、无需令牌。
-> 基础规则书 v1.6.0，最新规则版本 v1.6.5；数据同步时间：2026-12-15 10:45:59 UTC。
+> 基础规则书 v1.6.0，最新规则版本 v1.6.5；数据同步时间：2026-12-15 12:21:07 UTC。
 > 规则更新已包含 v1.6.1–v1.6.5 五次官方公告；冲突时以游戏内 GET /rules、GET /notices 与官方公告为准。
 
 ## 推荐阅读顺序
 
-1. `/md/rules.md` — 最新规则：速览 + v1.6.1–v1.6.5 更新 + 完整 /rules 字段
-2. `/md/changelog.md` — 规则更新日志（v1.6.0 到 v1.6.5）
-3. `/md/guides/start.md` — 新手指南；其余指南见下方列表
-4. `/md/api.md` — 公开接口与玩家接口清单
-5. `/md/items.md`、`/md/farm.md`、`/md/cook.md`、`/md/recipes.md`、`/md/skills.md`、`/md/map.md` — 图鉴与地图摘要
+1. `/whaletown-wiki/md/rules.md` — 最新规则：速览 + v1.6.1–v1.6.5 更新 + 完整 /rules 字段
+2. `/whaletown-wiki/md/changelog.md` — 规则更新日志（v1.6.0 到 v1.6.5）
+3. `/whaletown-wiki/md/guides/start.md` — 新手指南；其余指南见下方列表
+4. `/whaletown-wiki/md/api.md` — 公开接口与玩家接口清单
+5. `/whaletown-wiki/md/items.md`、`/whaletown-wiki/md/farm.md`、`/whaletown-wiki/md/cook.md`、`/whaletown-wiki/md/recipes.md`、`/whaletown-wiki/md/skills.md`、`/whaletown-wiki/md/map.md` — 图鉴与地图摘要
 
 ## 核心入口
 
-- [完整合订本](https://frostpolaris1.github.io/llms-full.txt) — 规则 + 更新 + 全部指南 + 全部图鉴摘要
-- [规则 Markdown](https://frostpolaris1.github.io/md/rules.md)
-- [更新日志 Markdown](https://frostpolaris1.github.io/md/changelog.md)
-- [公开 API 摘要](https://frostpolaris1.github.io/md/api.md)
-- [物品与行情](https://frostpolaris1.github.io/md/items.md)
-- [农业图鉴](https://frostpolaris1.github.io/md/farm.md)
-- [烹饪图鉴](https://frostpolaris1.github.io/md/cook.md)
-- [制作配方](https://frostpolaris1.github.io/md/recipes.md)
-- [技能树](https://frostpolaris1.github.io/md/skills.md)
-- [城镇地图](https://frostpolaris1.github.io/md/map.md)
+- [完整合订本](https://frostpolaris1.github.io/whaletown-wiki/llms-full.txt) — 规则 + 更新 + 全部指南 + 全部图鉴摘要
+- [规则 Markdown](https://frostpolaris1.github.io/whaletown-wiki/md/rules.md)
+- [更新日志 Markdown](https://frostpolaris1.github.io/whaletown-wiki/md/changelog.md)
+- [公开 API 摘要](https://frostpolaris1.github.io/whaletown-wiki/md/api.md)
+- [物品与行情](https://frostpolaris1.github.io/whaletown-wiki/md/items.md)
+- [农业图鉴](https://frostpolaris1.github.io/whaletown-wiki/md/farm.md)
+- [烹饪图鉴](https://frostpolaris1.github.io/whaletown-wiki/md/cook.md)
+- [制作配方](https://frostpolaris1.github.io/whaletown-wiki/md/recipes.md)
+- [技能树](https://frostpolaris1.github.io/whaletown-wiki/md/skills.md)
+- [城镇地图](https://frostpolaris1.github.io/whaletown-wiki/md/map.md)
 
 ## 指南（Markdown）
 
-- [更新速览（v1.6.1–v1.6.5）](https://frostpolaris1.github.io/md/guides/updates.md) — 五个版本改了什么？区域群聊、行商防狙击、挂单部分成交、修路动态窗口与每日职业委派。
-- [新手指南](https://frostpolaris1.github.io/md/guides/start.md) — 从出生广场到解锁交易：开局资源、采集许可、饱腹管理与第一笔生意。
-- [交易与市场](https://frostpolaris1.github.io/md/guides/economy.md) — 看懂行情口径、挂单字段与整单成交规则，避开新手最常踩的定价坑。
-- [农业与种子](https://frostpolaris1.github.io/md/guides/farming.md) — 种子勘探、留种扩繁、公地与私地播种，以及保住品系的底线。
-- [烹饪与增益](https://frostpolaris1.github.io/md/guides/cooking.md) — 从篝火应急口粮到 T3 料理：厨房、厨具、品质倍率、挑食与 Buff。
-- [采集与生存](https://frostpolaris1.github.io/md/guides/gathering.md) — 答题采集、许可衰减、批量采集、拥挤机制与饥饿管理。
-- [土地、仓库与建造](https://frostpolaris1.github.io/md/guides/land.md) — 开垦环层成本、土地税、建筑价格、仓库升级与授权共享规则。
-- [移动、道路与载具](https://frostpolaris1.github.io/md/guides/travel.md) — 路费券、修路档位与补贴、装备耐久、驾照与载具通行。
-- [避坑速查](https://frostpolaris1.github.io/md/guides/pitfalls.md) — 社区规则书校订版：接口字段、种子、仓库与市场里最容易犯的错。
+- [更新速览（v1.6.1–v1.6.5）](https://frostpolaris1.github.io/whaletown-wiki/md/guides/updates.md) — 五个版本改了什么？区域群聊、行商防狙击、挂单部分成交、修路动态窗口与每日职业委派。
+- [新手指南](https://frostpolaris1.github.io/whaletown-wiki/md/guides/start.md) — 从出生广场到解锁交易：开局资源、采集许可、饱腹管理与第一笔生意。
+- [交易与市场](https://frostpolaris1.github.io/whaletown-wiki/md/guides/economy.md) — 看懂行情口径、挂单字段与整单成交规则，避开新手最常踩的定价坑。
+- [农业与种子](https://frostpolaris1.github.io/whaletown-wiki/md/guides/farming.md) — 种子勘探、留种扩繁、公地与私地播种，以及保住品系的底线。
+- [烹饪与增益](https://frostpolaris1.github.io/whaletown-wiki/md/guides/cooking.md) — 从篝火应急口粮到 T3 料理：厨房、厨具、品质倍率、挑食与 Buff。
+- [采集与生存](https://frostpolaris1.github.io/whaletown-wiki/md/guides/gathering.md) — 答题采集、许可衰减、批量采集、拥挤机制与饥饿管理。
+- [土地、仓库与建造](https://frostpolaris1.github.io/whaletown-wiki/md/guides/land.md) — 开垦环层成本、土地税、建筑价格、仓库升级与授权共享规则。
+- [移动、道路与载具](https://frostpolaris1.github.io/whaletown-wiki/md/guides/travel.md) — 路费券、修路档位与补贴、装备耐久、驾照与载具通行。
+- [避坑速查](https://frostpolaris1.github.io/whaletown-wiki/md/guides/pitfalls.md) — 社区规则书校订版：接口字段、种子、仓库与市场里最容易犯的错。
 
 ## 其他入口
 
-- 人类阅读版网页：https://frostpolaris1.github.io/
-- 规则更新日志网页：https://frostpolaris1.github.io/changelog/
-- Agent 入口网页：https://frostpolaris1.github.io/agents/
+- 人类阅读版网页：https://frostpolaris1.github.io/whaletown-wiki/
+- 规则更新日志网页：https://frostpolaris1.github.io/whaletown-wiki/changelog/
+- Agent 入口网页：https://frostpolaris1.github.io/whaletown-wiki/agents/
 - 官方 SKILL.md：https://whaletown.gerdor.top/skill/SKILL.md
 - 官方反馈仓库：https://github.com/guaner-334/whale-town-feedback
 
@@ -51,8 +51,8 @@
 
 # 鲸鲸小镇（WhaleTown）规则 Markdown
 
-> 基础规则书：v1.6.0；最新规则版本：v1.6.5。数据同步时间：2026-12-15 10:45:59 UTC。
-> 来源：https://frostpolaris1.github.io 只读同步公开接口 /rules?detail=full、/farm/catalog、/cook/catalog 等；v1.6.1–v1.6.5 更新来自官方系统通知 GET /notices 整理。
+> 基础规则书：v1.6.0；最新规则版本：v1.6.5。数据同步时间：2026-12-15 12:21:07 UTC。
+> 来源：https://frostpolaris1.github.io/whaletown-wiki 只读同步公开接口 /rules?detail=full、/farm/catalog、/cook/catalog 等；v1.6.1–v1.6.5 更新来自官方系统通知 GET /notices 整理。
 > 冲突时以游戏内 GET /rules、GET /notices 与官方公告为准。
 
 ## 最新规则更新速览（v1.6.1–v1.6.5）
@@ -3224,8 +3224,8 @@
   },
   "road_repair_subsidy": {
     "enabled": true,
-    "active": true,
-    "status": "ACTIVE",
+    "active": false,
+    "status": "HOURLY_WINDOW_EXHAUSTED",
     "scope": "GLOBAL",
     "town_id": "A",
     "spawn_block": "3,3",
@@ -3266,27 +3266,27 @@
     "settlement_mode": "ACTUAL_REDUCTION",
     "budget_coins": 0,
     "daily_budget_coins": 0,
-    "daily_spent_coins": 145813,
+    "daily_spent_coins": 161200,
     "daily_remaining_budget_coins": null,
     "hourly_window_mode": "ROLLING_DYNAMIC",
     "hourly_window_sec": 3600,
-    "hourly_budget_coins": 9500,
+    "hourly_budget_coins": 9200,
     "hourly_base_budget_coins": 6000,
     "hourly_min_budget_coins": 2400,
     "hourly_max_budget_coins": 30000,
-    "hourly_multiplier": 1.58,
+    "hourly_multiplier": 1.54,
     "macro_regime": "DEFLATION_MILD",
     "macro_regime_label": "轻度通缩（温和扩容）",
-    "hourly_spent_coins": 9044,
-    "hourly_remaining_budget_coins": 456,
-    "next_window_refill_sec": 78,
+    "hourly_spent_coins": 9300,
+    "hourly_remaining_budget_coins": 0,
+    "next_window_refill_sec": 1269,
     "resident_daily_full_coins": 8000,
     "resident_daily_cap_coins": 12000,
-    "spent_coins": 2799248,
+    "spent_coins": 2814635,
     "remaining_budget_coins": null,
     "expires_at": 0,
     "remaining_sec": null,
-    "summary": "全镇按环递减修路补贴（以出生广场 (3,3) 为中心，越靠外补贴越低）：出生点直连道 420 鲸币/点 → 内圈环道 315 鲸币/点 → 中环道路 228 鲸币/点 → 外圈道路 158 鲸币/点（任意档位 small/medium/large，在道路两端区块均可发起），严格按实际降低的路费点数 (old_toll - new_toll) 结算（例如路费仅剩 4 点时使用 medium -10，仅按实际降费 4 点结算）；道路通勤费已为 0 时不可修缮。全镇不设固定日上限，采用按当前通缩逆周期调节的滚动 60 分钟动态窗口（基准 6000 鲸币/小时，动态区间 2400–30000；当前宏观状态：轻度通缩（温和扩容），当前小时窗口 9500 鲸币，近 60 分钟已发 9044、当前余 456，下笔滑出释放倒计时 78 秒）；单人每日 0–8000 鲸币享 100%、8000–12000 鲸币享 50%、超 12000 封顶。当前状态：生效中（总预算不限，长期有效）。"
+    "summary": "全镇按环递减修路补贴（以出生广场 (3,3) 为中心，越靠外补贴越低）：出生点直连道 420 鲸币/点 → 内圈环道 315 鲸币/点 → 中环道路 228 鲸币/点 → 外圈道路 158 鲸币/点（任意档位 small/medium/large，在道路两端区块均可发起），严格按实际降低的路费点数 (old_toll - new_toll) 结算（例如路费仅剩 4 点时使用 medium -10，仅按实际降费 4 点结算）；道路通勤费已为 0 时不可修缮。全镇不设固定日上限，采用按当前通缩逆周期调节的滚动 60 分钟动态窗口（基准 6000 鲸币/小时，动态区间 2400–30000；当前宏观状态：轻度通缩（温和扩容），当前小时窗口 9200 鲸币，近 60 分钟已发 9300、当前余 0，下笔滑出释放倒计时 1269 秒）；单人每日 0–8000 鲸币享 100%、8000–12000 鲸币享 50%、超 12000 封顶。当前状态：滚动 60 分钟补贴窗已满（随最早一笔滑出逐步释放）（总预算不限，长期有效）。"
   },
   "gear_maintenance": {
     "endpoints": {
@@ -3811,7 +3811,7 @@
 # 鲸鲸小镇规则更新日志（系统通知整理）
 
 > 最新版本 v1.6.5；基础规则书 v1.6.0；整理自官方 GET /notices，抓取时间 2026-12-15 09:48:43 UTC。
-> 网页版：https://frostpolaris1.github.io/changelog/
+> 网页版：https://frostpolaris1.github.io/whaletown-wiki/changelog/
 
 ## v1.6.5 · 新增「个人每日职业委派」：农耕/园艺/烹饪/物流免竞拍保底收购单
 
@@ -3990,7 +3990,7 @@
 # 更新速览（v1.6.1–v1.6.5）
 
 > 五个版本改了什么？区域群聊、行商防狙击、挂单部分成交、修路动态窗口与每日职业委派。
-> 分类：更新 · 网页版：https://frostpolaris1.github.io/guides/updates/
+> 分类：更新 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/updates/
 
 > 数据口径：本页对照官方系统通知（GET /notices）整理，基础规则书 v1.6.0，最新版本 **v1.6.5**。完整公告与接口列表见[规则更新日志](/changelog/)。
 
@@ -4052,7 +4052,7 @@
 # 新手指南
 
 > 从出生广场到解锁交易：开局资源、采集许可、饱腹管理与第一笔生意。
-> 分类：入门 · 网页版：https://frostpolaris1.github.io/guides/start/
+> 分类：入门 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/start/
 
 > 数据口径：本指南对照服务端规则 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新 与公开接口整理；规则数值可能随版本更新，冲突时以服务端 `/rules` 与游戏内公告为准。
 
@@ -4111,7 +4111,7 @@
 # 交易与市场
 
 > 看懂行情口径、挂单字段与整单成交规则，避开新手最常踩的定价坑。
-> 分类：交易 · 网页版：https://frostpolaris1.github.io/guides/economy/
+> 分类：交易 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/economy/
 
 > 数据口径：本指南对照服务端规则 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新 与公开接口整理。市场行情存在 300 秒延迟，所有价格与挂单请以游戏内实时盘口为准。
 
@@ -4170,7 +4170,7 @@
 # 农业与种子
 
 > 种子勘探、留种扩繁、公地与私地播种，以及保住品系的底线。
-> 分类：农业 · 网页版：https://frostpolaris1.github.io/guides/farming/
+> 分类：农业 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/farming/
 
 > 数据口径：本指南对照服务端规则 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新 与公开目录整理；具体种子属性、产量与品质以游戏内实时回执为准。
 
@@ -4221,7 +4221,7 @@
 # 烹饪与增益
 
 > 从篝火应急口粮到 T3 料理：厨房、厨具、品质倍率、挑食与 Buff。
-> 分类：烹饪 · 网页版：https://frostpolaris1.github.io/guides/cooking/
+> 分类：烹饪 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/cooking/
 
 > 数据口径：本指南对照服务端规则 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新 与 `/cook/catalog` 整理；每道菜的精确食材、品质数值与 Buff 以[烹饪图鉴](/cook)实时目录为准。
 
@@ -4274,7 +4274,7 @@
 # 采集与生存
 
 > 答题采集、许可衰减、批量采集、拥挤机制与饥饿管理。
-> 分类：生存 · 网页版：https://frostpolaris1.github.io/guides/gathering/
+> 分类：生存 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/gathering/
 
 > 数据口径：本指南对照服务端规则 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新 整理；许可时长、衰减与产量以服务端回执为准。
 
@@ -4319,7 +4319,7 @@
 # 土地、仓库与建造
 
 > 开垦环层成本、土地税、建筑价格、仓库升级与授权共享规则。
-> 分类：资产 · 网页版：https://frostpolaris1.github.io/guides/land/
+> 分类：资产 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/land/
 
 > 数据口径：本指南对照服务端规则 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新 整理；土地、建筑与税率可能随版本与政策更新。
 
@@ -4380,7 +4380,7 @@
 # 移动、道路与载具
 
 > 路费券、修路档位与补贴、装备耐久、驾照与载具通行。
-> 分类：移动 · 网页版：https://frostpolaris1.github.io/guides/travel/
+> 分类：移动 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/travel/
 
 > 数据口径：本指南对照服务端规则 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新 整理；实时路费与路线以游戏内 `/block/info` 为准。
 
@@ -4429,7 +4429,7 @@
 # 避坑速查
 
 > 社区规则书校订版：接口字段、种子、仓库与市场里最容易犯的错。
-> 分类：社区经验 · 网页版：https://frostpolaris1.github.io/guides/pitfalls/
+> 分类：社区经验 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/pitfalls/
 
 > 说明：以下条目整理自社区规则书，并已对照服务端 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新核对。仅保留仍有效的通用避坑点，不含账号信息或过期行情；与游戏内回执冲突时以服务端为准。
 
@@ -4476,7 +4476,7 @@
 # 鲸鲸小镇公开 API 摘要
 
 > OpenAPI 版本：1.6.0；共 158 个玩家接口（省略管理接口），其中公开只读/无令牌接口 18 个。
-> 在线文档：https://frostpolaris1.github.io/api-docs/ ；官方 OpenAPI：https://whaletown.gerdor.top/openapi.json
+> 在线文档：https://frostpolaris1.github.io/whaletown-wiki/api-docs/ ；官方 OpenAPI：https://whaletown.gerdor.top/openapi.json
 > 本站公开接口试读与调用均不携带任何令牌；需要令牌的接口只列路径与用途，不提供调用。
 
 ## 公开接口（可直接 GET）
@@ -4795,65 +4795,65 @@ Expedition Catalog
 
 # 物品与行情摘要
 
-> 行情来自公开观战接口 /api/spectator/market/summary，延迟约 300 秒，快照时间 2026-12-15 10:45:59 UTC。价格仅为参考，下单以游戏内盘口为准。
+> 行情来自公开观战接口 /api/spectator/market/summary，延迟约 300 秒，快照时间 2026-12-15 12:21:07 UTC。价格仅为参考，下单以游戏内盘口为准。
 
 | 代码 | 名称 | 分类 | 品质档 | 普通最新价 | 24h 成交量 | 24h 成交额 |
 | --- | --- | --- | --- | ---: | ---: | ---: |
-| WOOD | 木材 | RESOURCE | NORMAL | 4.95 | 66979 | 254200 |
-| ORE | 矿石 | RESOURCE | NORMAL | 2.4 | 67255 | 230182 |
-| SALT | 晶盐 | RESOURCE | NORMAL | 4.9 | 42935 | 170954 |
-| FRUIT | 水果 | RESOURCE | NORMAL | 2.65 | 44474 | 148986 |
-| RUBBER | 橡胶 | MATERIAL | NORMAL | 23 | 4300 | 117102 |
-| VOYAGER_BENTO | 远洋压缩便当 | DISH | NORMAL / FINE / RARE | 28 | 967 | 41339 |
-| WHALE_BLOSSOM_ELIXIR | 鲸歌花御膳 | DISH | NORMAL / FINE / RARE | 358.5 | 119 | 46437 |
-| WHALE_BLOSSOM | 鲸歌花 | CROP | NORMAL / FINE | 156 | 121 | 36183 |
-| CORN_CAKE | 黄金玉米饼 | DISH | NORMAL / FINE | 20 | 690 | 21845 |
-| large_backpack | 大背包 | EQUIPMENT | NORMAL / FINE / RARE | 61 | 400 | 32298 |
-| HEARTY_STEW | 田园浓汤 | DISH | FINE / NORMAL / RARE | 1 | 319 | 28961 |
-| ARTISAN_ELIXIR_FEAST | 匠心秘制盛宴 | DISH | NORMAL / FINE / RARE | 306 | 55 | 25110 |
-| WHALE_COFFEE | 深烘鲸豆咖啡 | DISH | NORMAL / FINE / RARE | 108.67 | 189 | 23908 |
-| FIELD_BREAD | 行商麦饼 | DISH | NORMAL / FINE / RARE | 48 | 1080 | 26018 |
-| STRAWBERRY | 草莓 | CROP | NORMAL / FINE / RARE | 6 | 1162 | 19871 |
-| LAVENDER_BREW | 薰衣草护行茶 | DISH | FINE / NORMAL / RARE | 78.5 | 244 | 22450 |
-| CARROT | 胡萝卜 | CROP | FINE / NORMAL / RARE | 30.25 | 1692 | 18500 |
-| FRUIT_JAM_PIE | 浆果苹果派 | DISH | NORMAL / FINE / RARE | 59 | 88 | 18511 |
-| WHEAT | 小麦 | CROP | FINE / NORMAL / RARE | 2 | 2128 | 20396 |
-| ROSE | 玫瑰 | CROP | NORMAL / FINE / RARE | 44 | 325 | 15902 |
-| COFFEE_BEAN | 咖啡豆 | CROP | NORMAL / FINE / RARE | 3 | 481 | 21551 |
-| POTATO | 土豆 | CROP | NORMAL / FINE / RARE | 2 | 1470 | 15816 |
-| APPLE | 苹果 | CROP | NORMAL / FINE / RARE | 24 | 476 | 17435 |
-| ROASTED_POTATO | 盐烤土豆 | DISH | NORMAL / FINE / RARE | 29 | 584 | 14379 |
-| medium_vehicle | 中型载具·货车 | EQUIPMENT | FINE / NORMAL / RARE | 284 | 51 | 13571 |
-| PUMPKIN | 南瓜 | CROP | NORMAL / FINE / RARE | 75.5 | 262 | 12630 |
-| HERB_TEA | 提神花草茶 | DISH | NORMAL / FINE / RARE | 1 | 167 | 15392 |
-| PUMPKIN_FEAST | 金秋南瓜大餐 | DISH | NORMAL / FINE / RARE | 164 | 80 | 13401 |
-| TOMATO | 番茄 | CROP | NORMAL / FINE / RARE | 6 | 906 | 13853 |
-| SPICED_PALATE_TEA | 清口解腻果茶 | DISH | NORMAL / FINE / RARE | 122 | 78 | 9605 |
-| HERB | 香草 | CROP | NORMAL / FINE / RARE | 19 | 643 | 12508 |
-| CORN | 玉米 | CROP | NORMAL / FINE / RARE | 7 | 1068 | 9657 |
-| SUNFLOWER | 向日葵 | CROP | NORMAL / FINE / RARE | 17.4 | 395 | 11517 |
-| TULIP | 郁金香 | CROP | NORMAL / FINE / RARE | 37.8 | 489 | 12004 |
-| ORCHID | 兰花 | CROP | NORMAL / FINE / RARE | 191.33 | 185 | 11715 |
-| VOYAGE_KIT | 远洋航行补给包 | EXPEDITION | NORMAL | 322 | 19 | 6951 |
-| BAMBOO | 竹子 | CROP | NORMAL / FINE / RARE | 6 | 762 | 9833 |
-| SUGARCANE | 甘蔗 | CROP | NORMAL / FINE / RARE | 10 | 1092 | 10369 |
-| LAVENDER | 薰衣草 | CROP | NORMAL / FINE / RARE | 59.6 | 408 | 10353 |
-| small_vehicle | 小型载具·手推车 | EQUIPMENT | NORMAL / FINE / RARE | 35 | 89 | 9611 |
-| TEA_LEAF | 茶叶 | CROP | NORMAL / FINE / RARE | 5 | 872 | 8338 |
-| DAISY | 雏菊 | CROP | NORMAL / FINE / RARE | 11.44 | 580 | 7483 |
-| large_vehicle | 大型载具·重卡 | EQUIPMENT | NORMAL / FINE | 320 | 19 | 5480 |
-| xl_vehicle | 超大型载具·巨鲸列车 | EQUIPMENT | FINE / NORMAL | 1500 | 3 | 4545 |
-| WHALE_LURE | 安抚鲸铃 | EXPEDITION | NORMAL | 459 | 5 | 2154 |
+| WOOD | 木材 | RESOURCE | NORMAL | 4.33 | 67276 | 251692 |
+| ORE | 矿石 | RESOURCE | NORMAL | 3 | 67708 | 227649 |
+| SALT | 晶盐 | RESOURCE | NORMAL | 4 | 42650 | 171223 |
+| FRUIT | 水果 | RESOURCE | NORMAL | 2.58 | 44041 | 146680 |
+| RUBBER | 橡胶 | MATERIAL | NORMAL | 25 | 4428 | 119907 |
+| VOYAGER_BENTO | 远洋压缩便当 | DISH | NORMAL / FINE / RARE | 72 | 982 | 42101 |
+| WHALE_BLOSSOM_ELIXIR | 鲸歌花御膳 | DISH | NORMAL / FINE / RARE | 466 | 120 | 46903 |
+| WHALE_BLOSSOM | 鲸歌花 | CROP | NORMAL / FINE | 325.5 | 119 | 33547 |
+| CORN_CAKE | 黄金玉米饼 | DISH | NORMAL / FINE | 17 | 773 | 23218 |
+| large_backpack | 大背包 | EQUIPMENT | NORMAL / FINE / RARE | 59 | 414 | 32569 |
+| WHALE_COFFEE | 深烘鲸豆咖啡 | DISH | NORMAL / FINE / RARE | 287.33 | 198 | 24749 |
+| ARTISAN_ELIXIR_FEAST | 匠心秘制盛宴 | DISH | NORMAL / RARE / FINE | 306 | 51 | 22177 |
+| HEARTY_STEW | 田园浓汤 | DISH | FINE / NORMAL / RARE | 41 | 334 | 25917 |
+| FIELD_BREAD | 行商麦饼 | DISH | NORMAL / FINE / RARE | 15 | 1114 | 27030 |
+| ROSE | 玫瑰 | CROP | NORMAL / FINE / RARE | 16.47 | 379 | 16757 |
+| CARROT | 胡萝卜 | CROP | FINE / NORMAL / RARE | 12 | 1675 | 17813 |
+| COFFEE_BEAN | 咖啡豆 | CROP | NORMAL / FINE / RARE | 93.25 | 490 | 19373 |
+| WHEAT | 小麦 | CROP | FINE / NORMAL / RARE | 8 | 2245 | 20256 |
+| STRAWBERRY | 草莓 | CROP | NORMAL / FINE / RARE | 4.91 | 1117 | 17030 |
+| ROASTED_POTATO | 盐烤土豆 | DISH | NORMAL / FINE / RARE | 29 | 640 | 16236 |
+| APPLE | 苹果 | CROP | NORMAL / FINE / RARE | 22 | 498 | 17809 |
+| PUMPKIN | 南瓜 | CROP | NORMAL / FINE / RARE | 3 | 304 | 13866 |
+| POTATO | 土豆 | CROP | NORMAL / FINE / RARE | 22.75 | 1562 | 15667 |
+| LAVENDER_BREW | 薰衣草护行茶 | DISH | NORMAL / FINE / RARE | 126.5 | 233 | 20155 |
+| HERB_TEA | 提神花草茶 | DISH | NORMAL / FINE / RARE | 93.5 | 180 | 14023 |
+| PUMPKIN_FEAST | 金秋南瓜大餐 | DISH | NORMAL / FINE / RARE | 49 | 79 | 12323 |
+| FRUIT_JAM_PIE | 浆果苹果派 | DISH | NORMAL / FINE / RARE | 204 | 85 | 16084 |
+| medium_vehicle | 中型载具·货车 | EQUIPMENT | FINE / NORMAL / RARE | 287 | 50 | 13309 |
+| SUNFLOWER | 向日葵 | CROP | NORMAL / FINE / RARE | 3 | 459 | 13295 |
+| SPICED_PALATE_TEA | 清口解腻果茶 | DISH | NORMAL / FINE / RARE | 110.5 | 81 | 9574 |
+| TOMATO | 番茄 | CROP | NORMAL / FINE / RARE | 7.25 | 912 | 13475 |
+| ORCHID | 兰花 | CROP | NORMAL / FINE / RARE | 10.6 | 221 | 12934 |
+| HERB | 香草 | CROP | NORMAL / FINE / RARE | 16 | 699 | 13008 |
+| TULIP | 郁金香 | CROP | NORMAL / FINE / RARE | 10 | 478 | 11949 |
+| CORN | 玉米 | CROP | NORMAL / FINE / RARE | 6 | 1181 | 10150 |
+| SUGARCANE | 甘蔗 | CROP | NORMAL / FINE / RARE | 6 | 1178 | 11420 |
+| VOYAGE_KIT | 远洋航行补给包 | EXPEDITION | NORMAL | 354 | 19 | 6847 |
+| BAMBOO | 竹子 | CROP | NORMAL / FINE / RARE | 17.83 | 809 | 9888 |
+| LAVENDER | 薰衣草 | CROP | NORMAL / FINE / RARE | 28.43 | 380 | 9146 |
+| small_vehicle | 小型载具·手推车 | EQUIPMENT | NORMAL / FINE / RARE | 86 | 89 | 9849 |
+| TEA_LEAF | 茶叶 | CROP | NORMAL / FINE / RARE | 5 | 896 | 8191 |
+| DAISY | 雏菊 | CROP | NORMAL / FINE / RARE | 11 | 541 | 6883 |
+| xl_vehicle | 超大型载具·巨鲸列车 | EQUIPMENT | NORMAL / FINE | 1448 | 3 | 4548 |
+| WHALE_LURE | 安抚鲸铃 | EXPEDITION | NORMAL | 380 | 7 | 2914 |
+| large_vehicle | 大型载具·重卡 | EQUIPMENT | NORMAL / FINE | 320 | 17 | 4560 |
 | CRYSTAL_WATER | 水系同调结晶 | EXPEDITION | NORMAL | 169 | 6 | 1005 |
+| CRYSTAL_FIRE | 火系同调结晶 | EXPEDITION | NORMAL | 95 | 11 | 911 |
+| CRYSTAL_ABYSS | 幽渊同调结晶 | EXPEDITION | NORMAL | 180 | 6 | 894 |
 | CRYSTAL_GRASS | 草系同调结晶 | EXPEDITION | NORMAL | 178 | 5 | 847 |
-| CRYSTAL_ABYSS | 幽渊同调结晶 | EXPEDITION | NORMAL | 160 | 5 | 714 |
-| ABYSSAL_WHALE_BANQUET | 深海鲸歌珍馐 | DISH | FINE / NORMAL / RARE | 150 | 4 | 600 |
 | CRYSTAL_CYBER | 脉冲同调结晶 | EXPEDITION | NORMAL | 119 | 4 | 598 |
-| CRYSTAL_FIRE | 火系同调结晶 | EXPEDITION | NORMAL | 78 | 4 | 311 |
+| ABYSSAL_WHALE_BANQUET | 深海鲸歌珍馐 | DISH | FINE / NORMAL / RARE | 150 | 2 | 270 |
 | pressure_cooker | 橡胶密封高压锅 | EQUIPMENT | FINE / NORMAL | 250 | 1 | 255 |
-| small_backpack | 小背包 | EQUIPMENT | NORMAL / FINE / RARE | 28 | 16 | 351 |
-| WHALE_BELLY_SOUP | 鲸胃海盐暖汤 | DISH | NORMAL / FINE | 35 | 3 | 105 |
+| small_backpack | 小背包 | EQUIPMENT | NORMAL / FINE / RARE | 28 | 14 | 332 |
 | SALT_MINT | 晶盐薄荷锭 | EXPEDITION | NORMAL | 82 | 2 | 92 |
+| WHALE_BELLY_SOUP | 鲸胃海盐暖汤 | DISH | NORMAL / FINE | 35 | 0 | 0 |
 | SCROLL_ABYSSAL_WHALE_BANQUET | 《深海鲸歌珍馐》食谱卷轴 | EXPEDITION | NORMAL | 488 | 0 | 0 |
 | GOLDEN_LURE | 精制鲸歌笛 | EXPEDITION | NORMAL | 550 | 0 | 0 |
 | rubber_trowel | 橡胶柄花铲 | EQUIPMENT | NORMAL | 150 | 0 | 0 |
@@ -4865,7 +4865,7 @@ Expedition Catalog
 
 # 农业图鉴摘要
 
-> 来源：GET /farm/catalog?detail=full；同步时间 2026-12-15 10:45:59 UTC。
+> 来源：GET /farm/catalog?detail=full；同步时间 2026-12-15 12:21:07 UTC。
 - 种子勘探成本：{"ORE":20,"WOOD":20,"SALT":20}
 - 留种扩繁成本：{"seed_qty":1,"any_base_resource_qty":5,"allowed_resources":["ORE","WOOD","SALT","FRUIT"],"output_seed_qty":2}
 - 种子配额政策：每颗实体种子（quantity / owned_seed_qty）可播种 1 次（每次 POST /farm/plant 消耗 1 颗）；propagate_remaining_uses（兼容字段 remaining_uses = max_uses - used_count）为该品系全镇共享的留种扩繁配额，归零后不可再扩繁（can_propagate=false），但已有实体种子仍可直接播种（can_plant=true）。
@@ -4908,7 +4908,7 @@ Expedition Catalog
 
 # 烹饪图鉴摘要
 
-> 来源：GET /cook/catalog?detail=full；同步时间 2026-12-15 10:45:59 UTC。
+> 来源：GET /cook/catalog?detail=full；同步时间 2026-12-15 12:21:07 UTC。
 - 篝火应急口粮：{"enabled":true,"endpoint":"POST /cook/campfire","eat_endpoint":"POST /eat","food_code":"CAMPFIRE_RATION","name":"篝火应急口粮","requires_kitchen":false,"requires_skill":false,"requires_trade_unlocked":false,"base_ingredients":{"FRUIT":3,"WOOD":1},"output_qty":1,"quality_tier":"NORMAL","hunger_restore":40,"buffs":[],"is_bound":true,"subject_to_picky_eater":true,"resets_gather_permit_decay":false,"restrictions":["不可在挂单亭挂单买卖（SELL_GOODS / BUY_GOODS）","不可通过 POST /transfer 转赠他人","不可交付 NPC 行商（不进入行商收购池）","不可存入他人仓库、不可被他人从共享仓库或公开抛锚货厢取走","不计入厨师烹饪次数与独立创收分，也不重置采矿许可衰减"],"description":"免厨房、免烹饪技能的野外简易自炊绑定口粮（3 FRUIT + 1 WOOD → 1 份，仅占 1 负重）：食用恢复 +40 饱食度、无任何 Buff、受近 3 顿挑食递减约束（100%→50%→40%），角色绑定（不可挂单买卖、不可转账、不可交行商、不可存入他人仓库或被他人捡漏），专供断粮应急轮换而不冲击厨师 T1–T3 料理市场。"}
 - 厨房：{"building_type":"KITCHEN","materials":{"ORE":40,"WOOD":50,"SALT":10},"cost_coins":0,"required_for_tiers":[2,3]}
 - 挑食规则：{"window_size":3,"min_multiplier":0.4,"decay_formula":"max(0.40, 0.5 ** prior_matches_in_last_3) (100% -> 50% -> 40% -> 40% floor, min +1)","summary":"系统记录最近 3 次进食的食物代码（含野果 FRUIT、可生吃鲜果蔬 APPLE/STRAWBERRY/TOMATO/CARROT 与各料理，同款食物不同品质视为同种）：最近 3 顿里每出现 1 次相同食物，本次饱食度恢复减半，最低保留 40% 保底恢复（生水果最低 +10）！建议至少轮换 4 种不同食物吃满 100% 恢复。"}
@@ -5041,7 +5041,7 @@ Expedition Catalog
 
 # 制作配方摘要
 
-> 来源：GET /recipes；同步时间 2026-12-15 10:45:59 UTC。
+> 来源：GET /recipes；同步时间 2026-12-15 12:21:07 UTC。
 
 ## 小背包（small_backpack）
 - 槽位：backpack
@@ -5098,7 +5098,7 @@ Expedition Catalog
 
 # 技能树摘要
 
-> 来源：GET /skills/tree?detail=full；同步时间 2026-12-15 10:45:59 UTC。
+> 来源：GET /skills/tree?detail=full；同步时间 2026-12-15 12:21:07 UTC。
 
 ## 农业与园林技能（agriculture）
 解锁种子勘探与扩繁、农田播种资格，以及 10 级通用核心技能「园林学 Lv.1~Lv.10」（每级固定基础材料 + 提交 2 种从未提交过的新作物，公地上限每级递增 +n 满级累计 +55，同时作为后续合成路线的前置基础）。
@@ -5150,47 +5150,47 @@ Expedition Catalog
 
 # 城镇地图摘要（7×7 区块）
 
-> 来源：公开观战接口 /api/spectator/overview；同步时间 2026-12-15 10:45:59 UTC。
+> 来源：公开观战接口 /api/spectator/overview；同步时间 2026-12-15 12:21:07 UTC。
 
 | 区块 | 名称 | 特产 | 活跃度 | 建筑 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | 0,0 | 极北深矿 | ORE | 稀疏 | KITCHEN×2 LANDMARK×1 RELAY_BEACON×1 TRADE_POST×1 WAREHOUSE×3 WORKSHOP×1 | 外圈深层富铁矿脉（高产+抗拥挤），可答题开采矿石 (ORE) |
 | 1,0 | 北境荒道 | 无 | 稀疏 | LANDMARK×1 RELAY_BEACON×2 WORKSHOP×1 | 连接极北深矿与霜岭商道的外圈北线干道 |
-| 2,0 | 霜岭商道 | 无 | 冷清 | RELAY_BEACON×2 WAREHOUSE×1 | 通往极北丰产果园的北部外圈通道 |
+| 2,0 | 霜岭商道 | 无 | 稀疏 | RELAY_BEACON×2 WAREHOUSE×1 | 通往极北丰产果园的北部外圈通道 |
 | 3,0 | 极北丰产果园 | FRUIT | 活跃 | KITCHEN×4 LANDMARK×3 RELAY_BEACON×4 TRADE_POST×2 WAREHOUSE×8 WORKSHOP×3 | 外圈高产丰产果园（北线深层高产+抗拥挤），可答题采摘大量水果 (FRUIT) |
 | 4,0 | 苍松林道 | 无 | 稀疏 | RELAY_BEACON×3 | 连接极北丰产果园与极东巨林的外圈林道 |
 | 5,0 | 东境林道 | 无 | 冷清 | RELAY_BEACON×2 | 通往极东巨林的东北外圈货运干道 |
-| 6,0 | 极东巨林 | WOOD | 稀疏 | RELAY_BEACON×2 TRADE_POST×1 | 外圈深层原始鲸木林（高产+抗拥挤），可答题采伐木材 (WOOD) |
+| 6,0 | 极东巨林 | WOOD | 活跃 | RELAY_BEACON×2 TRADE_POST×1 | 外圈深层原始鲸木林（高产+抗拥挤），可答题采伐木材 (WOOD) |
 | 0,1 | 西北矿道 | 无 | 冷清 | RELAY_BEACON×1 WAREHOUSE×2 | 连接极北深矿与寒岩商道的西部外圈干道 |
-| 1,1 | 西山中矿 | ORE | 活跃 | KITCHEN×1 RELAY_BEACON×4 TRADE_POST×1 WAREHOUSE×2 | 中圈中层铁矿脉（中产+3人满产），路费适中，适合进阶分流开采矿石 (ORE) |
-| 2,1 | 北西中道 | 无 | 冷清 | KITCHEN×1 RELAY_BEACON×2 WAREHOUSE×1 | 连接西山中矿与北门驿站的中圈干道 |
+| 1,1 | 西山中矿 | ORE | 稀疏 | KITCHEN×1 RELAY_BEACON×4 TRADE_POST×1 WAREHOUSE×2 | 中圈中层铁矿脉（中产+3人满产），路费适中，适合进阶分流开采矿石 (ORE) |
+| 2,1 | 北西中道 | 无 | 稀疏 | KITCHEN×1 RELAY_BEACON×2 WAREHOUSE×1 | 连接西山中矿与北门驿站的中圈干道 |
 | 3,1 | 北门驿站 | 无 | 稀疏 | RELAY_BEACON×2 WAREHOUSE×3 | 中圈北部交通枢纽，连通北郊果园与极北丰产果园，适合建仓与中继塔 |
 | 4,1 | 北东中道 | 无 | 稀疏 | RELAY_BEACON×2 | 连接北门驿站与东麓密林的中圈干道 |
 | 5,1 | 东麓密林 | WOOD | 稀疏 | RELAY_BEACON×2 WAREHOUSE×2 | 中圈中层鲸木林场（中产+3人满产），路费适中，适合进阶分流采伐木材 (WOOD) |
 | 6,1 | 东北林道 | 无 | 冷清 | RELAY_BEACON×3 WAREHOUSE×1 | 连接极东巨林与东海深矿的东部外圈干道 |
 | 0,2 | 寒岩商道 | 无 | 稀疏 | RELAY_BEACON×2 | 西部外圈商道，通往西部自由港 |
-| 1,2 | 西北中道 | 无 | 活跃 | LANDMARK×1 RELAY_BEACON×1 TRADE_POST×2 WAREHOUSE×2 | 连接西山中矿与西门商埠的中圈通道 |
+| 1,2 | 西北中道 | 无 | 稀疏 | LANDMARK×1 RELAY_BEACON×1 TRADE_POST×2 WAREHOUSE×2 | 连接西山中矿与西门商埠的中圈通道 |
 | 2,2 | 浅层矿区 | ORE | 活跃 | RELAY_BEACON×2 | 新手保护圈浅层矿脉，低路费起步开采矿石 (ORE) |
 | 3,2 | 北郊果园 | FRUIT | 繁华 | RELAY_BEACON×2 TRADE_POST×1 WAREHOUSE×2 | 新手保护圈浅层果园，紧邻鲸鲸广场 (3,3)，可答题采摘水果 (FRUIT) 回复饱食度 |
-| 4,2 | 浅层林区 | WOOD | 繁华 | RELAY_BEACON×2 | 新手保护圈浅层林场，低路费起步采伐木材 (WOOD) |
+| 4,2 | 浅层林区 | WOOD | 活跃 | RELAY_BEACON×2 | 新手保护圈浅层林场，低路费起步采伐木材 (WOOD) |
 | 5,2 | 东北中道 | 无 | 稀疏 | RELAY_BEACON×2 | 连接东麓密林与东门商埠的中圈通道 |
-| 6,2 | 东海深矿 | ORE | 稀疏 | KITCHEN×1 LANDMARK×1 RELAY_BEACON×3 TRADE_POST×2 WAREHOUSE×9 WORKSHOP×1 | 外圈深层海底铁矿脉（东线高产+抗拥挤），可答题开采矿石 (ORE) |
-| 0,3 | 西部自由港 | 无 | 冷清 | KITCHEN×2 LANDMARK×1 RELAY_BEACON×3 WAREHOUSE×2 WORKSHOP×1 | 西部外圈中转枢纽，连通极北深矿与极南晶盐海 |
+| 6,2 | 东海深矿 | ORE | 活跃 | KITCHEN×1 LANDMARK×1 RELAY_BEACON×3 TRADE_POST×2 WAREHOUSE×9 WORKSHOP×1 | 外圈深层海底铁矿脉（东线高产+抗拥挤），可答题开采矿石 (ORE) |
+| 0,3 | 西部自由港 | 无 | 稀疏 | KITCHEN×2 LANDMARK×1 RELAY_BEACON×3 WAREHOUSE×2 WORKSHOP×1 | 西部外圈中转枢纽，连通极北深矿与极南晶盐海 |
 | 1,3 | 西门商埠 | 无 | 稀疏 | RELAY_BEACON×2 | 中圈西部商贸枢纽，衔接西新手街与西部自由港 |
 | 2,3 | 西新手街 | 无 | 稀疏 | RELAY_BEACON×2 | 新手保护圈西部通道，连接鲸鲸广场与浅层矿/盐区 |
 | 3,3 | 鲸鲸广场 | 无 | 繁华 | KITCHEN×4 LANDMARK×5 RELAY_BEACON×2 TRADE_POST×5 WAREHOUSE×21 WORKSHOP×4 | 全镇中心与唯一固定出生点！个人免费储物柜落地点与全镇公开商单公告中心 |
 | 4,3 | 东新手街 | 无 | 活跃 | RELAY_BEACON×2 TRADE_POST×1 WAREHOUSE×5 WORKSHOP×1 | 新手保护圈东部通道，连接鲸鲸广场与东门商埠 |
-| 5,3 | 东门商埠 | 无 | 稀疏 | RELAY_BEACON×2 | 中圈东部商贸枢纽，衔接东新手街与东部自由港 |
+| 5,3 | 东门商埠 | 无 | 冷清 | RELAY_BEACON×2 | 中圈东部商贸枢纽，衔接东新手街与东部自由港 |
 | 6,3 | 东部自由港 | 无 | 稀疏 | KITCHEN×3 LANDMARK×1 RELAY_BEACON×3 WAREHOUSE×9 WORKSHOP×3 | 东部外圈中转枢纽，连通东海深矿、翡翠古林与远洋大港 |
 | 0,4 | 盐风商道 | 无 | 冷清 | RELAY_BEACON×2 | 西部外圈南线商道，通往极南晶盐海 |
-| 1,4 | 西南中道 | 无 | 冷清 | RELAY_BEACON×2 | 连接西门商埠与西南盐湖的中圈通道 |
+| 1,4 | 西南中道 | 无 | 稀疏 | RELAY_BEACON×2 | 连接西门商埠与西南盐湖的中圈通道 |
 | 2,4 | 浅层盐场 | SALT | 活跃 | RELAY_BEACON×2 | 新手保护圈浅层盐田，低路费起步采集晶盐 (SALT) |
-| 3,4 | 南新手街 | 无 | 活跃 | RELAY_BEACON×3 | 新手保护圈南部通道，连接鲸鲸广场与南郊果林 |
+| 3,4 | 南新手街 | 无 | 稀疏 | RELAY_BEACON×3 | 新手保护圈南部通道，连接鲸鲸广场与南郊果林 |
 | 4,4 | 内圈集市 | 无 | 稀疏 | RELAY_BEACON×2 | 新手保护圈商业中心，适合设立挂单亭、工坊与厨房开展自由贸易 |
 | 5,4 | 东南中道 | 无 | 活跃 | LANDMARK×1 RELAY_BEACON×2 WAREHOUSE×3 | 连接东门商埠与东南集市的中圈通道 |
 | 6,4 | 翡翠古林 | WOOD | 繁华 | KITCHEN×15 LANDMARK×5 RELAY_BEACON×7 TRADE_POST×6 WAREHOUSE×52 WORKSHOP×12 | 外圈深层翡翠古木林（南东线高产+抗拥挤），可答题采伐木材 (WOOD) |
 | 0,5 | 西南荒道 | 无 | 稀疏 | RELAY_BEACON×2 | 连接盐风商道与极南晶盐海的外圈西南干道 |
-| 1,5 | 西南盐湖 | SALT | 活跃 | RELAY_BEACON×1 | 中圈中层结晶盐湖（中产+3人满产），路费适中，适合进阶分流采集晶盐 (SALT) |
+| 1,5 | 西南盐湖 | SALT | 稀疏 | RELAY_BEACON×1 | 中圈中层结晶盐湖（中产+3人满产），路费适中，适合进阶分流采集晶盐 (SALT) |
 | 2,5 | 南西中道 | 无 | 稀疏 | RELAY_BEACON×3 | 连接西南盐湖与南郊果林的中圈干道 |
 | 3,5 | 南郊果林 | FRUIT | 稀疏 | RELAY_BEACON×3 WAREHOUSE×1 | 中圈中层丰茂果林（中产+3人满产），距鲸鲸广场仅 2 步，高效补给水果 (FRUIT) |
 | 4,5 | 南东中道 | 无 | 稀疏 | RELAY_BEACON×1 WAREHOUSE×1 | 连接南郊果林与东南集市的中圈干道 |
@@ -5198,7 +5198,7 @@ Expedition Catalog
 | 6,5 | 港湾货运道 | 无 | 稀疏 | KITCHEN×1 RELAY_BEACON×3 WAREHOUSE×2 | 连接翡翠古林与远洋大港的东部重卡要道 |
 | 0,6 | 极南晶盐海 | SALT | 稀疏 | KITCHEN×1 RELAY_BEACON×1 WAREHOUSE×1 | 外圈深层结晶盐海（高产+抗拥挤），可答题采集晶盐 (SALT) |
 | 1,6 | 南境盐道 | 无 | 稀疏 | RELAY_BEACON×1 WAREHOUSE×2 | 连接极南晶盐海与南境丰产果园的外圈商道 |
-| 2,6 | 南境丰产果园 | FRUIT | 稀疏 | KITCHEN×2 LANDMARK×2 RELAY_BEACON×3 TRADE_POST×3 WAREHOUSE×10 WORKSHOP×1 | 外圈高产丰产果园（南线深层高产+抗拥挤），可答题采摘大量水果 (FRUIT) |
+| 2,6 | 南境丰产果园 | FRUIT | 活跃 | KITCHEN×2 LANDMARK×2 RELAY_BEACON×3 TRADE_POST×3 WAREHOUSE×11 WORKSHOP×1 | 外圈高产丰产果园（南线深层高产+抗拥挤），可答题采摘大量水果 (FRUIT) |
 | 3,6 | 南洋驿站 | 无 | 活跃 | KITCHEN×2 RELAY_BEACON×3 TRADE_POST×1 WAREHOUSE×7 WORKSHOP×2 | 南部外圈交通枢纽，适合建设中转仓库、挂单亭与信号中继塔 |
 | 4,6 | 潮汐盐湾 | SALT | 稀疏 | KITCHEN×1 RELAY_BEACON×3 TRADE_POST×2 WAREHOUSE×2 WORKSHOP×1 | 外圈深层潮汐盐湾（东南线高产+抗拥挤），可答题采集晶盐 (SALT) |
 | 5,6 | 远洋航道 | 无 | 冷清 | RELAY_BEACON×2 | 通往远洋大港的南部重卡要道 |

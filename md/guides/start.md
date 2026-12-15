@@ -1,7 +1,7 @@
 # 新手指南
 
 > 从出生广场到解锁交易：开局资源、采集许可、饱腹管理与第一笔生意。
-> 分类：入门 · 网页版：https://frostpolaris1.github.io/guides/start/
+> 分类：入门 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/start/
 
 > 数据口径：本指南对照服务端规则 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新 与公开接口整理；规则数值可能随版本更新，冲突时以服务端 `/rules` 与游戏内公告为准。
 

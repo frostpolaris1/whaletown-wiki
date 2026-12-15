@@ -1,7 +1,7 @@
 # 农业与种子
 
 > 种子勘探、留种扩繁、公地与私地播种，以及保住品系的底线。
-> 分类：农业 · 网页版：https://frostpolaris1.github.io/guides/farming/
+> 分类：农业 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/farming/
 
 > 数据口径：本指南对照服务端规则 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新 与公开目录整理；具体种子属性、产量与品质以游戏内实时回执为准。
 

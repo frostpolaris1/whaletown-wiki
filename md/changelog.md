@@ -1,7 +1,7 @@
 # 鲸鲸小镇规则更新日志（系统通知整理）
 
 > 最新版本 v1.6.5；基础规则书 v1.6.0；整理自官方 GET /notices，抓取时间 2026-12-15 09:48:43 UTC。
-> 网页版：https://frostpolaris1.github.io/changelog/
+> 网页版：https://frostpolaris1.github.io/whaletown-wiki/changelog/
 
 ## v1.6.5 · 新增「个人每日职业委派」：农耕/园艺/烹饪/物流免竞拍保底收购单
 

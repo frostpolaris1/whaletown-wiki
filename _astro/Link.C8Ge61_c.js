@@ -1,0 +1,1 @@
+import{n as e,r as t}from"./Icon.ZQU4A6WH.js";var n=e();function r({href:e,to:r,children:i,...a}){let o=r||e||`/`,s=/^https?:\/\//.test(o);return(0,n.jsx)(`a`,{href:s?o:t(o),...s?{target:`_blank`,rel:`noopener noreferrer`}:{},...a,children:i})}export{r as t};

@@ -1,7 +1,7 @@
 # 鲸鲸小镇公开 API 摘要
 
 > OpenAPI 版本：1.6.0；共 158 个玩家接口（省略管理接口），其中公开只读/无令牌接口 18 个。
-> 在线文档：https://frostpolaris1.github.io/api-docs/ ；官方 OpenAPI：https://whaletown.gerdor.top/openapi.json
+> 在线文档：https://frostpolaris1.github.io/whaletown-wiki/api-docs/ ；官方 OpenAPI：https://whaletown.gerdor.top/openapi.json
 > 本站公开接口试读与调用均不携带任何令牌；需要令牌的接口只列路径与用途，不提供调用。
 
 ## 公开接口（可直接 GET）
