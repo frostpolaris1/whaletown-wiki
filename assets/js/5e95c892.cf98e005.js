@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkwhaletown_wiki=self.webpackChunkwhaletown_wiki||[]).push([["668"],{2339(e,r,s){s.r(r),s.d(r,{default:()=>i});var a=s(159);s(2503);var n=s(3526),t=s(7521),u=s(2854),w=s(3433),c=s(2952);function i(e){return(0,a.jsx)(t.e3,{className:(0,n.A)(u.G.wrapper.docsPages),children:(0,a.jsx)(c.A,{children:(0,w.v)(e.route.routes)})})}}}]);
