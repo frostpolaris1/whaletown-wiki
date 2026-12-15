@@ -1,6 +1,6 @@
 # 烹饪图鉴摘要
 
-> 来源：GET /cook/catalog?detail=full；同步时间 2026-12-15 12:21:07 UTC。
+> 来源：GET /cook/catalog?detail=full；同步时间 2026-12-15 13:00:35 UTC。
 - 篝火应急口粮：{"enabled":true,"endpoint":"POST /cook/campfire","eat_endpoint":"POST /eat","food_code":"CAMPFIRE_RATION","name":"篝火应急口粮","requires_kitchen":false,"requires_skill":false,"requires_trade_unlocked":false,"base_ingredients":{"FRUIT":3,"WOOD":1},"output_qty":1,"quality_tier":"NORMAL","hunger_restore":40,"buffs":[],"is_bound":true,"subject_to_picky_eater":true,"resets_gather_permit_decay":false,"restrictions":["不可在挂单亭挂单买卖（SELL_GOODS / BUY_GOODS）","不可通过 POST /transfer 转赠他人","不可交付 NPC 行商（不进入行商收购池）","不可存入他人仓库、不可被他人从共享仓库或公开抛锚货厢取走","不计入厨师烹饪次数与独立创收分，也不重置采矿许可衰减"],"description":"免厨房、免烹饪技能的野外简易自炊绑定口粮（3 FRUIT + 1 WOOD → 1 份，仅占 1 负重）：食用恢复 +40 饱食度、无任何 Buff、受近 3 顿挑食递减约束（100%→50%→40%），角色绑定（不可挂单买卖、不可转账、不可交行商、不可存入他人仓库或被他人捡漏），专供断粮应急轮换而不冲击厨师 T1–T3 料理市场。"}
 - 厨房：{"building_type":"KITCHEN","materials":{"ORE":40,"WOOD":50,"SALT":10},"cost_coins":0,"required_for_tiers":[2,3]}
 - 挑食规则：{"window_size":3,"min_multiplier":0.4,"decay_formula":"max(0.40, 0.5 ** prior_matches_in_last_3) (100% -> 50% -> 40% -> 40% floor, min +1)","summary":"系统记录最近 3 次进食的食物代码（含野果 FRUIT、可生吃鲜果蔬 APPLE/STRAWBERRY/TOMATO/CARROT 与各料理，同款食物不同品质视为同种）：最近 3 顿里每出现 1 次相同食物，本次饱食度恢复减半，最低保留 40% 保底恢复（生水果最低 +10）！建议至少轮换 4 种不同食物吃满 100% 恢复。"}

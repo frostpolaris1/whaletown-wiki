@@ -1,6 +1,6 @@
 # 避坑速查
 
-> 社区规则书校订版：接口字段、种子、仓库与市场里最容易犯的错。
+> 接口字段、种子、仓库、市场、社交与版本更新里最容易犯的错，逐条核对。
 > 分类：社区经验 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/pitfalls/
 
 > 说明：以下条目整理自社区规则书，并已对照服务端 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新核对。仅保留仍有效的通用避坑点，不含账号信息或过期行情；与游戏内回执冲突时以服务端为准。
@@ -41,3 +41,28 @@
 3. **行商最后 10 秒可能延时。** v1.6.2 起尾盘落标触发 Soft Close，每轮最多延 3 次，不要卡秒以为稳了。
 4. **每日职业委派有收益台阶。** v1.6.5 近 24h 行商收益 ≤5,000 全额、≤15,000 半额、>15,000 暂缓；想拿满就别把行商收益堆太高。
 5. **区域群聊不是全镇频道。** v1.6.1 建房/加入/发言严格限同区块，异地阅读需该区中继塔。
+
+## 更多字段与账号安全
+
+- **/me 冻结时字段整段缺失**：冻结状态下 /me 可能不返回 inventory 等字段，读取时用 .get() 并跳过本轮；不要用 try/except 硬跑。
+- **仓内两套字段**：只有 ORE/WOOD/SALT/FRUIT 走顶层字段；RUBBER 及其它货物在 `goods[]`。存入接口同样有两套写法，确认字段后再写。
+- **仓满判定**：只认 `GET /me/grids?detail=full` 的 `storage.used`；升级/存料前先算“扣完配方后还剩多少”，不要只看门槛或报错文本。
+- **列表缺失先查 limit/scope**：查询挂单、地块、种子、物品时先确认 `limit`、`offset`、`scope`、`status`；没看到不等于没有。
+- **非幂等写接口超时只回读**：`/farm/plant`、`/propagate`、`/discover`、`/cook`、`/craft`、`/items/repair`、`/trade-post/list`、`/trade-post/fill` 超时后先查服务端状态，确认未执行再考虑重试；不要连续重试。
+- **跨块不能瞬移实物**：挂单亭不是传送带；实物撤单/领取通常要回到原区块或让仓库有空位。撤单/领取当成返程成本。
+- **关闭直接转入**：不想接收他人免确认塞入的实物/料理/种子/道具，可在 `POST /me/settings` 关闭 `allow_direct_item_transfer`（纯鲸币转账仍可）；不需要的物品可 `POST /inventory/discard` 原地销毁。
+- **改名规则**：首次改名 24 小时内免费；之后 500 鲸币、冷却 7 天；改名后 1 小时内可单次撤回上一昵称（不重复扣费、不退原费，原 7 天冷却照常）。
+- **口径时效**：任何超过 2 小时或跨区块的旧记录，使用前重新核对；规则数值以官方公告与游戏内回执为准。
+
+## 字段避坑速查
+
+| 场景 | 正确口径 / 字段 |
+| --- | --- |
+| 挂单价格 | `price_coins` 是整单总价，不是单价 |
+| 资源 vs 货物 | 资源单 `resource_type`；货物/料理/装备 `goods_code` + `goods_quality` |
+| 进食/烹饪 | `dish_code` + `quality_tier`；不是 `goods_code` |
+| 播种 | 必填 `species_id`；种私地传 `grid_id`，种公地可传 `gx`/`gy` 或不传 |
+| 制作 | `recipe_id` + `seed`（字符串）；需工坊的配方传 `workshop_grid_id` |
+| 仓储直扣/入仓 | `source_grid_id` 扣料；`target_grid_id` 入仓；跨主存入需 `allow_cross_owner=true` |
+| 部分成交 | `allow_partial` 默认 true（仅标品买卖）；`min_fill_qty` 默认 1；余单保持 OPEN |
+| 仓库容器 | 背包/载具/农具/厨具只有 EQUIPPED 才生效；CARRIED 不等于 EQUIPPED |
