@@ -1,7 +1,7 @@
 # 避坑速查
 
 > 社区规则书校订版：接口字段、种子、仓库与市场里最容易犯的错。
-> 分类：社区经验 · 网页版：https://frostpolaris1.github.io/guides/pitfalls/
+> 分类：社区经验 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/pitfalls/
 
 > 说明：以下条目整理自社区规则书，并已对照服务端 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新核对。仅保留仍有效的通用避坑点，不含账号信息或过期行情；与游戏内回执冲突时以服务端为准。
 

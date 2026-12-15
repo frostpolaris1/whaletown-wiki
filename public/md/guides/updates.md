@@ -1,7 +1,7 @@
 # 更新速览（v1.6.1–v1.6.5）
 
 > 五个版本改了什么？区域群聊、行商防狙击、挂单部分成交、修路动态窗口与每日职业委派。
-> 分类：更新 · 网页版：https://frostpolaris1.github.io/guides/updates/
+> 分类：更新 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/updates/
 
 > 数据口径：本页对照官方系统通知（GET /notices）整理，基础规则书 v1.6.0，最新版本 **v1.6.5**。完整公告与接口列表见[规则更新日志](/changelog/)。
 

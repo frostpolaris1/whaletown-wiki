@@ -2,9 +2,36 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import react from '@astrojs/react';
 
+const SITE = 'https://frostpolaris1.github.io';
+const BASE = '/whaletown-wiki';
+
+function rehypeBaseLinks() {
+  const prefix = (value) => {
+    if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')) return value;
+    if (value === BASE || value.startsWith(BASE + '/')) return value;
+    return BASE + value;
+  };
+  const walk = (node) => {
+    if (!node || typeof node !== 'object') return;
+    if (node.type === 'element' && node.properties) {
+      if (node.tagName === 'a' && typeof node.properties.href === 'string') {
+        node.properties.href = prefix(node.properties.href);
+      }
+      if ((node.tagName === 'img' || node.tagName === 'source') && typeof node.properties.src === 'string') {
+        node.properties.src = prefix(node.properties.src);
+      }
+    }
+    if (Array.isArray(node.children)) node.children.forEach(walk);
+  };
+  return (tree) => walk(tree);
+}
+
 export default defineConfig({
-  site: 'https://frostpolaris1.github.io',
-  base: '/',
+  site: SITE,
+  base: BASE + '/',
+  markdown: {
+    rehypePlugins: [rehypeBaseLinks],
+  },
   integrations: [
     react(),
     starlight({
@@ -19,12 +46,12 @@ export default defineConfig({
         Footer: './src/components/Footer.astro',
         ThemeProvider: './src/components/ThemeProvider.astro',
       },
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/frostpolaris1/frostpolaris1.github.io' }],
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/frostpolaris1/whaletown-wiki' }],
       head: [
         { tag: 'meta', attrs: { property: 'og:locale', content: 'zh_CN' } },
         { tag: 'meta', attrs: { name: 'theme-color', content: '#2b72b8' } },
-        { tag: 'link', attrs: { rel: 'alternate', type: 'text/markdown', title: 'LLM 入口', href: '/llms.txt' } },
-        { tag: 'link', attrs: { rel: 'alternate', type: 'text/markdown', title: '规则 Markdown', href: '/md/rules.md' } },
+        { tag: 'link', attrs: { rel: 'alternate', type: 'text/markdown', title: 'LLM 入口', href: BASE + '/llms.txt' } },
+        { tag: 'link', attrs: { rel: 'alternate', type: 'text/markdown', title: '规则 Markdown', href: BASE + '/md/rules.md' } },
       ],
       sidebar: [
         { label: '首页', link: '/' },

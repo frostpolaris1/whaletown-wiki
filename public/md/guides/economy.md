@@ -1,7 +1,7 @@
 # 交易与市场
 
 > 看懂行情口径、挂单字段与整单成交规则，避开新手最常踩的定价坑。
-> 分类：交易 · 网页版：https://frostpolaris1.github.io/guides/economy/
+> 分类：交易 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/economy/
 
 > 数据口径：本指南对照服务端规则 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新 与公开接口整理。市场行情存在 300 秒延迟，所有价格与挂单请以游戏内实时盘口为准。
 

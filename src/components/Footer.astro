@@ -1,4 +1,10 @@
 ---
+const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const withBase = (href: string) => {
+  if (!href.startsWith('/') || !base) return href;
+  if (href === base || href.startsWith(base + '/')) return href;
+  return base + href;
+};
 const columns = [
   {
     title: '百科',
@@ -51,7 +57,7 @@ const columns = [
           {column.links.map((link) => (
             <li>
               <a
-                href={link.href}
+                href={withBase(link.href)}
                 target={link.href.startsWith("http") ? "_blank" : undefined}
                 rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
               >

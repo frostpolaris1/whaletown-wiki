@@ -1,6 +1,6 @@
 # 农业图鉴摘要
 
-> 来源：GET /farm/catalog?detail=full；同步时间 2026-12-15 10:45:59 UTC。
+> 来源：GET /farm/catalog?detail=full；同步时间 2026-12-15 12:21:07 UTC。
 - 种子勘探成本：{"ORE":20,"WOOD":20,"SALT":20}
 - 留种扩繁成本：{"seed_qty":1,"any_base_resource_qty":5,"allowed_resources":["ORE","WOOD","SALT","FRUIT"],"output_seed_qty":2}
 - 种子配额政策：每颗实体种子（quantity / owned_seed_qty）可播种 1 次（每次 POST /farm/plant 消耗 1 颗）；propagate_remaining_uses（兼容字段 remaining_uses = max_uses - used_count）为该品系全镇共享的留种扩繁配额，归零后不可再扩繁（can_propagate=false），但已有实体种子仍可直接播种（can_plant=true）。

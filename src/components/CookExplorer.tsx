@@ -1,3 +1,4 @@
+import { withBase } from '../lib/base';
 import { useMemo, useState } from 'react';
 import { Icon } from './Icon';
 import { QUALITY_META } from '../lib/labels';
@@ -95,7 +96,7 @@ export function CookExplorer({ dishes, ingredientNames, onSelect }: { dishes: Di
               <button type="button" key={dish.dish_code} onClick={() => onSelect?.(dish.dish_code)} className="wt-card wt-card-hover group flex w-full flex-col p-5 text-left">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
-                    <span className="explore-sprite-box"><img src={'/pixel/dish-' + dish.dish_code + '.png'} alt="" className="explore-sprite pixel-icon" /></span>
+                    <span className="explore-sprite-box"><img src={withBase('/pixel/dish-' + dish.dish_code + '.png')} alt="" className="explore-sprite pixel-icon" /></span>
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="font-bold text-ink group-hover:text-brand-strong dark:group-hover:text-brand">{dish.name}</h3>

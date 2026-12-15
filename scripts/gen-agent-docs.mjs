@@ -13,7 +13,8 @@ const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'src', 'data');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const DOCS_GUIDES_DIR = path.join(ROOT, 'src', 'content', 'docs', 'guides');
-const SITE = 'https://frostpolaris1.github.io';
+const SITE = 'https://frostpolaris1.github.io/whaletown-wiki';
+const SITE_PATH = '/whaletown-wiki';
 const BT = String.fromCharCode(96);
 
 function code(s) { return BT + s + BT; }
@@ -329,11 +330,11 @@ export async function generateAgentDocs() {
   lines.push('');
   lines.push('## 推荐阅读顺序');
   lines.push('');
-  lines.push('1. ' + code('/md/rules.md') + ' — 最新规则：速览 + v1.6.1–v1.6.5 更新 + 完整 /rules 字段');
-  lines.push('2. ' + code('/md/changelog.md') + ' — 规则更新日志（v1.6.0 到 v1.6.5）');
-  lines.push('3. ' + code('/md/guides/start.md') + ' — 新手指南；其余指南见下方列表');
-  lines.push('4. ' + code('/md/api.md') + ' — 公开接口与玩家接口清单');
-  lines.push('5. ' + code('/md/items.md') + '、' + code('/md/farm.md') + '、' + code('/md/cook.md') + '、' + code('/md/recipes.md') + '、' + code('/md/skills.md') + '、' + code('/md/map.md') + ' — 图鉴与地图摘要');
+  lines.push('1. ' + code(SITE_PATH + '/md/rules.md') + ' — 最新规则：速览 + v1.6.1–v1.6.5 更新 + 完整 /rules 字段');
+  lines.push('2. ' + code(SITE_PATH + '/md/changelog.md') + ' — 规则更新日志（v1.6.0 到 v1.6.5）');
+  lines.push('3. ' + code(SITE_PATH + '/md/guides/start.md') + ' — 新手指南；其余指南见下方列表');
+  lines.push('4. ' + code(SITE_PATH + '/md/api.md') + ' — 公开接口与玩家接口清单');
+  lines.push('5. ' + code(SITE_PATH + '/md/items.md') + '、' + code(SITE_PATH + '/md/farm.md') + '、' + code(SITE_PATH + '/md/cook.md') + '、' + code(SITE_PATH + '/md/recipes.md') + '、' + code(SITE_PATH + '/md/skills.md') + '、' + code(SITE_PATH + '/md/map.md') + ' — 图鉴与地图摘要');
   lines.push('');
   lines.push('## 核心入口');
   lines.push('');

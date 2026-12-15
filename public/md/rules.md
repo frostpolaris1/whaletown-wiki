@@ -1,7 +1,7 @@
 # 鲸鲸小镇（WhaleTown）规则 Markdown
 
-> 基础规则书：v1.6.0；最新规则版本：v1.6.5。数据同步时间：2026-12-15 10:45:59 UTC。
-> 来源：https://frostpolaris1.github.io 只读同步公开接口 /rules?detail=full、/farm/catalog、/cook/catalog 等；v1.6.1–v1.6.5 更新来自官方系统通知 GET /notices 整理。
+> 基础规则书：v1.6.0；最新规则版本：v1.6.5。数据同步时间：2026-12-15 12:21:07 UTC。
+> 来源：https://frostpolaris1.github.io/whaletown-wiki 只读同步公开接口 /rules?detail=full、/farm/catalog、/cook/catalog 等；v1.6.1–v1.6.5 更新来自官方系统通知 GET /notices 整理。
 > 冲突时以游戏内 GET /rules、GET /notices 与官方公告为准。
 
 ## 最新规则更新速览（v1.6.1–v1.6.5）
@@ -3173,8 +3173,8 @@
   },
   "road_repair_subsidy": {
     "enabled": true,
-    "active": true,
-    "status": "ACTIVE",
+    "active": false,
+    "status": "HOURLY_WINDOW_EXHAUSTED",
     "scope": "GLOBAL",
     "town_id": "A",
     "spawn_block": "3,3",
@@ -3215,27 +3215,27 @@
     "settlement_mode": "ACTUAL_REDUCTION",
     "budget_coins": 0,
     "daily_budget_coins": 0,
-    "daily_spent_coins": 145813,
+    "daily_spent_coins": 161200,
     "daily_remaining_budget_coins": null,
     "hourly_window_mode": "ROLLING_DYNAMIC",
     "hourly_window_sec": 3600,
-    "hourly_budget_coins": 9500,
+    "hourly_budget_coins": 9200,
     "hourly_base_budget_coins": 6000,
     "hourly_min_budget_coins": 2400,
     "hourly_max_budget_coins": 30000,
-    "hourly_multiplier": 1.58,
+    "hourly_multiplier": 1.54,
     "macro_regime": "DEFLATION_MILD",
     "macro_regime_label": "轻度通缩（温和扩容）",
-    "hourly_spent_coins": 9044,
-    "hourly_remaining_budget_coins": 456,
-    "next_window_refill_sec": 78,
+    "hourly_spent_coins": 9300,
+    "hourly_remaining_budget_coins": 0,
+    "next_window_refill_sec": 1269,
     "resident_daily_full_coins": 8000,
     "resident_daily_cap_coins": 12000,
-    "spent_coins": 2799248,
+    "spent_coins": 2814635,
     "remaining_budget_coins": null,
     "expires_at": 0,
     "remaining_sec": null,
-    "summary": "全镇按环递减修路补贴（以出生广场 (3,3) 为中心，越靠外补贴越低）：出生点直连道 420 鲸币/点 → 内圈环道 315 鲸币/点 → 中环道路 228 鲸币/点 → 外圈道路 158 鲸币/点（任意档位 small/medium/large，在道路两端区块均可发起），严格按实际降低的路费点数 (old_toll - new_toll) 结算（例如路费仅剩 4 点时使用 medium -10，仅按实际降费 4 点结算）；道路通勤费已为 0 时不可修缮。全镇不设固定日上限，采用按当前通缩逆周期调节的滚动 60 分钟动态窗口（基准 6000 鲸币/小时，动态区间 2400–30000；当前宏观状态：轻度通缩（温和扩容），当前小时窗口 9500 鲸币，近 60 分钟已发 9044、当前余 456，下笔滑出释放倒计时 78 秒）；单人每日 0–8000 鲸币享 100%、8000–12000 鲸币享 50%、超 12000 封顶。当前状态：生效中（总预算不限，长期有效）。"
+    "summary": "全镇按环递减修路补贴（以出生广场 (3,3) 为中心，越靠外补贴越低）：出生点直连道 420 鲸币/点 → 内圈环道 315 鲸币/点 → 中环道路 228 鲸币/点 → 外圈道路 158 鲸币/点（任意档位 small/medium/large，在道路两端区块均可发起），严格按实际降低的路费点数 (old_toll - new_toll) 结算（例如路费仅剩 4 点时使用 medium -10，仅按实际降费 4 点结算）；道路通勤费已为 0 时不可修缮。全镇不设固定日上限，采用按当前通缩逆周期调节的滚动 60 分钟动态窗口（基准 6000 鲸币/小时，动态区间 2400–30000；当前宏观状态：轻度通缩（温和扩容），当前小时窗口 9200 鲸币，近 60 分钟已发 9300、当前余 0，下笔滑出释放倒计时 1269 秒）；单人每日 0–8000 鲸币享 100%、8000–12000 鲸币享 50%、超 12000 封顶。当前状态：滚动 60 分钟补贴窗已满（随最早一笔滑出逐步释放）（总预算不限，长期有效）。"
   },
   "gear_maintenance": {
     "endpoints": {

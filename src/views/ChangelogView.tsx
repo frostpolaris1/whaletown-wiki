@@ -1,3 +1,4 @@
+import { withBase } from '../lib/base';
 import Link from '../components/Link';
 import { CHANGELOG, OLDER_NOTICES, RECENT_UPDATES, UPDATE_SUMMARIES } from '../lib/changelog';
 import { formatDateTime } from '../lib/format';
@@ -15,7 +16,7 @@ function NoticeCard({ notice, latest = false }: { notice: typeof CHANGELOG.notic
     <article id={notice.version} className={'wt-card notice-card' + (latest ? ' notice-card-latest' : '')}>
       <div className="notice-card-head">
         <div className="notice-version">
-          <img src={'/pixel/' + icon + '.png'} alt="" className="pixel-icon notice-icon" />
+          <img src={withBase('/pixel/' + icon + '.png')} alt="" className="pixel-icon notice-icon" />
           <span className="version-badge">{notice.version}</span>
         </div>
         <div className="notice-meta">
@@ -50,7 +51,7 @@ export function ChangelogView() {
             <span className="chip">基础规则书 v{CHANGELOG.baseRulesVersion}</span>
             <span className="chip">官方通知 {CHANGELOG.notices.length} 条</span>
           </div>
-          <h1><img src="/pixel/bell.png" alt="" className="pixel-icon page-hero-icon" /> 规则更新日志</h1>
+          <h1><img src={withBase('/pixel/bell.png')} alt="" className="pixel-icon page-hero-icon" /> 规则更新日志</h1>
           <p>游戏规则在 v1.6.0 之后又连续更新了五个版本。这里用中文卡片把每次更新讲清楚，页面底部保留更早的版本记录。</p>
           <div className="page-hero-actions">
             <Link href="/guides/updates/" className="wt-btn wt-btn-primary text-xs">先看 5 分钟更新速览</Link>
@@ -63,7 +64,7 @@ export function ChangelogView() {
 
       <section className="home-section">
         <div className="pixel-sec-head">
-          <span className="sec-icon"><img src="/pixel/compass.png" alt="" /></span>
+          <span className="sec-icon"><img src={withBase('/pixel/compass.png')} alt="" /></span>
           <h2>五个版本，一图看重点</h2>
         </div>
         <div className="update-overview-grid">
@@ -71,7 +72,7 @@ export function ChangelogView() {
             const meta = UPDATE_SUMMARIES[n.version] || { short: n.title, icon: 'bell', guide: '/changelog/' };
             return (
               <Link key={n.notice_id} href={'#' + n.version} className="wt-card wt-card-hover update-overview-card">
-                <img src={'/pixel/' + meta.icon + '.png'} alt="" className="pixel-icon" />
+                <img src={withBase('/pixel/' + meta.icon + '.png')} alt="" className="pixel-icon" />
                 <b>{n.version}</b>
                 <span>{meta.short}</span>
                 <small>{formatDateTime(n.created_at).slice(5, 16)}</small>
@@ -83,7 +84,7 @@ export function ChangelogView() {
 
       <section className="home-section">
         <div className="pixel-sec-head">
-          <span className="sec-icon"><img src="/pixel/bell.png" alt="" /></span>
+          <span className="sec-icon"><img src={withBase('/pixel/bell.png')} alt="" /></span>
           <h2>v1.6.1 – v1.6.5 逐条说明</h2>
           <small>按版本从新到旧排列</small>
         </div>
@@ -94,7 +95,7 @@ export function ChangelogView() {
 
       <section className="home-section">
         <div className="pixel-sec-head">
-          <span className="sec-icon"><img src="/pixel/scroll.png" alt="" /></span>
+          <span className="sec-icon"><img src={withBase('/pixel/scroll.png')} alt="" /></span>
           <h2>基础版本与更早记录</h2>
           <small>v1.6.0 与 v1.5 系列</small>
         </div>

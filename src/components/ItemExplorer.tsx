@@ -1,3 +1,4 @@
+import { withBase } from '../lib/base';
 import { useEffect, useMemo, useState } from 'react';
 import Link from './Link';
 import type { ItemGroup } from '../lib/types';
@@ -14,11 +15,11 @@ type SortKey = 'turnover' | 'volume' | 'change-desc' | 'change-asc' | 'price-des
 
 function artFor(group: ItemGroup, crops: any[], dishes: any[]): string {
   const res: Record<string, string> = { ORE: 'ore', WOOD: 'wood', SALT: 'salt', FRUIT: 'fruit', RUBBER: 'rubber' };
-  if (res[group.code]) return '/pixel/' + res[group.code] + '.png';
-  if (crops.some((c) => c.crop_code === group.code)) return '/pixel/crop-' + group.code + '.png';
-  if (dishes.some((d) => d.dish_code === group.code)) return '/pixel/dish-' + group.code + '.png';
+  if (res[group.code]) return withBase('/pixel/' + res[group.code] + '.png');
+  if (crops.some((c) => c.crop_code === group.code)) return withBase('/pixel/crop-' + group.code + '.png');
+  if (dishes.some((d) => d.dish_code === group.code)) return withBase('/pixel/dish-' + group.code + '.png');
   const cat: Record<string, string> = { RESOURCE: 'ore', MATERIAL: 'rubber', CROP: 'sprout', DISH: 'pot', EQUIPMENT: 'backpack', EXPEDITION: 'whale' };
-  return '/pixel/' + (cat[group.category] || 'crate') + '.png';
+  return withBase('/pixel/' + (cat[group.category] || 'crate') + '.png');
 }
 
 export function ItemExplorer({ groups }: { groups: ItemGroup[] }) {
@@ -106,7 +107,7 @@ export function ItemExplorer({ groups }: { groups: ItemGroup[] }) {
 
       {rows.length === 0 ? (
         <div className="wt-card flex flex-col items-center justify-center gap-3 px-4 py-16 text-center">
-          <img src="/pixel/crate.png" alt="" className="pixel-icon h-10 w-10" />
+          <img src={withBase('/pixel/crate.png')} alt="" className="pixel-icon h-10 w-10" />
           <div className="text-sm font-medium text-ink">没有匹配的物品</div>
           <p className="text-xs text-muted">试试更换关键词、分类或品质筛选。</p>
           <button onClick={reset} className="wt-btn wt-btn-secondary text-xs">重置全部筛选</button>

@@ -1,7 +1,8 @@
+import { withBase } from '../lib/base';
 export function PixelIcon({ name, size = 24, alt = '', className = '' }: { name: string; size?: number; alt?: string; className?: string }) {
   return (
     <img
-      src={'/pixel/' + name + '.png'}
+      src={withBase('/pixel/' + name + '.png')}
       width={size}
       height={size}
       alt={alt}

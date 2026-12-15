@@ -1,3 +1,4 @@
+import { withBase } from '../lib/base';
 import Link from '../components/Link';
 import { getSnapshot, getServerNowSec } from '../lib/data';
 import { formatDateTime } from '../lib/format';
@@ -92,7 +93,7 @@ export function RulesView() {
 
         <section>
           <div className="pixel-sec-head">
-            <span className="sec-icon"><img src="/pixel/book.png" alt="" /></span>
+            <span className="sec-icon"><img src={withBase('/pixel/book.png')} alt="" /></span>
             <h2>规则速览</h2>
             <small>先看这 6 张卡，就够开局</small>
           </div>
@@ -100,7 +101,7 @@ export function RulesView() {
             {SUMMARY_CARDS.map((card) => (
               <article key={card.title} className="wt-card rule-summary-card">
                 <div className="rule-summary-head">
-                  <span className="sec-icon"><img src={'/pixel/' + card.icon + '.png'} alt="" /></span>
+                  <span className="sec-icon"><img src={withBase('/pixel/' + card.icon + '.png')} alt="" /></span>
                   <h3>{card.title}</h3>
                   <Link href={card.href} className="rule-go"><Icon name="ChevronRight" className="h-3.5 w-3.5" /></Link>
                 </div>
@@ -113,13 +114,13 @@ export function RulesView() {
         </section>
 
         <section className="wt-card rule-updates-strip">
-          <div className="rule-updates-title"><img src="/pixel/bell.png" alt="" className="pixel-icon" /> 五个版本速查</div>
+          <div className="rule-updates-title"><img src={withBase('/pixel/bell.png')} alt="" className="pixel-icon" /> 五个版本速查</div>
           <div className="rule-updates-list">
             {RECENT_UPDATES.map((n) => {
               const meta = UPDATE_SUMMARIES[n.version] || { short: n.title, icon: 'bell' };
               return (
                 <Link key={n.notice_id} href={'/changelog/#' + n.version} className="rule-update-chip">
-                  <img src={'/pixel/' + meta.icon + '.png'} alt="" className="pixel-icon" />
+                  <img src={withBase('/pixel/' + meta.icon + '.png')} alt="" className="pixel-icon" />
                   <b>{n.version}</b><span>{meta.short}</span>
                 </Link>
               );
@@ -129,7 +130,7 @@ export function RulesView() {
 
         <section>
           <div className="pixel-sec-head">
-            <span className="sec-icon"><img src="/pixel/scroll.png" alt="" /></span>
+            <span className="sec-icon"><img src={withBase('/pixel/scroll.png')} alt="" /></span>
             <h2>完整规则书</h2>
             <small>点击模块展开原始规则字段 · 来源 GET /rules?detail=full</small>
           </div>

@@ -1,3 +1,4 @@
+import { withBase } from '../lib/base';
 import { useEffect, useMemo, useState } from 'react';
 import Fuse from 'fuse.js';
 import Link from './Link';
@@ -32,7 +33,7 @@ export function SearchPageClient() {
     if (moduleCache) return;
     let cancelled = false;
     setLoading(true);
-    fetch('/search-index.json')
+    fetch(withBase('/search-index.json'))
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();

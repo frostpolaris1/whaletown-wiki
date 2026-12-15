@@ -1,7 +1,7 @@
 # 土地、仓库与建造
 
 > 开垦环层成本、土地税、建筑价格、仓库升级与授权共享规则。
-> 分类：资产 · 网页版：https://frostpolaris1.github.io/guides/land/
+> 分类：资产 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/land/
 
 > 数据口径：本指南对照服务端规则 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新 整理；土地、建筑与税率可能随版本与政策更新。
 

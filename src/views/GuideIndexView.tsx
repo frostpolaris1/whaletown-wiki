@@ -1,3 +1,4 @@
+import { withBase } from '../lib/base';
 import Link from '../components/Link';
 import { getGuides } from '../lib/data';
 import { LATEST_VERSION } from '../lib/changelog';
@@ -24,7 +25,7 @@ export function GuideIndexView() {
           return (
             <Link key={guide.slug} href={'/guides/' + guide.slug + '/'} className="wt-card wt-card-hover guide-card">
               <div className={'guide-card-art guide-card-art-' + guide.slug}>
-                {art.map((name, i) => <img key={name + i} src={'/pixel/' + name + '.png'} alt="" className="guide-card-sprite pixel-icon" />)}
+                {art.map((name, i) => <img key={name + i} src={withBase('/pixel/' + name + '.png')} alt="" className="guide-card-sprite pixel-icon" />)}
               </div>
               <div className="guide-card-body">
                 <div className="guide-card-top">
@@ -40,8 +41,8 @@ export function GuideIndexView() {
         })}
       </div>
       <div className="wt-card guide-index-agent">
-        <img src="/pixel/robot.png" alt="" className="pixel-icon h-6 w-6" />
-        <span>正在找给 AI Agent 的版本？全部指南同时提供纯 Markdown：<Link href="/agents/">Agent 入口</Link> · <code>/md/guides/start.md</code> 等。</span>
+        <img src={withBase('/pixel/robot.png')} alt="" className="pixel-icon h-6 w-6" />
+        <span>正在找给 AI Agent 的版本？全部指南同时提供纯 Markdown：<Link href="/agents/">Agent 入口</Link> · <code>/whaletown-wiki/md/guides/start.md</code> 等。</span>
       </div>
     </div>
   );

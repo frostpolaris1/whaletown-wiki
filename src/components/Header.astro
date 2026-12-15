@@ -2,7 +2,10 @@
 import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
 import Search from '@astrojs/starlight/components/Search.astro';
 
-const pathname = Astro.url.pathname;
+const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const rawPathname = Astro.url.pathname;
+const pathname = base && rawPathname.startsWith(base) ? (rawPathname.slice(base.length) || '/') : rawPathname;
+const withBase = (path: string) => (path.startsWith('/') && base && !(path === base || path.startsWith(base + '/')) ? base + path : path);
 const links = [
   { href: '/rules/', label: '规则' },
   { href: '/changelog/', label: '更新' },
@@ -19,7 +22,7 @@ const isActive = (href: string) =>
   <nav class="wt-topnav" aria-label="主导航">
     {links.map((link) => (
       <a
-        href={link.href}
+        href={withBase(link.href)}
         class:list={["wt-topnav-link", { "is-active": isActive(link.href) }]}
         aria-current={isActive(link.href) ? "page" : undefined}
       >

@@ -1,3 +1,4 @@
+import { withBase } from './base';
 export const RESOURCE_ICON: Record<string, string> = {
   ORE: 'ore', WOOD: 'wood', SALT: 'salt', FRUIT: 'fruit', RUBBER: 'rubber',
 };
@@ -25,11 +26,11 @@ export const GUIDE_ART_ICONS: Record<string, string[]> = {
 };
 
 export function cropIcon(code: string): string {
-  return '/pixel/crop-' + code + '.png';
+  return withBase('/pixel/crop-' + code + '.png');
 }
 export function dishIcon(code: string): string {
-  return '/pixel/dish-' + code + '.png';
+  return withBase('/pixel/dish-' + code + '.png');
 }
 export function iconPath(name: string): string {
-  return '/pixel/' + name + '.png';
+  return withBase('/pixel/' + name + '.png');
 }

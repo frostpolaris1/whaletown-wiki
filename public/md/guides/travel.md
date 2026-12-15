@@ -1,7 +1,7 @@
 # 移动、道路与载具
 
 > 路费券、修路档位与补贴、装备耐久、驾照与载具通行。
-> 分类：移动 · 网页版：https://frostpolaris1.github.io/guides/travel/
+> 分类：移动 · 网页版：https://frostpolaris1.github.io/whaletown-wiki/guides/travel/
 
 > 数据口径：本指南对照服务端规则 v1.6.0 基础规则与 v1.6.1–v1.6.5 官方更新 整理；实时路费与路线以游戏内 `/block/info` 为准。
 

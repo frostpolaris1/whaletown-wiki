@@ -1,3 +1,4 @@
+import { withBase } from '../lib/base';
 import { useMemo, useState } from 'react';
 import { Icon } from './Icon';
 import { RARITY_META } from '../lib/labels';
@@ -87,7 +88,7 @@ export function CropExplorer({ crops, onSelect }: { crops: Crop[]; onSelect?: (c
               <button type="button" key={crop.crop_code} onClick={() => onSelect?.(crop.crop_code)} className="wt-card wt-card-hover group flex w-full flex-col p-4 text-left">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="explore-sprite-box"><img src={'/pixel/crop-' + crop.crop_code + '.png'} alt="" className="explore-sprite pixel-icon" /></span>
+                    <span className="explore-sprite-box"><img src={withBase('/pixel/crop-' + crop.crop_code + '.png')} alt="" className="explore-sprite pixel-icon" /></span>
                     <div>
                       <div className="font-bold text-ink group-hover:text-brand-strong dark:group-hover:text-brand">{crop.name}</div>
                       <div className="mt-0.5 font-mono text-[10px] text-muted">{crop.crop_code}</div>

@@ -1,3 +1,4 @@
+import { withBase } from '../lib/base';
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -71,7 +72,7 @@ const PIXEL_ICON: Record<string, string> = {
 export function Icon({ name, className = 'h-4 w-4', strokeWidth = 1.8 }: { name: string; className?: string; strokeWidth?: number }) {
   const pixel = PIXEL_ICON[name];
   if (pixel) {
-    return <img src={'/pixel/' + pixel + '.png'} alt="" aria-hidden="true" className={'pixel-icon ' + className} draggable={false} />;
+    return <img src={withBase('/pixel/' + pixel + '.png')} alt="" aria-hidden="true" className={'pixel-icon ' + className} draggable={false} />;
   }
   const Component = ICONS[name] || Circle;
   return <Component className={className} strokeWidth={strokeWidth} />;

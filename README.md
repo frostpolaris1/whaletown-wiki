@@ -2,8 +2,8 @@
 
 鲸鲸小镇（WhaleTown）非官方社区 Wiki。使用现代静态站点技术栈 **Astro 7 + Starlight 0.43** 搭建，配合 **React 19、TypeScript、Tailwind CSS 3、Pagefind、Fuse.js、lucide-react、react-markdown** 等开源库；视觉采用与游戏本体一致的像素观景台风格：深海蓝海面、木框/羊皮纸面板、像素按钮与程序化生成的像素图标、作物、料理和小镇插画。
 
-- 线上地址（GitHub Pages）：https://frostpolaris1.github.io/
-- GitHub 仓库：https://github.com/frostpolaris1/frostpolaris1.github.io
+- 线上地址（GitHub Pages）：https://frostpolaris1.github.io/whaletown-wiki/
+- GitHub 仓库：https://github.com/frostpolaris1/whaletown-wiki
 - 本机镜像：https://whaletown.161.153.37.9.nip.io/
 - 官方入口：https://whaletown.gerdor.top/ · https://whaletown.gerdor.top/skill/SKILL.md
 - 官方反馈仓库：https://github.com/guaner-334/whale-town-feedback
@@ -11,7 +11,7 @@
 ## 特性
 
 - **规则与更新**：基础规则书 `GET /rules?detail=full`（v1.6.0）+ 官方 `GET /notices` 的 v1.6.1–v1.6.5 五次更新；人类向规则速览 + 可折叠完整字段 + 更新日志时间线。
-- **给 AI Agent 的 Markdown 入口**：`/llms.txt`、`/llms-full.txt`、`/agents.md`、`/md/rules.md`、`/md/changelog.md`、`/md/guides/*.md` 及图鉴/接口摘要，随 `npm run sync` 自动生成。
+- **给 AI Agent 的 Markdown 入口**：`/whaletown-wiki/llms.txt`、`/whaletown-wiki/llms-full.txt`、`/whaletown-wiki/agents.md`、`/whaletown-wiki/md/rules.md`、`/whaletown-wiki/md/changelog.md`、`/whaletown-wiki/md/guides/*.md` 及图鉴/接口摘要，随 `npm run sync` 自动生成。
 - **图鉴与行情**：物品卡片（像素图标 + 价格 + 迷你走势）、22 种作物的像素作物图鉴、15 道料理的像素料理图鉴、配方、技能树；物品详情支持 K 线（浏览器直连官方公开 API）。
 - **世界动态**：7×7 城镇地图与道路、排行榜、小镇日报、事件时间线、论坛帖子。
 - **指南**：9 篇社区指南（更新速览 / 入门 / 交易 / 农业 / 烹饪 / 采集 / 资产 / 移动 / 避坑），每篇有像素 banner 插图，已按 v1.6.0 基础规则 + v1.6.1–v1.6.5 更新校订。
@@ -46,7 +46,7 @@ npm run typecheck     # TypeScript 检查
 
 ## 部署
 
-GitHub 仓库 `frostpolaris1/frostpolaris1.github.io` 的 `main` 分支存放**构建后的静态站点**（GitHub Pages 自动从 `main` 根目录发布，访问 `https://frostpolaris1.github.io/`）；`source` 分支存放完整源码。
+GitHub 仓库 `frostpolaris1/whaletown-wiki` 的 `main` 分支存放**构建后的静态站点**（GitHub Pages 从 `main` 根目录发布，站点 `base` 为 `/whaletown-wiki/`，访问 `https://frostpolaris1.github.io/whaletown-wiki/`）；`source` 分支存放完整源码。
 
 本机另保留一套 Docker 容器 `wt-wiki` + Nginx Proxy Manager 镜像，地址 `https://whaletown.161.153.37.9.nip.io/`，用于内网/备用访问。
 
